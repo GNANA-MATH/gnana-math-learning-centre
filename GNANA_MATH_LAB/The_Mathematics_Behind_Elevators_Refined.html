@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<!--
+WORDPRESS PACKAGE (not shown to readers)
+SEO title: The Mathematics Behind Elevators: Newton’s Laws, Jerk and Smooth Control
+Slug: mathematics-behind-elevators
+Meta description: Explore how Newton’s laws, jerk-limited S-curves and feedback control shape an elevator ride, with live interactive experiments.
+Primary keyword: mathematics of elevators
+Secondary: elevator jerk; S-curve motion profile; apparent weight; elevator control system
+Tags: elevators, Newton’s laws, jerk, S-curve, PID control, engineering mathematics
+Category: Engineering Mathematics in Everyday Life
+Excerpt: Why does a good elevator feel effortless? See the mathematics move, then change the parameters yourself.
+-->
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Mathematics Behind Elevators: From Newton’s Laws to Smooth Motion and Intelligent Control</title>
+<style>
+:root{--bg:#fff;--fg:#1f2933;--mut:#5b6773;--ac:#1d5fa8;--card:#f1f5f9;--line:#cbd5e1;--ok:#1b7a3d;--hot:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181d;--fg:#e5e9ee;--mut:#9aa6b2;--ac:#6cb0f2;--card:#1d242c;--line:#3a4654;--ok:#5fcf86;--hot:#ff7b6b}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--fg);font:17px/1.65 Georgia,serif;margin:0}
+.gm{max-width:780px;margin:0 auto;padding:16px}
+.gm h1{font-size:1.7rem;line-height:1.25}.gm h2{font-size:1.3rem;margin-top:2.2rem;color:var(--ac)}.gm h3{font-size:1.05rem}
+.gm figure{margin:1.4rem 0}.gm figcaption{font-size:.85rem;color:var(--mut)}
+.gm svg{width:100%;height:auto;background:var(--card);border-radius:8px}
+.gm .eq{background:var(--card);padding:10px 14px;border-left:4px solid var(--ac);overflow-x:auto;font-family:"Cambria Math",Georgia,serif}
+.gm .tw{overflow-x:auto}.gm table{border-collapse:collapse;width:100%;font-size:.92rem}.gm th,.gm td{border:1px solid var(--line);padding:6px 8px;text-align:left}.gm th{background:var(--card)}
+.gm .box{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:6px;padding:10px 14px;margin:1rem 0;background:var(--card)}
+.gm .ins{border-left-color:var(--ac)}.gm .box b.t{display:block;font-family:sans-serif;font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.gm text{fill:var(--fg);font:12px sans-serif}.gm .l{stroke:var(--fg);fill:none;stroke-width:2}.gm .a{stroke:var(--ac);fill:none;stroke-width:3}.gm .g{stroke:var(--line);fill:none}
+.gm .lab{border:2px solid var(--ac);border-radius:10px;padding:12px;margin:1.2rem 0}
+.gm .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 14px;margin:8px 0}
+.gm label{font:.85rem sans-serif;display:block}.gm input[type=range],.gm select{width:100%}
+.gm button{font:1rem sans-serif;padding:8px 14px;margin:4px 6px 4px 0;border:1px solid var(--ac);background:var(--bg);color:var(--ac);border-radius:6px;cursor:pointer}
+.gm button:focus-visible,.gm input:focus-visible,.gm select:focus-visible,.gm summary:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.gm .grid{display:grid;grid-template-columns:minmax(110px,1fr) 3fr;gap:10px;align-items:start}
+@media(max-width:560px){.gm .grid{grid-template-columns:1fr}}
+.gm .ro{font:.9rem/1.5 sans-serif;background:var(--card);padding:8px;border-radius:6px;margin-top:6px}
+.gm .g2{display:grid;grid-template-columns:minmax(150px,1fr) 1.2fr;gap:12px;align-items:start}@media(max-width:560px){.gm .g2{grid-template-columns:1fr}}.gm ol.sb{margin:0;padding-left:1.3rem;font:.92rem/1.7 sans-serif}.gm ol.sb li.on{color:var(--ac);font-weight:bold}.gm details{border:1px solid var(--line);border-radius:6px;padding:6px 12px;margin:6px 0}.gm summary{cursor:pointer}
+.gm .toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:1.5rem 0}.gm .toc h2{margin:.2rem 0 .6rem;font-size:1.1rem}.gm .toc ol{columns:2;column-gap:24px;margin:.4rem 0;padding-left:1.4rem}.gm .toc li{break-inside:avoid;margin:.2rem 0}.gm .toc a{color:var(--ac);text-decoration:none}.gm .toc a:hover,.gm .toc a:focus{text-decoration:underline}.gm h2[id]{scroll-margin-top:12px}
+@media(max-width:560px){.gm .toc ol{columns:1}}
+</style></head><body><div style="padding:16px 16px 0 16px">
+<!-- ARTICLE TITLE HEADER -->
+<header class="article-title-header" style="
+    max-width: 1000px;
+    margin: 0 auto 30px auto;
+    padding: 30px 25px;
+    background: linear-gradient(135deg, #10243A, #1C4968);
+    border-radius: 14px;
+    color: white;
+    text-align: center;
+">
+
+    <div style="
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #FFD166;
+        margin-bottom: 15px;
+    ">
+        Engineering Mathematics
+    </div>
+
+    <h1 style="
+        font-size: clamp(28px, 5vw, 44px);
+        line-height: 1.25;
+        margin: 0 0 15px 0;
+        color: #FFFFFF;
+    ">
+        The Mathematics Behind Elevators:
+        From Newton's Laws to Smooth Motion and Intelligent Control
+    </h1>
+
+    <p style="
+        font-size: clamp(16px, 2.5vw, 20px);
+        line-height: 1.6;
+        margin: 0;
+        color: #DCEAF5;
+        font-style: italic;
+    ">
+        Exploring forces, calculus, jerk, motion profiles,
+        counterweights, and elevator control
+    </p>
+
+</header>
+<!-- END ARTICLE TITLE HEADER -->
+
+<!-- wp:paragraph -->
+<p style="max-width:780px;margin:0 auto"><em>By Prof. Vaitheeswaran Gnanaraj, Retired Professor of Mathematics, Thiagarajar College of Engineering, Madurai</em></p>
+<!-- /wp:paragraph -->
+</div>
+<main class="gm">
+
+<h2>1. Why Does an Elevator Ride Feel Smooth?</h2>
+<p>You enter an elevator, press a button, and the doors close. The elevator begins moving, and you feel a slight change in your body. At one moment you feel heavier; at another, lighter. As the elevator approaches your destination, it slows smoothly and stops almost exactly at floor level.</p>
+<p>Why does this happen? How does an elevator know when to accelerate, travel at constant speed, slow down and stop? Why can two elevators travelling at the same speed give very different riding experiences?</p>
+<p>These questions lead into Newton’s laws, differential calculus, jerk, motion profiles and feedback control. Along the way you will ask why we feel heavier or lighter, why a smooth elevator does not start and stop abruptly, and how it finds the correct floor.</p>
+
+<nav class="toc" aria-label="Article contents">
+<h2>Explore this article</h2>
+<ol>
+<li><a href="#section-system">Inside an Elevator: Engineering System</a></li>
+<li><a href="#section-weight">Why We Feel Heavier or Lighter</a></li>
+<li><a href="#section-counterweight">The Counterweight</a></li>
+<li><a href="#section-calculus">The Calculus of Motion</a></li>
+<li><a href="#section-jerk">Why Jerk Matters</a></li>
+<li><a href="#section-profiles">Trapezoidal and S-Curve Profiles</a></li>
+<li><a href="#section-investigation">A 30-Metre Journey</a></li>
+<li><a href="#section-control">How an Elevator Knows When to Stop</a></li>
+<li><a href="#section-optimisation">Managing Many Elevators</a></li>
+<li><a href="#section-conclusion">Conclusion and investigations</a></li>
+</ol></nav>
+
+<h2 id="section-system">2. Inside an Elevator: Understanding the Engineering System</h2>
+<p>Before the mathematics, meet the machine. A traction elevator consists of:</p>
+<ul><li>the <b>car</b>, carrying passengers and load;</li><li>steel <b>suspension ropes</b> passing over a driven <b>traction sheave</b>;</li><li>a <b>motor</b> that turns the sheave;</li><li>a <b>counterweight</b> on the other end of the ropes;</li><li><b>guide rails</b> that keep the car and counterweight on course;</li><li>a <b>control system</b> and brake.</li></ul>
+<figure>
+<svg viewBox="0 0 600 270" role="img" aria-label="Traction elevator: motor and sheave at top, ropes to the car on the left and the counterweight on the right, guide rails at the shaft sides">
+<line x1="140" y1="20" x2="140" y2="260" class="g"/><line x1="460" y1="20" x2="460" y2="260" class="g"/><text x="146" y="34">Guide rail</text><text x="396" y="34">Guide rail</text>
+<circle cx="300" cy="50" r="26" class="l"/><text x="258" y="20">Sheave + motor</text>
+<line x1="274" y1="50" x2="274" y2="150" class="a"/><line x1="326" y1="50" x2="326" y2="120" class="a"/><text x="200" y="100">Ropes</text>
+<rect x="215" y="150" width="120" height="90" class="l"/><text x="245" y="200">Car + load</text>
+<rect x="355" y="120" width="40" height="80" class="l" style="fill:var(--line)"/><text x="400" y="165">Counterweight</text>
+<text x="20" y="262">Control system drives the motor; the brake holds the car at rest</text></svg>
+<figcaption>Figure 1. Traction system. Observe that the car and counterweight hang on opposite sides of the sheave, so the motor mainly handles the imbalance and the acceleration.</figcaption></figure>
+<div class="lab" id="gm-labS"><h3>Storyboard: A ride in nine steps</h3>
+<p>Press Play and follow the storyboard. The active step is highlighted, and the live readout shows the velocity.</p>
+<div class="g2"><svg viewBox="0 0 220 290" role="img" aria-label="Animated storyboard: elevator car with sliding doors travelling from ground floor to the destination floor, counterweight moving oppositely">
+<rect x="50" y="20" width="120" height="260" fill="none" stroke="var(--line)" stroke-width="2"/>
+<line x1="20" y1="268" x2="50" y2="268" class="l"/><text x="2" y="284">Ground</text><line x1="20" y1="68" x2="50" y2="68" class="l"/><text x="2" y="62">Floor N</text><line id="gm-lv" x1="50" y1="68" x2="170" y2="68" stroke="var(--ok)" stroke-width="3" opacity="0"/>
+<rect id="gm-sw" x="148" y="24" width="16" height="44" fill="var(--mut)"/>
+<g id="gm-sc"><rect x="58" y="0" width="84" height="44" fill="var(--card)" stroke="var(--fg)" stroke-width="2"/><circle cx="100" cy="22" r="5" fill="var(--mut)"/><rect id="gm-dl" x="58" y="0" width="40" height="44" fill="var(--ac)"/><rect id="gm-dr" x="102" y="0" width="40" height="44" fill="var(--ac)"/></g></svg>
+<div><ol class="sb" id="gm-sl"><li>Elevator at ground floor</li><li>Doors close</li><li>Car begins accelerating</li><li>Velocity increases</li><li>Car travels at constant speed</li><li>Car begins decelerating</li><li>Velocity reaches zero</li><li>Car aligns with destination floor</li><li>Doors open</li></ol></div></div>
+<div class="ctl"><label for="gm-sp">Speed</label><select id="gm-sp"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select><label for="gm-st">Time scrub</label><input type="range" id="gm-st" min="0" max="1000" value="0"></div>
+<div><button id="gm-splay" type="button">Play</button><button id="gm-sreset" type="button">Reset</button></div>
+<div class="ro" id="gm-sr" aria-live="off"></div>
+<p><small>Idealised smooth-start profile for storytelling (30 m, top speed 2.5 m/s, peak acceleration about 1.25 m/s²). It is not the profile compared in Section 8.</small></p></div>
+
+
+
+<h2 id="section-weight">3. Why Do We Feel Heavier or Lighter?</h2>
+<div class="box" style="border-left-color:#e0a800"><b class="t">Predict</b>When the elevator begins accelerating upward, do you feel heavier, lighter or unchanged?</div>
+<p>Start with Newton’s second law for the car, treated as a single body of mass <i>m</i> (car plus load). Take upward as positive; the rope pulls up with tension <i>T</i> and gravity pulls down with <i>mg</i>:</p>
+<div class="eq">T − mg = ma &nbsp;⟹&nbsp; <b>T = m(g + a)</b></div>
+<figure>
+<svg viewBox="0 0 600 250" role="img" aria-label="Free-body diagram: tension upward, weight mg downward, acceleration arrow upward">
+<rect x="230" y="70" width="140" height="100" class="l"/><text x="268" y="125">Car + load, m</text>
+<line x1="300" y1="70" x2="300" y2="22" class="a"/><polygon points="300,14 292,30 308,30" fill="var(--ac)"/><text x="312" y="40">T</text>
+<line x1="300" y1="170" x2="300" y2="228" stroke="#c0392b" stroke-width="3"/><polygon points="300,238 292,222 308,222" fill="#c0392b"/><text x="312" y="215">mg</text>
+<line x1="440" y1="150" x2="440" y2="95" class="l"/><polygon points="440,87 433,103 447,103" fill="var(--fg)"/><text x="452" y="125">a</text></svg>
+<figcaption>Figure 2. Free-body diagram of the car. Observe that upward acceleration requires T larger than mg.</figcaption></figure>
+<p>Here <i>T</i> is the rope tension acting on the elevator car in this simplified single-body model. A passenger is a different body: the floor exerts a support (normal) force <i>N</i> on the passenger. Applying Newton’s second law to the passenger gives <i>N − mg = ma</i>:</p>
+<div class="eq">Upward acceleration: <b>N = m(g + a)</b> &nbsp;&nbsp; Downward acceleration: <b>N = m(g − a)</b> &nbsp;&nbsp; a = 0: <b>N = mg</b></div>
+<p>A scale reports the support force <i>N</i> (often displaying an equivalent mass in kilograms). So the “weight” you feel is the support force, not your mass: it rises above <i>mg</i> when acceleration is upward and falls below it when acceleration is downward.</p>
+<div class="box"><b class="t">Worked example 1 (illustrative, simplified)</b>
+<i>m</i> = 1000 kg, <i>a</i> = 1 m/s², <i>g</i> = 9.81 m/s². For the elevator-car model, <i>T</i> = 1000(9.81 + 1) = <b>10 810 N</b>. The passenger’s normal force <i>N</i> follows the same form in the corresponding passenger model, but it is a different force acting on a different body.
+<div class="tw"><table><tr><th>State</th><th>Formula</th><th>Tension T (N)</th></tr><tr><td>Upward acceleration</td><td>m(g + a)</td><td>10 810</td></tr><tr><td>Constant velocity</td><td>mg</td><td>9 810</td></tr><tr><td>Downward acceleration</td><td>m(g − a)</td><td>8 810</td></tr></table></div></div>
+<div class="box ins"><b class="t">Learning insight</b>The direction of motion and the direction of acceleration are not necessarily the same. An elevator moving downward while slowing to a stop has an <em>upward</em> acceleration, so riders feel heavier.</div>
+<div class="lab" id="gm-labB"><h3>Animation B: Passenger apparent weight</h3>
+<div class="ctl">
+<label for="gm-pm">Passenger mass: <span id="gm-pmv">70</span> kg</label><input type="range" id="gm-pm" min="30" max="120" value="70">
+<label for="gm-pa">Acceleration magnitude: <span id="gm-pav">1.0</span> m/s²</label><input type="range" id="gm-pa" min="0" max="9" step="0.1" value="1">
+<label for="gm-pd">Elevator state</label><select id="gm-pd"><option value="uu">Moving up, speeding up (a upward)</option><option value="ud">Moving up, slowing down (a downward)</option><option value="dd">Moving down, speeding up (a downward)</option><option value="du">Moving down, slowing down (a upward)</option><option value="cv">Constant velocity (a = 0)</option></select></div>
+<svg viewBox="0 0 300 200" role="img" aria-label="Passenger standing on a scale inside an elevator; arrows show weight mg downward and support force N upward">
+<defs><marker id="gm-m1" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#c0392b"/></marker><marker id="gm-m2" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1d5fa8"/></marker></defs>
+<rect x="40" y="8" width="220" height="184" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="150" cy="52" r="12" fill="none" stroke="var(--fg)" stroke-width="2"/><path d="M150 64V110M150 110L136 146M150 110L164 146M150 78L132 100M150 78L168 100" stroke="var(--fg)" stroke-width="2" fill="none"/>
+<rect x="110" y="150" width="80" height="22" rx="4" fill="var(--card)" stroke="var(--fg)" stroke-width="2"/><text id="gm-sd" x="150" y="166" text-anchor="middle" font-weight="bold">70.0 kg</text>
+<line id="gm-wa" x1="86" y1="100" x2="86" y2="140" stroke="#c0392b" stroke-width="3" marker-end="url(#gm-m1)"/><text x="52" y="98" style="fill:#c0392b">mg</text>
+<line id="gm-na" x1="214" y1="150" x2="214" y2="110" stroke="#1d5fa8" stroke-width="3" marker-end="url(#gm-m2)"/><text x="222" y="108" style="fill:#1d5fa8">N</text>
+<text id="gm-mt" x="46" y="24" font-size="11"></text></svg>
+<div class="ro" id="gm-rb" aria-live="polite"></div>
+<p><em>Investigate:</em> Does the passenger’s mass change? What is N while moving at constant velocity? What happens as the acceleration approaches 9.81 m/s²?</p></div>
+
+<h2 id="section-counterweight">4. The Counterweight: Balancing the Elevator</h2>
+<p>A car hanging alone would force the motor to lift its full weight on every trip. A counterweight hangs on the other side of the sheave and moves in the opposite direction, so the force the motor must overcome at constant speed is only the imbalance (<i>m<sub>c</sub> − m<sub>w</sub></i>)<i>g</i>, where <i>m<sub>c</sub></i> is car plus load and <i>m<sub>w</sub></i> the counterweight mass. The counterweight does not carry the car; it reduces the net load the motor sees.</p>
+<p>A common design convention chooses the counterweight as the empty car plus a fraction (often quoted as roughly 40–50%) of rated load. This is a general engineering convention, not a universal rule. With it, a half-loaded car is nearly balanced.</p>
+<div class="lab" id="gm-labC"><h3>Animation C: Car load grows, counterweight stays fixed</h3>
+<p>Press Play: the car mass rises from 800 kg to 1800 kg while the counterweight stays fixed. Watch the imbalance change sign and the motor effort fall, then rise again.</p>
+<div class="ctl"><label for="gm-mw">Counterweight (fixed): <span id="gm-mwv">1200</span> kg</label><input type="range" id="gm-mw" min="800" max="1800" step="50" value="1200">
+<label for="gm-mc">Car + load: <span id="gm-mcv">800</span> kg</label><input type="range" id="gm-mc" min="800" max="1800" step="10" value="800"></div>
+<div><button id="gm-cplay" type="button">Play</button><button id="gm-creset" type="button">Reset</button></div>
+<svg viewBox="0 0 400 220" role="img" aria-label="Car and counterweight hanging over a sheave; the heavier side hangs lower; a bar shows motor effort">
+<circle cx="200" cy="40" r="40" class="l"/><line x1="160" y1="40" x2="160" y2="80" id="gm-cr1" class="a"/><line x1="240" y1="40" x2="240" y2="80" id="gm-cr2" class="a"/>
+<rect id="gm-cc" x="120" y="80" width="80" height="60" fill="var(--ac)" opacity=".85"/><text x="125" y="75" id="gm-ct">car</text>
+<rect id="gm-cw2" x="220" y="80" width="40" height="60" fill="var(--mut)"/>
+<text x="284" y="60">Idealised imbalance</text><rect x="284" y="68" width="100" height="14" fill="none" stroke="var(--line)"/><rect id="gm-ce" x="284" y="68" height="14" width="0" fill="var(--hot)"/></svg>
+<svg id="gm-cg" viewBox="0 0 300 100" role="img" aria-label="Motor effort versus car mass graph"></svg>
+<div class="ro" id="gm-rc" aria-live="off"></div><p><small>Simplified conceptual model: ignores friction, rope mass, acceleration and motor efficiency. The force imbalance is represented by ΔF = (mc − mw)g. The bar shows its magnitude, |ΔF|; it is not a motor-torque calculation. Actual motor torque also depends on sheave radius, acceleration, friction, efficiency and other system factors.</small></p></div>
+
+
+<h2 id="section-calculus">5. The Calculus of Elevator Motion</h2>
+<div class="box" style="border-left-color:#e0a800"><b class="t">Think</b>If position is changing, what mathematical quantity describes how quickly it changes?</div>
+<p>The motion of the car is described by four related quantities, each the derivative of the one before:</p>
+<div class="eq">v(t) = ds/dt, &nbsp; a(t) = dv/dt, &nbsp; j(t) = da/dt</div>
+<div class="tw"><table><tr><th>Quantity</th><th>Definition</th><th>Physical meaning</th></tr><tr><td>Position</td><td>s(t)</td><td>Where the elevator is</td></tr><tr><td>Velocity</td><td>v(t)</td><td>How fast and in which direction it moves</td></tr><tr><td>Acceleration</td><td>a(t)</td><td>How velocity changes</td></tr><tr><td>Jerk</td><td>j(t)</td><td>How acceleration changes</td></tr></table></div>
+<figure>
+<svg viewBox="0 0 600 130" role="img" aria-label="Chain from position s(t) to velocity v(t) to acceleration a(t) to jerk j(t), each step a derivative with respect to time">
+<rect x="15" y="30" width="100" height="44" rx="6" class="l"/><text x="48" y="57">s(t)</text><text x="22" y="95">where</text>
+<rect x="165" y="30" width="100" height="44" rx="6" class="l"/><text x="198" y="57">v(t)</text><text x="172" y="95">how fast</text>
+<rect x="315" y="30" width="100" height="44" rx="6" class="l"/><text x="348" y="57">a(t)</text><text x="322" y="95">velocity change</text>
+<rect x="465" y="30" width="100" height="44" rx="6" class="l"/><text x="498" y="57">j(t)</text><text x="472" y="95">accel. change</text>
+<line x1="115" y1="52" x2="165" y2="52" class="a"/><text x="128" y="44">d/dt</text><line x1="265" y1="52" x2="315" y2="52" class="a"/><text x="278" y="44">d/dt</text><line x1="415" y1="52" x2="465" y2="52" class="a"/><text x="428" y="44">d/dt</text></svg>
+<figcaption>Figure 3. Position → velocity → acceleration → jerk. Observe that each arrow is a derivative. Animation A, in Section 8, shows all four graphs for a moving elevator.</figcaption></figure>
+<div class="box ins"><b class="t">Calculus</b>On a position graph, slope is velocity; on a velocity graph, slope is acceleration. Integration reverses differentiation: the area under an acceleration–time graph gives change in velocity, and the area under a velocity–time graph gives displacement. Total distance requires accounting for the sign of velocity.</div>
+
+<h2 id="section-jerk">6. Why Jerk Matters: The Mathematics of Passenger Comfort</h2>
+<div class="box" style="border-left-color:#e0a800"><b class="t">Predict</b>Which would feel more comfortable: a sudden change in acceleration or a gradual one?</div>
+<p>Acceleration tells how quickly velocity changes. Jerk, <b>j = da/dt = d³s/dt³</b> (m/s³), tells how quickly <em>acceleration</em> changes. At the instant an elevator starts, acceleration jumps from zero to a positive value; the body feels that abrupt change as a kick, even when the acceleration is modest.</p>
+<p>Smooth elevator motion therefore limits jerk as well as acceleration and velocity. Comfort is not decided by jerk alone: it also depends on acceleration, vibration and other characteristics of the ride. Industry sources also note a trade-off: lowering the acceleration limit alone can force higher jerk, which may add vibration.</p>
+<div class="box ins"><b class="t">Jerk</b>Comfort depends not only on how large the acceleration is but on how rapidly it changes.</div>
+
+<h2 id="section-profiles">7. Trapezoidal and S-Curve Motion Profiles</h2>
+<p><b>Trapezoidal velocity profile.</b> Three phases: (1) constant acceleration, (2) constant velocity, (3) constant deceleration. Idealised, acceleration jumps at the corners, so jerk is theoretically unbounded there.</p>
+<p><b>S-curve velocity profile.</b> Acceleration is ramped up and down through jerk-limited phases, so acceleration changes gradually.</p>
+<figure>
+<svg viewBox="0 0 600 300" role="img" aria-label="Velocity versus time: dashed trapezoid and solid S-curve">
+<line x1="40" y1="250" x2="570" y2="250" class="l"/><line x1="40" y1="250" x2="40" y2="30" class="l"/><text x="548" y="270">time</text><text x="46" y="26">velocity</text>
+<polyline points="40,250 150,70 400,70 510,250" class="l" stroke-dasharray="6 5"/>
+<path d="M40 250 C100 250 100 70 160 70 L395 70 C455 70 455 250 520 250" class="a"/>
+<text x="60" y="290">dashed: trapezoidal; solid: S-curve</text></svg>
+<figcaption>Figure 4. Velocity profiles. Observe that the S-curve rounds the corners, so acceleration no longer jumps.</figcaption></figure>
+<div class="box ins"><b class="t">Motion profiles</b>Smoothness and travel time can be competing objectives.</div>
+
+<h2 id="section-investigation">8. Mathematical Investigation: Can We Design a 30-Metre Elevator Journey?</h2>
+<div class="box" style="border-left-color:#e0a800"><b class="t">Investigate</b>If two elevators travel the same distance and reach the same maximum speed, must they have the same journey time?</div>
+<p>Illustrative model (rest to rest, symmetric, limits reached; not the specification of any real elevator): <i>D</i> = 30 m, <i>v<sub>max</sub></i> = 2.5 m/s, <i>a<sub>max</sub></i> = 1 m/s², <i>j<sub>max</sub></i> = 1.5 m/s³ (S-curve only).</p>
+<div class="tw"><table><tr><th>Quantity</th><th>Trapezoidal</th><th>S-curve</th></tr>
+<tr><td>Complete acceleration phase</td><td>2.5/1.0 = 2.5 s</td><td>0.667 + 1.833 + 0.667 = 3.167 s</td></tr>
+<tr><td>Acceleration distance</td><td>½(1.0)(2.5)² = 3.125 m</td><td>v<sub>max</sub>T/2 = 3.958 m</td></tr>
+<tr><td>Braking distance</td><td>3.125 m</td><td>3.958 m</td></tr>
+<tr><td>Cruise distance</td><td>30 − 6.25 = 23.75 m</td><td>30 − 7.917 = 22.083 m</td></tr>
+<tr><td>Cruise time</td><td>23.75/2.5 = 9.5 s</td><td>22.083/2.5 = 8.833 s</td></tr>
+<tr><td><b>Total time</b></td><td><b>≈ 14.5 s</b></td><td><b>≈ 15.2 s</b></td></tr></table></div>
+<div class="box"><b class="t">How the S-curve numbers arise</b>Each jerk phase lasts a/j = 1.0/1.5 = 0.667 s. Two jerk phases raise velocity by a²/j = 0.667 m/s, so the remaining 2.5 − 0.667 = 1.833 m/s is gained at constant acceleration in 1.833 s. For a symmetric profile the acceleration distance is v<sub>max</sub>T/2.</div>
+<p>The times in the table refer to the complete acceleration phase, including both jerk ramps in the S-curve case. The illustrative difference is about 0.7 s. These results come from a simplified model and should not be interpreted as the specification of a real elevator.</p>
+<div class="box ins"><b class="t">Engineering question</b>Why might engineers accept a slightly longer journey in exchange for smoother motion?</div>
+<div class="lab" id="gm-labA"><h3>Animation A: The Elevator Journey Laboratory</h3>
+<div class="ctl">
+<label for="gm-D">Distance: <span id="gm-Dv">30</span> m</label><input type="range" id="gm-D" min="4" max="60" step="1" value="30">
+<label for="gm-V">Max velocity: <span id="gm-Vv">2.5</span> m/s</label><input type="range" id="gm-V" min="0.5" max="6" step="0.1" value="2.5">
+<label for="gm-A">Max acceleration: <span id="gm-Av">1.0</span> m/s²</label><input type="range" id="gm-A" min="0.3" max="2" step="0.1" value="1">
+<label for="gm-J">Jerk limit (S-curve): <span id="gm-Jv">1.5</span> m/s³</label><input type="range" id="gm-J" min="0.3" max="4" step="0.1" value="1.5">
+<label for="gm-M">Profile</label><select id="gm-M"><option value="s">S-curve</option><option value="t">Trapezoidal</option></select>
+<label for="gm-T">Time scrub</label><input type="range" id="gm-T" min="0" max="1000" value="0"></div>
+<div><button id="gm-play" type="button">Play</button><button id="gm-reset" type="button">Reset</button></div>
+<div class="grid"><svg viewBox="0 0 200 270" role="img" aria-label="Animated elevator car and counterweight in a shaft"><rect x="55" y="10" width="90" height="250" fill="none" stroke="var(--line)" stroke-width="2"/><line x1="30" y1="260" x2="55" y2="260" class="l"/><line x1="30" y1="20" x2="55" y2="20" class="l"/><text x="4" y="256">0</text><text x="4" y="16">D</text><rect id="gm-car" x="62" width="54" height="40" fill="var(--ac)" opacity=".85"/><rect id="gm-cw" x="124" width="16" height="40" fill="var(--mut)"/></svg>
+<div><svg id="gm-gs" viewBox="0 0 300 100" role="img" aria-label="Position versus time graph"></svg><svg id="gm-gv" viewBox="0 0 300 100" role="img" aria-label="Velocity versus time graph"></svg><svg id="gm-ga" viewBox="0 0 300 100" role="img" aria-label="Acceleration versus time graph"></svg><svg id="gm-gj" viewBox="0 0 300 100" role="img" aria-label="Jerk versus time graph"></svg></div></div>
+<div class="ro" id="gm-ra" aria-live="off"></div>
+<p><em>Investigate:</em> What happens to trip time as maximum velocity increases? As acceleration increases? Why does the car need more distance to stop from a higher speed? How does the S-curve reshape the acceleration graph, and what does the jerk graph tell you about smoothness?</p></div>
+
+<h2 id="section-control">9. How Does an Elevator Know When to Stop?</h2>
+<div class="box" style="border-left-color:#e0a800"><b class="t">Think</b>How can an elevator detect that it has not yet reached the desired floor?</div>
+<p>By measuring. The controller compares the <em>desired</em> position with the <em>actual</em> position reported by a sensor. The difference is the position error, <i>e = s<sub>desired</sub> − s<sub>actual</sub></i>. The controller turns the error into a command to the motor, the car moves, the sensor measures again, and the loop repeats until the error is near zero.</p>
+<figure>
+<svg viewBox="0 0 600 150" role="img" aria-label="Feedback loop: desired position to controller to motor and car to sensor, measured position fed back">
+<rect x="60" y="45" width="110" height="50" class="l"/><text x="92" y="75">Controller</text><rect x="230" y="45" width="110" height="50" class="l"/><text x="256" y="75">Motor + car</text><rect x="410" y="45" width="110" height="50" class="l"/><text x="440" y="75">Sensor</text>
+<line x1="15" y1="70" x2="60" y2="70" class="a"/><text x="4" y="60">desired s</text><line x1="170" y1="70" x2="230" y2="70" class="a"/><line x1="340" y1="70" x2="410" y2="70" class="a"/><polyline points="465,95 465,130 38,130 38,70" class="l"/><text x="170" y="124">measured position fed back; error e = desired − actual</text></svg>
+<figcaption>Figure 5. Feedback loop. Observe that the controller acts on the error between desired and actual motion. Real drives often nest speed and position loops.</figcaption></figure>
+<p>A common rule for turning error into action is the PID controller:</p>
+<div class="eq">u(t) = K<sub>p</sub> e(t) + K<sub>i</sub> ∫ e(τ) dτ + K<sub>d</sub> de(t)/dt</div>
+<ul><li><b>Proportional</b> responds to the present error.</li><li><b>Integral</b> responds to accumulated error.</li><li><b>Derivative</b> responds to the rate of change of error.</li></ul>
+<p>Load measurement can add feedforward: the drive applies torque matched to the load at the start of the run, which helps reduce the start kick.</p>
+<div class="box ins"><b class="t">Control</b>Feedback corrects the difference between desired and actual motion.</div>
+
+<h2 id="section-optimisation">10. Managing Many Elevators: An Optimisation Problem</h2>
+<p>A building may have several elevators and many passengers. Which car should answer a new call? How can waiting time be reduced while keeping journey times fair and energy use sensible? These are optimisation and decision problems that draw on queueing ideas and combinatorial choices, since each assignment changes the options left. This article keeps to the motion of one elevator; dispatching is a natural next study.</p>
+
+<h2 id="section-conclusion">Conclusion</h2>
+<p>An elevator ride involves much more than movement between floors. It shows Newton’s laws, differential calculus, motion modelling, jerk and passenger comfort, optimisation and feedback control working together.</p>
+<blockquote>The next time you step into an elevator, observe how it starts, how it moves, and how it stops. Behind that apparently effortless journey lies a carefully designed mathematical system, one in which physics, calculus, modelling, optimisation and control work together to transform a simple movement into a smooth engineering experience.</blockquote>
+
+<h2>Further Mathematical Investigations</h2>
+<ol><li>How does apparent weight N/m vary with acceleration? Plot it.</li><li>Compare trapezoidal and S-curve profiles for the same distance.</li><li>What effect does jerk have on the acceleration and velocity graphs?</li><li>How does travel distance affect journey time, and when is the top speed never reached?</li><li>How does counterweight mass change the imbalance and the motor load?</li><li>Simulate a PID controller tracking a desired position. What happens as K<sub>p</sub> grows?</li><li>Minimise journey time subject to acceleration and jerk limits.</li><li>How might load, distance and energy be related?</li></ol>
+
+<h2>Sources and further reading</h2>
+<ul>
+<li><a href="https://www.iso.org/standard/73086.html" target="_blank" rel="noopener">ISO 8100-34:2021 — Lifts for the transport of persons and goods — Part 34: Measurement of lift ride quality.</a> This standard describes measurement and reporting of ride quality; it does not set acceptable or unacceptable ride-quality limits. It includes relevant performance parameters such as acceleration and jerk.</li>
+<li><a href="https://www.iso.org/standard/54395.html" target="_blank" rel="noopener">ISO 18738-1:2012 — Measurement of ride quality — Part 1: Lifts (elevators.</a> Withdrawn and superseded by ISO 8100-34:2021.</li>
+<li><a href="https://patents.google.com/patent/US8459415B2/en" target="_blank" rel="noopener">US Patent 8,459,415</a> — reference for motion-profile/control concepts. Patent material is cited as an example of engineering implementation, not as a general standard.</li>
+<li><a href="https://patents.google.com/patent/US10472208B2/en" target="_blank" rel="noopener">US Patent 10,472,208</a> — reference for elevator control/start-kick related concepts. Patent material is not treated as a universal design rule.</li>
+</ul>
+<p><small>Educational note: The equations, simulations and numerical values in this article are simplified illustrative models. They are intended to support mathematical learning, not elevator design, safety assessment or compliance evaluation.</small></p>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},G=9.81,NS="http://www.w3.org/2000/svg";
+function bind(ids,fn){ids.forEach(function(i){$(i).addEventListener("input",fn)});fn()}
+/* Animation B: apparent weight; a_signed = +a (upward) or -a (downward) */
+bind(["gm-pm","gm-pa","gm-pd"],function(){
+ var m=+$("gm-pm").value,a=+$("gm-pa").value,d=$("gm-pd").value;
+ if(d=="cv")a=0;
+ var sg={uu:1,ud:-1,dd:-1,du:1,cv:0}[d],mo={uu:"up",ud:"up",dd:"down",du:"down",cv:"constant"}[d];
+ var N=m*(G+sg*a),W=m*G,L=Math.max(8,40*N/W);
+ $("gm-pmv").textContent=m;$("gm-pav").textContent=a.toFixed(1);
+ $("gm-wa").setAttribute("y2",100+40);$("gm-na").setAttribute("y1",150);$("gm-na").setAttribute("y2",150-L);
+ $("gm-sd").textContent=(N/G).toFixed(1)+" kg";
+ $("gm-mt").textContent="motion: "+mo+" | a: "+(sg>0?"up":sg<0?"down":"zero");
+ var s=N>W+0.5?"heavier":N<W-0.5?"lighter":"normal weight";
+ $("gm-rb").innerHTML="mass = "+m+" kg | mg = "+W.toFixed(0)+" N | a = "+(sg*a).toFixed(1)+" m/s² (up positive) | N = "+N.toFixed(0)+" N | scale reads "+(N/G).toFixed(1)+" kg<br><b>Feels "+s+".</b> "+(sg>0?"N = m(g + a)":sg<0?"N = m(g − a)":"N = mg");
+});
+/* Animation 2: counterweight fixed, car mass rising; effort ~ |mc-mw| g */
+var cpl=false,cst=0;
+function cgraph(){
+ var w=+$("gm-mw").value,d="";
+ for(var m=800;m<=1800;m+=50){d+=(m>800?"L":"M")+(30+260*(m-800)/1000)+" "+(90-80*Math.abs(m-w)/1000)}
+ $("gm-cg").innerHTML='<path d="'+d+'" class="a"/><text x="2" y="12">effort ∝ |mc−mw|g</text><text x="30" y="99" font-size="9">800</text><text x="250" y="99" font-size="9">1800 kg</text><line id="gm-cgm" x1="30" y1="5" x2="30" y2="92" stroke="#c0392b" stroke-width="2"/>';
+}
+function cdraw(){
+ var c=+$("gm-mc").value,w=+$("gm-mw").value,F=(c-w)*G,off=Math.max(-1,Math.min(1,(c-w)/1000))*30;
+ $("gm-mcv").textContent=Math.round(c);$("gm-mwv").textContent=w;
+ var hc=30+60*(c-800)/1000,hw=30+60*(w-800)/1000,yc=80+off,yw=80-off;
+ $("gm-cc").setAttribute("y",yc);$("gm-cc").setAttribute("height",hc);$("gm-cw2").setAttribute("y",yw);$("gm-cw2").setAttribute("height",hw);
+ $("gm-cr1").setAttribute("y2",yc);$("gm-cr2").setAttribute("y2",yw);$("gm-ct").setAttribute("y",yc-5);
+ $("gm-ce").setAttribute("width",100*Math.min(1,Math.abs(F)/(1000*G)));
+ var x=30+260*(c-800)/1000,m=$("gm-cgm");if(m){m.setAttribute("x1",x);m.setAttribute("x2",x)}
+ var who=Math.abs(c-w)<1?"balanced":c>w?"car heavier, tends to descend":"counterweight heavier, car tends to rise";
+ $("gm-rc").innerHTML="Car "+Math.round(c)+" kg | counterweight "+w+" kg (fixed)<br>Imbalance (mc − mw)g = <b>"+F.toFixed(0)+" N</b>: "+who+"<br>Idealised imbalance magnitude ≈ "+Math.abs(F).toFixed(0)+" N";
+}
+function cstep(ts){if(!cpl)return;var f=Math.min(1,(ts-cst)/8000);$("gm-mc").value=800+1000*f;cdraw();if(f<1)requestAnimationFrame(cstep);else{cpl=false;$("gm-cplay").textContent="Play"}}
+$("gm-cplay").addEventListener("click",function(){
+ if(cpl){cpl=false;this.textContent="Play";return}
+ var c=+$("gm-mc").value;if(c>=1800)c=800;$("gm-mc").value=c;cpl=true;this.textContent="Pause";cst=performance.now()-8000*(c-800)/1000;requestAnimationFrame(cstep);
+});
+$("gm-creset").addEventListener("click",function(){cpl=false;$("gm-cplay").textContent="Play";$("gm-mc").value=800;cdraw()});
+$("gm-mw").addEventListener("input",function(){cgraph();cdraw()});$("gm-mc").addEventListener("input",function(){cpl=false;$("gm-cplay").textContent="Play";cdraw()});
+cgraph();cdraw();
+/* Animation 1: nine-step storyboard timeline (smooth-start profile, 30 m, 2.5 m/s) */
+var SD=[1.5,1.5,1,2,9,1,2,1.5,1.5],ST=21,spl=false,st=0,sl=0;
+function ramp(x){return 2.5*3*(x*x*x-x*x*x*x/2)}
+function sbState(t){
+ var i=0,acc=0;while(i<8&&t>=acc+SD[i]){acc+=SD[i];i++}
+ var tau=Math.max(0,t-3),s,v;
+ if(tau<3){var x=tau/3;s=ramp(x);v=2.5*(3*x*x-2*x*x*x)}
+ else if(tau<12){s=3.75+2.5*(tau-3);v=2.5}
+ else if(tau<15){var y=(15-tau)/3;s=30-ramp(y);v=2.5*(3*y*y-2*y*y*y)}
+ else{s=30;v=0}
+ var o=t<1.5?1:t<3?1-(t-1.5)/1.5:t<19.5?0:Math.min(1,(t-19.5)/1.5);
+ return{i:i,s:s,v:v,o:o};
+}
+function sdraw(){
+ var q=sbState(st),f=q.s/30,w=40-34*q.o;
+ $("gm-sc").setAttribute("transform","translate(0,"+(224-200*f)+")");$("gm-sw").setAttribute("y",24+200*f);
+ $("gm-dl").setAttribute("width",w);$("gm-dr").setAttribute("width",w);$("gm-dr").setAttribute("x",142-w);
+ $("gm-lv").setAttribute("opacity",q.i>=7?1:0);
+ var L=$("gm-sl").children;for(var k=0;k<9;k++)L[k].className=k==q.i?"on":"";
+ $("gm-st").value=1000*st/ST;
+ $("gm-sr").innerHTML="Step "+(q.i+1)+": <b>"+L[q.i].textContent+"</b><br>t = "+st.toFixed(1)+" s | position = "+q.s.toFixed(1)+" m | velocity = "+q.v.toFixed(2)+" m/s";
+}
+function sstep(ts){if(!spl)return;st+=(ts-sl)/1000*(+$("gm-sp").value);sl=ts;if(st>=ST){st=ST;spl=false;$("gm-splay").textContent="Play"}sdraw();if(spl)requestAnimationFrame(sstep)}
+$("gm-splay").addEventListener("click",function(){
+ if(spl){spl=false;this.textContent="Play";return}
+ if(st>=ST)st=0;spl=true;this.textContent="Pause";sl=performance.now();requestAnimationFrame(sstep);
+});
+$("gm-sreset").addEventListener("click",function(){spl=false;st=0;$("gm-splay").textContent="Play";sdraw()});
+$("gm-st").addEventListener("input",function(){spl=false;$("gm-splay").textContent="Play";st=+this.value/1000*ST;sdraw()});
+sdraw();
+/* Experiment 2: build piecewise motion profile, then sample s, v, a, j */
+var P=null,t=0,playing=false,last=0,N=600,reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function plan(D,V,A,J,mode){
+ var segs,vp;
+ if(mode=="t"){ // trapezoid: segments are [duration, a0, jerk]
+  vp=Math.min(V,Math.sqrt(D*A));var ta=vp/A,tc=(D-vp*ta)/vp;
+  segs=[[ta,A,0],[tc,0,0],[ta,-A,0]];
+ }else{ // S-curve with jerk-limited ramps
+  var Ta=function(v){return v>=A*A/J?v/A+A/J:2*Math.sqrt(v/J)};
+  if(V*Ta(V)<=D)vp=V;else{var lo=0,hi=V;for(var i=0;i<60;i++){var m=(lo+hi)/2;if(m*Ta(m)>D)hi=m;else lo=m}vp=lo}
+  var full=vp>=A*A/J,ap=full?A:Math.sqrt(vp*J),tj=ap/J,tk=full?vp/A-A/J:0,tcr=(D-vp*Ta(vp))/vp;
+  segs=[[tj,0,J],[tk,ap,0],[tj,ap,-J],[tcr,0,0],[tj,0,-J],[tk,-ap,0],[tj,-ap,J]];
+ }
+ var T=0;segs=segs.filter(function(s){return s[0]>1e-9});segs.forEach(function(s){s.t0=T;T+=s[0]});
+ var s=[0],v=[0],a=[],j=[],dt=T/N,pa=0;
+ for(var k=0;k<=N;k++){
+  var tt=k*dt,sg=segs[segs.length-1];for(var q=0;q<segs.length;q++){if(tt<=segs[q].t0+segs[q][0]+1e-12){sg=segs[q];break}}
+  var ak=sg[1]+sg[2]*(tt-sg.t0);a.push(ak);j.push(sg[2]);
+  if(k>0){v.push(v[k-1]+0.5*(a[k]+a[k-1])*dt);s.push(s[k-1]+0.5*(v[k]+v[k-1])*dt)}
+ }
+ return{T:T,s:s,v:v,a:a,j:j,D:D,mode:mode,vp:vp};
+}
+function graph(id,arr,T,lab,show){
+ var svg=$(id);svg.style.display=show?"":"none";if(!show)return;
+ var mn=Math.min.apply(0,arr.concat([0])),mx=Math.max.apply(0,arr.concat([0.01]));if(mx==mn)mx=mn+1;
+ var X=function(k){return 30+260*k/N},Y=function(y){return 90-80*(y-mn)/(mx-mn)};
+ var d="";arr.forEach(function(y,k){d+=(k?"L":"M")+X(k).toFixed(1)+" "+Y(y).toFixed(1)});
+ svg.innerHTML='<line x1="30" y1="'+Y(0)+'" x2="292" y2="'+Y(0)+'" class="g"/><path d="'+d+'" class="a"/><text x="2" y="12">'+lab+'</text><text x="2" y="96" font-size="9">0</text><text x="262" y="97" font-size="9">'+T.toFixed(1)+' s</text><line id="'+id+'m" x1="30" y1="5" x2="30" y2="95" stroke="#c0392b" stroke-width="2"/>';
+}
+function build(){
+ var D=+$("gm-D").value,V=+$("gm-V").value,A=+$("gm-A").value,J=+$("gm-J").value,M=$("gm-M").value;
+ $("gm-Dv").textContent=D;$("gm-Vv").textContent=V.toFixed(1);$("gm-Av").textContent=A.toFixed(1);$("gm-Jv").textContent=J.toFixed(1);
+ P=plan(D,V,A,J,M);graph("gm-gs",P.s,P.T,"s (m)",1);graph("gm-gv",P.v,P.T,"v (m/s)",1);graph("gm-ga",P.a,P.T,"a (m/s²)",1);graph("gm-gj",P.j,P.T,"j (m/s³)",M=="s");
+ t=0;playing=false;$("gm-play").textContent="Play";draw();
+}
+function draw(){
+ var k=Math.min(N,Math.max(0,Math.round(t/P.T*N)));
+ var f=P.s[k]/P.D;$("gm-car").setAttribute("y",220-200*f);$("gm-cw").setAttribute("y",20+200*f);
+ ["gm-gs","gm-gv","gm-ga","gm-gj"].forEach(function(i){var m=$(i+"m");if(m){var x=30+260*k/N;m.setAttribute("x1",x);m.setAttribute("x2",x)}});
+ $("gm-T").value=1000*t/P.T;
+ $("gm-ra").innerHTML="t = "+t.toFixed(2)+" s / predicted total <b>"+P.T.toFixed(2)+" s</b> &nbsp;|&nbsp; s = "+P.s[k].toFixed(2)+" m &nbsp;|&nbsp; v = "+P.v[k].toFixed(2)+" m/s &nbsp;|&nbsp; a = "+P.a[k].toFixed(2)+" m/s²"+(P.mode=="s"?" &nbsp;|&nbsp; j = "+P.j[k].toFixed(2)+" m/s³":" &nbsp;|&nbsp; j undefined at the jumps")+(P.vp<+$("gm-V").value-1e-6?"<br>Top speed not reached on this short trip.":"");
+}
+function tick(ts){if(!playing)return;var dt=(ts-last)/1000;last=ts;t+=dt;if(t>=P.T){t=P.T;playing=false;$("gm-play").textContent="Play"}draw();if(playing)requestAnimationFrame(tick)}
+$("gm-play").addEventListener("click",function(){
+ if(playing){playing=false;this.textContent="Play";return}
+ if(t>=P.T)t=0;playing=true;this.textContent="Pause";last=performance.now();requestAnimationFrame(tick);
+});
+$("gm-reset").addEventListener("click",build);
+$("gm-T").addEventListener("input",function(){playing=false;$("gm-play").textContent="Play";t=+this.value/1000*P.T;draw()});
+["gm-D","gm-V","gm-A","gm-J","gm-M"].forEach(function(i){$(i).addEventListener("input",build)});
+build();
+if(reduce){["gm-splay","gm-cplay"].forEach(function(i){$(i).disabled=true});$("gm-sr").insertAdjacentHTML("afterend","<p><small>Reduced motion is on: use the sliders to step through the animations.</small></p>");$("gm-ra").insertAdjacentHTML("beforebegin","<p><small>Reduced motion is on: use the time scrub slider to step through the trip.</small></p>")}
+})();
+</script></body></html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Three Theorems That Turn Fields into Engineering Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Figtree:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5f6;--ink:#17212b;--mut:#51606d;--card:#ffffff;--line:#d5dce1;--teal:#1f8a7d;--coral:#d9482b;--eq:#e6edef;--stage:#12161a;--stage-ink:#dfe7ec;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1418;--ink:#e6ecf0;--mut:#9aa8b4;--card:#161c23;--line:#28323c;--teal:#4fc3b3;--coral:#ff7a5c;--eq:#1c242c}}
+:root[data-theme="dark"]{--bg:#0f1418;--ink:#e6ecf0;--mut:#9aa8b4;--card:#161c23;--line:#28323c;--teal:#4fc3b3;--coral:#ff7a5c;--eq:#1c242c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 "Literata",Georgia,"Times New Roman",serif}
+h1,h2,h3,.sans{font-family:"Figtree","Segoe UI",system-ui,sans-serif}
+.hero{display:grid;grid-template-columns:1fr;gap:28px;max-width:1040px;margin:0 auto;padding:40px 22px 24px;align-items:center}
+@media(min-width:820px){.hero{grid-template-columns:1.25fr 1fr;padding-top:64px}}
+h1{font-size:clamp(2rem,5.5vw,3.2rem);line-height:1.1;margin:0 0 16px;letter-spacing:-.02em}
+.dek{font-size:1.1rem;color:var(--mut);margin:0 0 18px}
+.by{font:500 .92rem/1.5 "Figtree",system-ui,sans-serif;color:var(--mut)}
+.by b{color:var(--ink)}
+.stage{background:var(--stage);border-radius:10px;overflow:hidden;margin:0}
+.stage video{display:block;width:100%;max-width:340px;margin:0 auto;height:auto;max-height:70vh}
+figcaption{font:.84rem/1.5 "Figtree",system-ui,sans-serif;color:var(--mut);padding:8px 2px 0}
+.stage+figcaption{padding-left:0}
+article{max-width:720px;margin:0 auto;padding:8px 22px 64px}
+article p{margin:0 0 1.1em}
+h2{font-size:1.75rem;line-height:1.2;margin:2.4em 0 .5em;letter-spacing:-.01em}
+h3{font-size:1.1rem;margin:1.6em 0 .4em}
+.eq{background:var(--eq);border-radius:8px;padding:16px 18px;margin:1.2em 0;text-align:center;font:italic 1.2rem/1.6 "Literata",Georgia,serif;overflow-x:auto;white-space:nowrap}
+.eq small{display:block;font:500 .8rem/1.4 "Figtree",system-ui,sans-serif;font-style:normal;color:var(--mut);margin-top:4px;white-space:normal}
+.fig{margin:1.4em 0}
+.fig svg{display:block;width:100%;height:auto;background:var(--stage);border-radius:10px}
+.fig .t{fill:var(--stage-ink);font:12px "Figtree",system-ui,sans-serif}
+.use{border-left:4px solid var(--teal);padding:2px 0 2px 16px;margin:1.4em 0}
+.use.alt{border-left-color:var(--coral)}
+.use h3{margin-top:.2em}
+ul{padding-left:1.2em;margin:0 0 1.1em}
+li{margin-bottom:.45em}
+.tblwrap{overflow-x:auto;margin:1.4em 0}
+table{border-collapse:collapse;width:100%;min-width:560px;font:.92rem/1.5 "Figtree",system-ui,sans-serif}
+caption{text-align:left;font-weight:700;padding-bottom:8px}
+th,td{padding:9px 12px;text-align:left;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+tbody:last-child tr:last-child td{border-bottom:2px solid var(--ink)}
+.hero-art{display:block;width:100%;max-width:360px;margin:0 auto;height:auto;background:var(--stage);border-radius:10px}
+.hero-art .t{fill:var(--stage-ink);font:12px "Figtree",system-ui,sans-serif}
+.spin{transform-box:fill-box;transform-origin:center;animation:sp 3s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.flow{stroke-dasharray:5 7;animation:fl 1.6s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-24}}
+.pulse{animation:pu 2.4s ease-in-out infinite}
+@keyframes pu{0%,100%{opacity:.25}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.spin,.flow,.pulse{animation:none}}
+footer{max-width:720px;margin:0 auto;padding:0 22px 48px;color:var(--mut);font:.85rem/1.6 "Figtree",system-ui,sans-serif}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div>
+    <h1>Three Theorems That Turn Fields into Engineering Design</h1>
+    <p class="dek">Green, Stokes and Gauss connect local behaviour throughout a field with global measurements along or across its boundary—a principle at the heart of electromagnetics, fluid mechanics, heat transfer and computational engineering.</p>
+    <p class="by"><b>Vaitheeswaran Gnanaraj</b><br>Retired Professor of Mathematics, Thiagarajar College of Engineering, Madurai</p>
+  </div>
+  <figure style="margin:0">
+    <svg class="hero-art" viewBox="0 0 320 320" role="img" aria-label="Four animated panels: divergence, gradient, curl and a travelling wave">
+      <g fill="#1a2128"><rect x="0" y="0" width="156" height="156" rx="8"/><rect x="164" y="0" width="156" height="156" rx="8"/><rect x="0" y="164" width="156" height="156" rx="8"/><rect x="164" y="164" width="156" height="156" rx="8"/></g>
+      <g stroke="#ff7a5c" stroke-width="2" class="flow"><line x1="78" y1="68" x2="78" y2="18"/><line x1="78" y1="68" x2="78" y2="118"/><line x1="78" y1="68" x2="28" y2="68"/><line x1="78" y1="68" x2="128" y2="68"/><line x1="78" y1="68" x2="43" y2="33"/><line x1="78" y1="68" x2="113" y2="33"/><line x1="78" y1="68" x2="43" y2="103"/><line x1="78" y1="68" x2="113" y2="103"/></g>
+      <circle cx="78" cy="68" r="5" fill="#ff7a5c"/><text class="t" x="12" y="146">Divergence</text>
+      <g fill="none" stroke="#4fc3b3" stroke-width="1.2" opacity=".7"><circle cx="242" cy="68" r="12"/><circle cx="242" cy="68" r="26"/><circle cx="242" cy="68" r="40"/><circle cx="242" cy="68" r="54"/></g>
+      <line class="pulse" x1="242" y1="68" x2="284" y2="36" stroke="#ff7a5c" stroke-width="3"/><text class="t" x="176" y="146">Gradient</text>
+      <circle class="spin" cx="78" cy="232" r="38" fill="none" stroke="#4fc3b3" stroke-width="2.5" stroke-dasharray="40 14"/>
+      <line class="pulse" x1="78" y1="250" x2="78" y2="208" stroke="#ff7a5c" stroke-width="3"/><text class="t" x="12" y="310">Curl</text>
+      <path class="flow" d="M176 232 q 17 -36 34 0 t 34 0 t 34 0 t 34 0" fill="none" stroke="#4fc3b3" stroke-width="2.5"/><text class="t" x="176" y="310">Wave</text>
+    </svg>
+    <figcaption>Original animation: four local operators. Divergence spreads outward, the gradient points uphill, curl spins, and the wave operator travels.</figcaption>
+  </figure>
+</header>
+
+<article>
+<p>The animation above shows four differential operators acting on a field at a single point. Engineers rarely care about one point, though. A pipe has a wall, a coil has a loop, a chip has a surface. The three theorems below connect what the operators do at every point inside a region to what the field does along its edge, and that link lets you replace a hard calculation with an easy one.</p>
+
+<h2>The central idea: local behaviour and global measurement</h2>
+<p>These three theorems share a mathematical philosophy: a differential quantity describing behaviour locally throughout a region can be integrated and related to a measurement on the region’s boundary. This connection lets engineers choose whichever description—local or global—is more convenient for the problem.</p>
+<div class="use"><h3>Three mathematical bridges</h3>
+<ul><li><b>Green (2D):</b> local planar rotation over an area ↔ circulation around its boundary.</li>
+<li><b>Stokes (3D):</b> curl through a surface ↔ circulation along the surface boundary.</li>
+<li><b>Gauss (3D):</b> divergence throughout a volume ↔ net outward flux through its closed surface.</li></ul>
+<p>The theorems do not guarantee that one side is always easier to calculate. They provide equivalent descriptions; the geometry, symmetry and field determine which side is most useful.</p></div>
+<h2>Green’s theorem: area from the boundary alone</h2>
+<div class="eq">∮<sub>C</sub> (P dx + Q dy) = ∬<sub>R</sub> (∂Q/∂x − ∂P/∂y) dA<small>Circulation around a closed plane curve C equals the total 2D curl over the region R it encloses.</small></div>
+<div class="use alt"><h3>Conditions</h3><p>For the standard form, C is a positively oriented (counterclockwise), piecewise-smooth, simple closed curve; R is the region it encloses; and P and Q have continuous first partial derivatives on an open set containing R.</p></div>
+
+<div class="fig"><svg viewBox="0 0 240 160" role="img" aria-label="Small spinning circulations inside a closed curve, with a point travelling along the boundary">
+<path id="gp" d="M40 90 C30 40 90 20 130 30 C190 40 210 80 180 120 C150 150 60 150 40 90Z" fill="rgba(79,195,179,.12)" stroke="#4fc3b3" stroke-width="2"/>
+<g fill="none" stroke="#4fc3b3" stroke-width="1.5" stroke-dasharray="22 9" opacity=".85">
+<circle class="spin" cx="85" cy="70" r="8"/><circle class="spin" cx="120" cy="60" r="8"/><circle class="spin" cx="155" cy="72" r="8"/>
+<circle class="spin" cx="75" cy="105" r="8"/><circle class="spin" cx="110" cy="95" r="8"/><circle class="spin" cx="145" cy="105" r="8"/><circle class="spin" cx="115" cy="125" r="8"/>
+</g>
+<circle r="5" fill="#ff7a5c"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#gp"/></animateMotion></circle>
+<text class="t" x="10" y="150">Interior spins cancel; only the edge remains</text></svg>
+<figcaption>Every tiny interior rotation cancels against its neighbour, so only the rotation along the boundary survives. That is the whole proof idea.</figcaption></div>
+
+<div class="use"><h3>Engineering use: surveying, CAD and the shoelace formula</h3>
+<p>Choose P = −y/2 and Q = x/2. The integrand becomes 1, so the right side is simply the area, and the area is A = ½ ∮ (x dy − y dx). For a polygon with vertices (xᵢ, yᵢ) this collapses into the shoelace formula, A = ½ |Σ (xᵢyᵢ₊₁ − xᵢ₊₁yᵢ)|. The line-integral principle underlies boundary-based area measurement, including planimeter concepts, and is used in CAD, GIS and surveying software to compute polygon areas from boundary coordinates.</p>
+<p><b>Check.</b> Triangle (0,0), (4,0), (0,3): ½ [(0·0 − 4·0) + (4·3 − 0·0) + (0·0 − 0·3)] = ½ · 12 = 6, matching ½ · 4 · 3.</p></div>
+
+<h2>Stokes’ theorem: circulation and induced voltage</h2>
+<div class="eq">∮<sub>∂S</sub> F · dr = ∬<sub>S</sub> (∇ × F) · n̂ dS<small>Circulation around the rim of a surface equals the flux of the curl through that surface.</small></div>
+
+<div class="fig"><svg viewBox="0 0 240 160" role="img" aria-label="A dome-shaped surface with its rim traced by a moving point and normal arrows pulsing">
+<path d="M50 105 Q120 -5 190 105 A70 22 0 0 1 50 105Z" fill="rgba(79,195,179,.14)" stroke="#4fc3b3" stroke-width="1.5"/>
+<path id="sr" d="M50 105 A70 22 0 1 1 190 105 A70 22 0 1 1 50 105" fill="none" stroke="#4fc3b3" stroke-width="2"/>
+<g stroke="#ff7a5c" stroke-width="2" class="pulse"><line x1="95" y1="78" x2="95" y2="52"/><line x1="120" y1="70" x2="120" y2="40"/><line x1="145" y1="78" x2="145" y2="52"/></g>
+<circle r="5" fill="#ff7a5c"><animateMotion dur="6s" repeatCount="indefinite"><mpath href="#sr"/></animateMotion></circle>
+<text class="t" x="10" y="150">Any surface with the same rim gives the same flux</text></svg>
+<figcaption>The red arrows are the curl through the surface; the moving point is the circulation along its rim. The two totals agree for the same oriented boundary. Because the divergence of a curl is zero (for a sufficiently smooth field), the flux of curl is independent of which admissible spanning surface is chosen.</figcaption></div>
+
+<div class="use"><h3>Engineering use: Faraday’s law, transformers and lift</h3>
+<p>For a wire loop, the induced voltage is ε = ∮ E · dl. Stokes turns that into a surface integral of ∇ × E, and Faraday’s law says it equals −dΦ/dt. The result is the local statement ∇ × E = −∂B/∂t, which governs generators, transformers, induction heating and eddy-current brakes. The loop is what you wire; the surface is what the magnetic flux crosses, and Stokes guarantees you can pick whichever is easier.</p>
+<p>In aerodynamics the same step links vorticity to circulation Γ = ∮ V · dl around an aerofoil. Under the idealized assumptions of steady, incompressible, two-dimensional flow and an appropriate circulation/sign convention, the Kutta–Joukowski relation gives lift per unit span as L′ = ρ U Γ. This connects circulation around an aerofoil to its lift.</p></div>
+
+<h2>Gauss’s divergence theorem: conservation in a box</h2>
+<div class="eq">∯<sub>S</sub> F · n̂ dS = ∭<sub>V</sub> (∇ · F) dV<small>Net outward flux through a closed surface equals the total source strength inside it.</small></div>
+<div class="use alt"><h3>Conditions</h3><p>S is a closed, piecewise-smooth surface enclosing volume V; the unit normal is directed outward; and F has continuous first derivatives in a region containing V.</p></div>
+
+<div class="fig"><svg viewBox="0 0 240 160" role="img" aria-label="Arrows flowing outward from a source through a closed surface">
+<ellipse cx="120" cy="80" rx="52" ry="44" fill="rgba(79,195,179,.12)" stroke="#4fc3b3" stroke-width="2"/>
+<g stroke="#ff7a5c" stroke-width="2" fill="none" class="flow">
+<line x1="120" y1="80" x2="190" y2="80"/><line x1="120" y1="80" x2="169" y2="129"/><line x1="120" y1="80" x2="120" y2="150"/><line x1="120" y1="80" x2="71" y2="129"/>
+<line x1="120" y1="80" x2="50" y2="80"/><line x1="120" y1="80" x2="71" y2="31"/><line x1="120" y1="80" x2="120" y2="10"/><line x1="120" y1="80" x2="169" y2="31"/></g>
+<circle cx="120" cy="80" r="4" fill="#ff7a5c"/>
+<text class="t" x="10" y="150">Source inside, flux through the wall</text></svg>
+<figcaption>A positive divergence inside means more field leaves through the surface than enters. The theorem says the two counts always agree.</figcaption></div>
+
+<div class="use alt"><h3>Engineering use: Gauss’s law, heat balance and CFD</h3>
+<p><b>Electrostatics.</b> The integral form ∯ E · dA = Q/ε₀ becomes ∇ · E = ρ/ε₀. When the geometry is symmetric, the integral solves the field without any differentiation. For a coaxial cable with line charge λ, a cylindrical Gaussian surface of radius r gives E = λ / (2π ε₀ r), the starting point for insulation and capacitance design.</p>
+<p><b>Conservation laws.</b> Apply the theorem to a control volume and mass conservation becomes ∂ρ/∂t + ∇ · (ρv) = 0. Heat and species balances follow the same pattern. The finite-volume method used in CFD packages sums face fluxes over each cell, which is the divergence theorem written as code.</p>
+<p><b>Check.</b> Take F = (x, y, z) on a sphere of radius R. The surface side is R · 4πR² = 4πR³. The volume side is ∇ · F = 3 times (4/3)πR³, which is 4πR³ again.</p></div>
+
+<h2>How the three fit together: one principle, three settings</h2>
+<div class="tblwrap"><table>
+<caption>Table 1. Integral theorems of vector calculus and their engineering roles</caption>
+<thead><tr><th>Theorem</th><th>Local operator</th><th>Boundary quantity</th><th>Typical engineering use</th></tr></thead>
+<tbody>
+<tr><td>Green</td><td>2D curl, ∂Q/∂x − ∂P/∂y</td><td>Line integral around a plane curve</td><td>Areas from boundary coordinates, planar flow, work around a closed path</td></tr>
+<tr><td>Stokes</td><td>Curl, ∇ × F</td><td>Circulation around a rim</td><td>Faraday’s law, induced EMF, vorticity and lift</td></tr>
+<tr><td>Gauss</td><td>Divergence, ∇ · F</td><td>Flux through a closed surface</td><td>Gauss’s law, mass and heat balances, finite-volume CFD</td></tr>
+</tbody></table></div>
+<p>Green’s theorem is Stokes’ theorem restricted to a flat surface, and both are special cases of one general statement about boundaries. When you meet a problem with a loop, a rim or a wall, ask which version of that statement lets you integrate over the easier of the two sets.</p>
+
+<h2>Household engineering: inside a washing machine</h2>
+<p>A washing machine is a compact laboratory for all three ideas. Each one shows up at a different point in the cycle.</p>
+
+<div class="fig"><svg viewBox="0 0 240 160" role="img" aria-label="A washing machine drum with clothes rotating and a vertical arrow showing the curl direction">
+<circle cx="120" cy="80" r="58" fill="rgba(79,195,179,.10)" stroke="#4fc3b3" stroke-width="3"/>
+<g class="spin" style="animation-duration:5s"><circle cx="120" cy="38" r="7" fill="#dfe7ec"/><circle cx="162" cy="80" r="7" fill="#9aa8b4"/><circle cx="120" cy="122" r="7" fill="#dfe7ec"/><circle cx="78" cy="80" r="7" fill="#9aa8b4"/></g>
+<line class="pulse" x1="120" y1="86" x2="120" y2="52" stroke="#ff7a5c" stroke-width="3"/><circle cx="120" cy="80" r="3" fill="#ff7a5c"/>
+<text class="t" x="10" y="150">Spin cycle: curl of the velocity = 2ω along the axis</text></svg>
+<figcaption>In the spin cycle the load moves like a rigid rotating body, so the red curl arrow lies along the drum axis.</figcaption></div>
+
+<div class="use"><h3>The drum: curl of the velocity field</h3>
+<p>During the spin cycle the water and clothes rotate rigidly, so v = ω × r. Computing the curl gives ∇ × v = 2ω: the curl is twice the angular velocity, directed along the drum axis. During the wash cycle the agitator or tumbling drum adds swirling vortices, and the vorticity ∇ × v tells designers where the water is churning clothes and where it is stagnant. CFD studies use exactly this to improve cleaning performance and reduce tangling.</p></div>
+
+<div class="use"><h3>The motor: Faraday’s law through Stokes’ theorem</h3>
+<p>In induction motors, changing magnetic fields induce rotor currents; their interaction with the magnetic field produces torque. Faraday’s law, expressed locally as ∇ × E = −∂B/∂t and connected to a coil voltage through Stokes’ theorem, is central to electromagnetic induction. Motor designs differ in how they use this principle, so this is not a description of every brushless motor architecture.</p></div>
+
+<div class="use alt"><h3>The water: divergence and incompressibility</h3>
+<p>Water is approximately incompressible, so ∇ · v = 0 in the idealized model. Gauss’s theorem then implies zero net volume flux across any closed control surface (assuming no sources or sinks), a conservation constraint represented cell by cell in finite-volume CFD.</p></div>
+
+<div class="tblwrap"><table>
+<caption>Table 2. The three theorems around the home</caption>
+<thead><tr><th>Appliance</th><th>Theorem</th><th>What it explains</th></tr></thead>
+<tbody>
+<tr><td>Washing machine drum</td><td>Stokes (curl)</td><td>Vorticity of the wash water, rigid rotation in spin, ∇ × v = 2ω</td></tr>
+<tr><td>Washing machine motor</td><td>Stokes (Faraday)</td><td>Induced voltage and torque from the changing flux</td></tr>
+<tr><td>Induction cooktop</td><td>Stokes (Faraday)</td><td>Eddy currents heat the pan from the changing magnetic flux</td></tr>
+<tr><td>Room or refrigerator</td><td>Gauss</td><td>Heat balance: net heat flux through the walls equals the source inside</td></tr>
+<tr><td>Water pipe or tank</td><td>Gauss</td><td>Conservation of volume, ∇ · v = 0 for incompressible flow</td></tr>
+</tbody></table></div>
+
+<h2>Common misconceptions</h2>
+<div class="use alt"><h3>1. Curl and circulation are the same</h3><p><b>Not quite.</b> Curl is a local differential measure of rotational tendency. Circulation is the line integral of the tangential component of a vector field along a curve.</p></div>
+<div class="use alt"><h3>2. Divergence is the magnitude of a field</h3><p><b>No.</b> Divergence measures net local outflow per unit volume. A field can have a large magnitude and zero divergence, or a small magnitude with nonzero divergence.</p></div>
+<div class="use alt"><h3>3. The theorem always makes the calculation easier</h3><p><b>Not necessarily.</b> The theorem gives equivalent forms. The engineer chooses the form that is simpler analytically, computationally or physically.</p></div>
+<h2>Computational verification: Gauss on a sphere</h2>
+<p>Let F = (x, y, z) and consider a sphere of radius R centered at the origin. On the sphere, F = R n̂, so the outward flux is</p>
+<div class="eq">∯<sub>S</sub> F · n̂ dS = R(4πR²) = 4πR³</div>
+<p>Meanwhile, ∇ · F = 3 throughout the volume, giving</p>
+<div class="eq">∭<sub>V</sub> (∇ · F) dV = 3(4/3 πR³) = 4πR³</div>
+<p>The two sides agree. This hand verification can be followed by a symbolic or numerical Python experiment in which R is varied and both expressions are evaluated.</p>
+<h2>An engineering decision guide</h2>
+<div class="tblwrap"><table><caption>Which theorem should I consider?</caption><thead><tr><th>Problem clue</th><th>Consider</th><th>Key quantity</th></tr></thead><tbody><tr><td>Closed curve in a plane; work or circulation</td><td>Green</td><td>2D curl</td></tr><tr><td>Loop bounding a surface; induced voltage or vorticity</td><td>Stokes</td><td>Curl and circulation</td></tr><tr><td>Closed surface; net flow, charge or heat balance</td><td>Gauss</td><td>Divergence and flux</td></tr></tbody></table></div>
+<h3>Teaching note</h3>
+<p>Show the animation first and ask students which panel illustrates each theorem. The divergence panel goes with Gauss and the curl panel with Stokes and Green. Then give them one of the three checks above to confirm by hand.</p>
+<div class="use"><h3>The takeaway</h3><p>Green, Stokes and Gauss are more than three formulas. They are manifestations of one powerful principle: local behaviour throughout a field can often be understood through a global measurement at its boundary. For engineers, this principle transforms physical systems into tractable mathematical models—and ultimately into designs, simulations and technologies.</p></div>
+</article>
+<footer>VG Academic Publications. Engineering Mathematics Simplified.</footer>
+<script>
+try{if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.querySelectorAll("svg").forEach(function(s){if(s.pauseAnimations)s.pauseAnimations()})}}catch(e){}
+</script>
+</body>
+</html>

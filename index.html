@@ -26,13 +26,34 @@
           <div class="nav-submenu" id="research-subnav" hidden>
             <a href="#research-toolkit">Research Prompt Toolkit</a>
             <a href="#publications-title">Research Preprints</a>
+
           </div>
         </div>
-        <a href="#ai">AI &amp; Mathematics</a>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="ai-mathematics-subnav">AI &amp; Mathematics <span aria-hidden="true">⌄</span></button>
+          <div class="nav-submenu" id="ai-mathematics-subnav" hidden>
+            <a href="#ai-learning">AI-Assisted Mathematical Learning</a>
+            <a href="#ai-research">AI in Mathematical Research</a>
+          </div>
+        </div>
         <a href="#quiz-competition">Quiz</a>
-        <a href="#temple">Temple Engineering</a>
-        <a href="#videos">Videos</a>
-        <a href="#resources">Resources</a>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="videos-subnav">Videos <span aria-hidden="true">⌄</span></button>
+          <div class="nav-submenu" id="videos-subnav" hidden>
+            <a href="#videos">Video Library</a>
+            <a href="#math-video-lab">Math Video Lab – Interactive Articles</a>
+            <a href="#video-visual-learning">Video &amp; Visual Learning Hub</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="resources-subnav">Resources <span aria-hidden="true">⌄</span></button>
+          <div class="nav-submenu" id="resources-subnav" hidden>
+            <a href="#resources">Resource Library</a>
+            <a href="#research-toolkit">Research Prompt Toolkit</a>
+            <a href="#teaching-resources-library">Teaching Resources</a>
+            <a href="#temple">Temple Mathematics and Engineering</a>
+          </div>
+        </div>
         <div class="nav-dropdown">
           <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="teaching-resources-subnav">Teaching Resources <span aria-hidden="true">⌄</span></button>
           <div class="nav-submenu" id="teaching-resources-subnav" hidden>
@@ -46,7 +67,7 @@
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a class="search-link" href="#journal" aria-label="Find existing posts">⌕</a>
+      <a class="search-link" href="#journal" aria-label="Browse journal posts" title="Browse journal posts">⌕</a>
     </div>
   </header>
 
@@ -59,17 +80,37 @@
         <p class="hero-intro">Exploring mathematics through teaching, modelling, computation, engineering applications and emerging AI technologies.</p>
         <div class="hero-actions"><a class="button button-light" href="#mathematics">Explore mathematics <span aria-hidden="true">↗</span></a></div>
       </div>
+      <div class="hero-visuals">
       <div class="hero-art">
         <svg viewBox="0 0 520 450" role="img" aria-labelledby="hero-visual-title hero-visual-desc">
           <title id="hero-visual-title">A mathematical curve across a coordinate plane</title>
           <desc id="hero-visual-desc">A gold curve connects points on a subtle grid, surrounded by mathematical symbols.</desc>
           <defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M 28 0 L 0 0 0 28" fill="none" stroke="#90a8c3" stroke-opacity=".18" stroke-width="1"/></pattern><linearGradient id="wash" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#8eb2d2" stop-opacity=".25"/><stop offset="1" stop-color="#bf9958" stop-opacity=".12"/></linearGradient></defs>
           <rect width="520" height="450" fill="url(#grid)"/><circle cx="276" cy="226" r="153" fill="url(#wash)" stroke="#8eb2d2" stroke-opacity=".45"/><circle cx="276" cy="226" r="113" fill="none" stroke="#d3a958" stroke-opacity=".7" stroke-dasharray="3 8"/>
-          <path class="hero-curve" d="M82 320 C140 327 155 98 224 133 S302 354 374 283 409 174 466 142" fill="none" stroke="#f0c875" stroke-width="3"/><path d="M94 355 H463 M130 386 V72" fill="none" stroke="#d9e4ef" stroke-opacity=".55" stroke-width="1.5"/>
+          <path id="hero-curve" class="hero-curve" pathLength="1" d="M82 320 C140 327 155 98 224 133 S302 354 374 283 409 174 466 142" fill="none" stroke="#f0c875" stroke-width="3"/><path d="M94 355 H463 M130 386 V72" fill="none" stroke="#d9e4ef" stroke-opacity=".55" stroke-width="1.5"/>
           <g fill="#f2f5f8" font-family="Georgia,serif"><text x="270" y="225" font-size="42">∇</text><text x="177" y="116" font-size="28">∫</text><text x="374" y="342" font-size="28">λ</text><text x="415" y="103" font-size="24">π</text></g>
-          <circle cx="224" cy="133" r="5" fill="#f0c875"/><circle cx="374" cy="283" r="5" fill="#f0c875"/>
+          <g class="hero-motion-points" aria-hidden="true">
+            <circle r="5" fill="#f0c875"><animateMotion begin="3.4s" dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;0.5;1"><mpath href="#hero-curve"/></animateMotion></circle>
+            <circle r="5" fill="#f0c875"><animateMotion begin="7.9s" dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;0.5;1"><mpath href="#hero-curve"/></animateMotion></circle>
+          </g>
+          <g class="hero-static-points" aria-hidden="true"><circle cx="224" cy="133" r="5" fill="#f0c875"/><circle cx="374" cy="283" r="5" fill="#f0c875"/></g>
         </svg>
         <div class="figure-note"><span class="figure-dot"></span> A curve becomes a way to ask questions</div>
+      </div>
+      <section class="hero-video-panel" aria-label="Featured GNANA-MATH video">
+        <div class="hero-video-frame">
+          <video id="hero-video" width="720" height="1280" muted loop playsinline preload="metadata" aria-label="GNANA-MATH featured mathematical video, approximately 33 seconds">
+            <source src="GNANA_MATH_LAB/Video-11364.mp4" type="video/mp4">
+            Your browser does not support embedded video.
+          </video>
+          <p class="hero-video-error" id="hero-video-error" role="status" hidden>The featured video could not be loaded.</p>
+        </div>
+        <div class="hero-video-controls" aria-label="Video controls">
+          <button id="hero-video-play" type="button" aria-controls="hero-video" aria-label="Pause homepage video">Pause</button>
+          <button id="hero-video-sound" type="button" aria-controls="hero-video" aria-label="Turn video sound on" aria-pressed="false">Sound off</button>
+        </div>
+        <p class="hero-video-caption">GNANA-MATH · Featured learning video</p>
+      </section>
       </div>
       <div class="hero-bottom"><span>AN ACADEMIC KNOWLEDGE PLATFORM</span><span>01 / LEARN · MODEL · DISCOVER</span></div>
     </section>
@@ -86,7 +127,7 @@
     </section>
 
     <section class="topic-hub section" id="mathematics">
-      <div class="section-heading"><div><p class="eyebrow eyebrow-dark">MATHEMATICS</p><h2>Ideas with room to grow.</h2></div><p>Each topic can build from an intuitive idea toward equations, examples, applications and experiments.</p></div>
+      <div class="section-heading"><div><p class="eyebrow eyebrow-dark">MATHEMATICS</p><h2>Ideas with room to grow.</h2></div><p>Browse core mathematics topics. Individual learning pathways are still in development.</p></div>
       <div class="topic-grid">
         <article class="topic-card"><span class="topic-mark">01</span><h3>Calculus</h3><p>Limits, derivatives, integrals, multivariable and vector calculus.</p><span class="coming">LEARNING PATH IN DEVELOPMENT</span></article>
         <article class="topic-card"><span class="topic-mark">02</span><h3>Differential Equations</h3><p>Ordinary and partial differential equations, from models to numerical solutions.</p><span class="coming">LEARNING PATH IN DEVELOPMENT</span></article>
@@ -102,6 +143,11 @@
     <section class="pathway" id="engineering">
       <div class="pathway-copy"><p class="eyebrow">ENGINEERING MATHEMATICS</p><h2>From symbols<br>to systems.</h2><p>Explore how mathematical ideas describe engineering systems. The topic hubs will grow around concepts, worked examples and applications.</p><a class="text-link" href="#journal">Start with existing calculus posts <span aria-hidden="true">→</span></a></div>
       <div class="pathway-steps" aria-label="Mathematics to real-world applications pathway"><div><span>01</span><strong>Mathematics</strong><small>Understand the idea</small></div><i aria-hidden="true">↓</i><div><span>02</span><strong>Engineering</strong><small>Describe a system</small></div><i aria-hidden="true">↓</i><div><span>03</span><strong>Computation</strong><small>Explore a model</small></div><i aria-hidden="true">↓</i><div><span>04</span><strong>Applications</strong><small>Ask what it can show</small></div></div>
+
+    </section>
+    <section class="engineering-topics section" aria-labelledby="engineering-topics-title">
+      <div class="section-heading"><div><p class="eyebrow eyebrow-dark">ENGINEERING MATHEMATICS</p><h2 id="engineering-topics-title">Build the foundations.</h2></div><p>Concise topic pathways for engineering learners. Detailed objectives and practice sets will be added as verified teaching material is supplied.</p></div>
+      <p class="learning-sequence"><span>CONCEPT</span> → <span>FORMULA</span> → <span>WORKED EXAMPLE</span> → <span>ENGINEERING APPLICATION</span> → <span>EXPERIMENT</span></p>
       <div class="calculus-learning-experience" aria-labelledby="calculus-experience-title">
         <header class="calculus-experience-intro">
           <p class="eyebrow eyebrow-dark">A VISUAL LEARNING EXPERIENCE</p>
@@ -178,22 +224,18 @@
           </article>
         </div>
       </div>
-    </section>
-    <section class="engineering-topics section" aria-labelledby="engineering-topics-title">
-      <div class="section-heading"><div><p class="eyebrow eyebrow-dark">ENGINEERING MATHEMATICS</p><h2 id="engineering-topics-title">Build the foundations.</h2></div><p>Concise topic pathways for engineering learners. Detailed objectives and practice sets will be added as verified teaching material is supplied.</p></div>
-      <div class="engineering-tags quick-reference-topics" role="group" aria-label="Filter Engineering Mathematics quick reference sheets">
-        <button class="quick-reference-topic-button" type="button" data-topic="all" aria-pressed="true">All Quick Reference Sheets</button>
-        <button class="quick-reference-topic-button" type="button" data-topic="calculus" aria-pressed="false">Calculus</button>
-        <button class="quick-reference-topic-button" type="button" data-topic="differential-equations" aria-pressed="false">Differential Equations</button>
-        <button class="quick-reference-topic-button" type="button" data-topic="linear-algebra" aria-pressed="false">Linear Algebra</button>
-        <button class="quick-reference-topic-button" type="button" data-topic="transforms" aria-pressed="false">Transforms</button>
-        <button class="quick-reference-topic-button" type="button" data-topic="probability-statistics" aria-pressed="false">Probability &amp; Statistics</button>
-        <button class="quick-reference-topic-button" type="button" data-topic="numerical-methods" aria-pressed="false">Numerical Methods</button>
-        <button class="quick-reference-topic-button" type="button" data-topic="mathematical-modelling" aria-pressed="false">Mathematical Modelling</button>
-      </div>
-      <div class="learning-sequence"><span>CONCEPT</span> → <span>FORMULA</span> → <span>WORKED EXAMPLE</span> → <span>ENGINEERING APPLICATION</span> → <span>EXPERIMENT</span></div>
       <section class="quick-reference-explorer" id="quick-reference-explorer" aria-labelledby="quick-reference-explorer-title">
         <div class="quick-reference-explorer-heading"><p class="eyebrow eyebrow-dark">ENGINEERING MATHEMATICS / REFERENCE MATERIAL</p><h3 id="quick-reference-explorer-title">Quick Reference Sheets</h3><p>Select a topic to find its verified sheets.</p></div>
+        <div class="engineering-tags quick-reference-topics" role="group" aria-label="Filter Engineering Mathematics quick reference sheets">
+          <button class="quick-reference-topic-button" type="button" data-topic="all" aria-pressed="true">All Quick Reference Sheets</button>
+          <button class="quick-reference-topic-button" type="button" data-topic="calculus" aria-pressed="false">Calculus</button>
+          <button class="quick-reference-topic-button" type="button" data-topic="differential-equations" aria-pressed="false">Differential Equations</button>
+          <button class="quick-reference-topic-button" type="button" data-topic="linear-algebra" aria-pressed="false">Linear Algebra</button>
+          <button class="quick-reference-topic-button" type="button" data-topic="transforms" aria-pressed="false">Transforms</button>
+          <button class="quick-reference-topic-button" type="button" data-topic="probability-statistics" aria-pressed="false">Probability &amp; Statistics</button>
+          <button class="quick-reference-topic-button" type="button" data-topic="numerical-methods" aria-pressed="false">Numerical Methods</button>
+          <button class="quick-reference-topic-button" type="button" data-topic="mathematical-modelling" aria-pressed="false">Mathematical Modelling</button>
+        </div>
         <div class="quick-reference-results" id="quick-reference-results" role="list" aria-live="polite"></div>
         <p class="quick-reference-empty" id="quick-reference-empty" role="status" hidden>Quick Reference sheets for this topic will be added soon.</p>
         <section class="quick-reference-viewer" id="quick-reference-viewer" aria-labelledby="quick-reference-viewer-title" hidden>
@@ -309,36 +351,360 @@
         <p>Artificial Intelligence can support mathematical learning, problem solving, scientific computing, and research. Explore how mathematical concepts connect with AI, while developing the ability to critically examine and verify computational results.</p>
       </div>
       <nav class="ai-section-nav" aria-label="AI and Mathematics subsections">
-        <a href="#ai-learning">AI-assisted learning</a><a href="#ai-mathematics-lab">GNANA AI Mathematics Lab</a><a href="#ai-research">AI in research</a><a href="#ai-meets-mathematics">AI meets mathematics</a><a href="#mathematical-verification">Verification toolkit</a>
+        <a href="#ai-learning">AI-assisted learning</a><a href="#ai-mathematics-lab">GNANA AI Mathematics Lab</a><a href="#ai-research">Research methods and case study</a><a href="#ai-meets-mathematics">AI meets mathematics</a><a href="#mathematical-verification">Verification toolkit</a>
       </nav>
 
       <section class="ai-subsection" id="ai-learning" aria-labelledby="ai-learning-title">
-        <div class="ai-subsection-heading"><p class="ai-section-index">01 / LEARN</p><div><h3 id="ai-learning-title">AI-Assisted Mathematical Learning</h3><p>Use AI as a study aid that can explain, question, and illustrate mathematical ideas. Keep the learner responsible for the reasoning and final verification.</p></div></div>
-        <div class="ai-topic-grid" role="list" aria-label="AI-assisted mathematics learning topics">
-          <article class="ai-topic-card" role="listitem"><span aria-hidden="true">∑</span><h4>Mathematics education</h4><p>Use explanations and practice prompts to revisit concepts at an appropriate level.</p></article>
-          <article class="ai-topic-card" role="listitem"><span aria-hidden="true">→</span><h4>Problem-solving support</h4><p>Ask for a sequence of steps, then identify which definitions and results justify each one.</p></article>
-          <article class="ai-topic-card" role="listitem"><span aria-hidden="true">⌘</span><h4>Prompt engineering</h4><p>State the problem, known information, notation, and the kind of explanation you need.</p></article>
-          <article class="ai-topic-card" role="listitem"><span aria-hidden="true">¶</span><h4>Generated explanations</h4><p>Compare an explanation with course definitions, a textbook, or an independent derivation.</p></article>
-          <article class="ai-topic-card" role="listitem"><span aria-hidden="true">∴</span><h4>Mathematical reasoning</h4><p>Check whether each conclusion follows from the preceding assumptions and statements.</p></article>
-          <article class="ai-topic-card" role="listitem"><span aria-hidden="true">▤</span><h4>Worked examples</h4><p>Use a worked example to study a method, then solve a related problem without copying it.</p></article>
-          <article class="ai-topic-card" role="listitem"><span aria-hidden="true">✓</span><h4>Independent verification</h4><p>Rework the result and test it by substitution, estimation, a second method, or units.</p></article>
-          <article class="ai-topic-card" role="listitem"><span aria-hidden="true">⌘</span><h4>AI agents and GNANA-AI</h4><p>Organize mathematical tasks into explicit steps and check each generated result. Approved GNANA applications are reserved for the lab below.</p></article>
-          <article class="ai-topic-card" role="listitem"><span aria-hidden="true">!</span><h4>Hallucination detection</h4><p>Check unfamiliar formulas, unsupported steps, and citations against reliable mathematical sources.</p></article>
+        <div class="ai-subsection-heading"><p class="ai-section-index">01 / LEARN</p><div><h3 id="ai-learning-title">AI-Assisted Mathematical Learning</h3><p>Use AI as a study aid that can explain, question, and illustrate mathematical ideas. Keep the learner responsible for the reasoning and final verification.<br><strong>AI should support mathematical thinking, not replace mathematical thinking.</strong></p></div></div>
+        <div class="ai-topic-grid" role="list" aria-label="AI-assisted mathematics learning dimensions">
+          <article class="ai-topic-card" role="listitem">
+            <span aria-hidden="true">∑</span>
+            <h4>Mathematics education</h4>
+            <p>Use explanations and practice prompts to revisit concepts at an appropriate level.</p>
+            <details><summary>Examples</summary>
+            <p class="ai-learning-objective"><b>Learning objective (added):</b> Revisit a concept at a suitable level and test understanding with self-generated practice.</p>
+              <div class="ai-learning-example"><h5>Eigenvalues of a 2×2 matrix</h5>
+                <p><b>Prompt:</b> “Explain eigenvalues to a second-year engineering student, then give three practice problems without solutions.”</p>
+                <p>For A = [[4, 1], [2, 3]]: λ² − 7λ + 10 = 0, so λ = 2, 5, with eigenvectors (1, −2) and (1, 1).</p>
+                <p class="ai-learning-activity">Learner: confirm trace = 7 = λ₁ + λ₂ and det = 10 = λ₁λ₂.</p></div>
+              <div class="ai-learning-example"><h5>Cayley–Hamilton check</h5>
+                <p>For the same A, A² = [[18, 7], [14, 11]]. Then A² − 7A + 10I gives the zero matrix.</p>
+                <p class="ai-learning-activity">Learner: verify each entry of A² − 7A + 10I.</p></div>
+              <div class="ai-learning-example"><h5>Taylor series at the right level</h5>
+                <p>eˣ = 1 + x + x²/2! + x³/3! + …, so e⁰·¹ ≈ 1 + 0.1 + 0.005 + 0.000167 ≈ 1.10517.</p>
+                <p class="ai-learning-activity">Learner: estimate e⁰·² with four terms and compare with a calculator.</p></div>
+            </details>
+          </article>
+<article class="ai-topic-card" role="listitem">
+            <span aria-hidden="true">→</span>
+            <h4>Problem-solving support</h4>
+            <p>Ask for a sequence of steps, then identify which definitions and results justify each one.</p>
+            <details><summary>Examples</summary>
+            <p class="ai-learning-objective"><b>Learning objective (added):</b> Follow a solution sequence and name the definition or theorem that justifies each step.</p>
+              <div class="ai-learning-example"><h5>First-order linear ODE: y′ + 2y = e⁻ˣ</h5>
+                <table><tr><th>Step</th><th>Action</th><th>Justification to name</th></tr>
+                <tr><td>1</td><td>Integrating factor e²ˣ</td><td>P(x) = 2</td></tr>
+                <tr><td>2</td><td>(y·e²ˣ)′ = eˣ</td><td>Product rule in reverse</td></tr>
+                <tr><td>3</td><td>y·e²ˣ = eˣ + C</td><td>Integrate eˣ</td></tr>
+                <tr><td>4</td><td>y = e⁻ˣ + Ce⁻²ˣ</td><td>Divide by e²ˣ</td></tr></table>
+                <p class="ai-learning-activity">Learner: hide column 3 and supply the reasons.</p></div>
+              <div class="ai-learning-example"><h5>Integration by parts: ∫ x eˣ dx</h5>
+                <p>Take u = x, dv = eˣ dx. Then ∫ x eˣ dx = x eˣ − ∫ eˣ dx = (x − 1)eˣ + C.</p>
+                <p class="ai-learning-activity">Learner: differentiate (x − 1)eˣ to recover x eˣ.</p></div>
+              <div class="ai-learning-example"><h5>Limit by L’Hôpital</h5>
+                <p>lim<sub>x→0</sub> (1 − cos x)/x² has form 0/0. Differentiating top and bottom gives sin x/(2x), which equals ½·(sin x/x) and tends to ½.</p>
+                <p class="ai-learning-activity">Learner: state which standard limit finishes the argument.</p></div>
+            </details>
+          </article>
+<article class="ai-topic-card" role="listitem">
+            <span aria-hidden="true">⌘</span>
+            <h4>Prompt engineering</h4>
+            <p>State the problem, known information, notation, and the kind of explanation you need.</p>
+            <details><summary>Examples</summary>
+            <p class="ai-learning-objective"><b>Learning objective (added):</b> Write prompts that state the problem, the known results, the notation and the explanation required.</p>
+              <div class="ai-learning-example"><h5>Weak versus strong prompt</h5>
+                <table><tr><th>Weak</th><th>Strong</th></tr>
+                <tr><td>“Solve this Laplace problem.”</td><td>“Find L{t e⁻³ᵗ}. I know L{tⁿf(t)} = (−1)ⁿ dⁿF/dsⁿ and L{e⁻³ᵗ} = 1/(s+3). Show each step, name the theorem, and state the region of convergence.”</td></tr></table>
+                <p>Expected: 1/(s + 3)², Re(s) &gt; −3.</p>
+                <p ><b>Convention [C-2]:</b> the one-sided (unilateral) transform F(s) = ∫₀^∞ e^(−st) f(t) dt is used. For f(t) = e^(−3t) the integral converges exactly when Re(s) &gt; −3. Then L{t e^(−3t)} = −d/ds[1/(s + 3)] = 1/(s + 3)², with the same region.</p></div>
+              <div class="ai-learning-example"><h5>Series convergence</h5>
+                <p><b>Strong prompt:</b> “Does Σ n/(n² + 1) converge? Use a comparison test, name it, and check its hypotheses.”</p>
+                <p>Limit comparison with Σ 1/n: the ratio tends to 1, so the series diverges.</p></div>
+              <div class="ai-learning-example"><h5>Reusable template</h5>
+                <p>Problem · Given · Notation · Method wanted · Level · Output format (steps, table, or proof).</p>
+                <p class="ai-learning-activity">Learner: rewrite one of your own vague questions in this form.</p></div>
+            </details>
+          </article>
+<article class="ai-topic-card" role="listitem">
+            <span aria-hidden="true">¶</span>
+            <h4>Generated explanations</h4>
+            <p>Compare an explanation with course definitions, a textbook, or an independent derivation.</p>
+            <details><summary>Examples</summary>
+            <p class="ai-learning-objective"><b>Learning objective (added):</b> Compare an AI explanation with definitions and tests, and classify each statement as correct, imprecise or false.</p>
+              <div class="ai-learning-example"><h5>“The gradient is the slope and points uphill.”</h5>
+                <p><strong>Imprecise:</strong> the gradient is a vector of partial derivatives, not a scalar slope.</p>
+                <p><strong>Correct:</strong> D<sub>u</sub>f = ∇f·u = |∇f| cos θ is largest at θ = 0.</p>
+                <p>Test: f = x² + y² at (1, 2) gives ∇f = (2, 4), maximum rate √20.</p></div>
+              <div class="ai-learning-example"><h5>“L{f′} = sF(s).”</h5>
+                <p><strong>Incomplete:</strong> the correct rule is L{f′} = sF(s) − f(0).</p>
+                <p>Test with f = eᵗ: sF − f(0) = s/(s − 1) − 1 = 1/(s − 1) = L{eᵗ}.</p></div>
+              <div class="ai-learning-example"><h5>“det(A + B) = det A + det B.”</h5>
+                <p><strong>False.</strong> Counterexample: A = B = I (2×2) gives det(2I) = 4, but det I + det I = 2.</p></div>
+            </details>
+          </article>
+<article class="ai-topic-card" role="listitem">
+            <span aria-hidden="true">∴</span>
+            <h4>Mathematical reasoning</h4>
+            <p>Check whether each conclusion follows from the preceding assumptions and statements.</p>
+            <details><summary>Examples</summary>
+            <p class="ai-learning-objective"><b>Learning objective (added):</b> Judge whether each conclusion follows logically from the preceding statements.</p>
+              <div class="ai-learning-example"><h5>“f is continuous at a, so f is differentiable at a.”</h5>
+                <p><strong>Invalid.</strong> f(x) = |x| is continuous at 0 but not differentiable there. The true direction: differentiable ⟹ continuous.</p></div>
+              <div class="ai-learning-example"><h5>“The terms tend to 0, so the series converges.”</h5>
+                <p><strong>Invalid.</strong> The harmonic series Σ 1/n has terms tending to 0 yet diverges. The divergence test works only one way.</p></div>
+              <div class="ai-learning-example"><h5>“x² = 4, so x = 2.”</h5>
+                <p><strong>Needs justification:</strong> the case x = −2 was dropped. The full solution set is {−2, 2}.</p>
+                <p class="ai-learning-activity">Learner: mark each line of an AI proof as follows, needs justification, or invalid.</p></div>
+            </details>
+          </article>
+<article class="ai-topic-card" role="listitem">
+            <span aria-hidden="true">▤</span>
+            <h4>Worked examples</h4>
+            <p>Use a worked example to study a method, then solve a related problem without copying it.</p>
+            <details><summary>Examples</summary>
+            <p class="ai-learning-objective"><b>Learning objective (added):</b> Study a method on a worked case, then transfer it to a related problem independently.</p>
+              <div class="ai-learning-example"><h5>Newton–Raphson for x² − 2 = 0, x₀ = 1.5</h5>
+                <p>x₁ = 1.5 − 0.25/3 = 1.41667; x₂ = 1.41667 − 0.006944/2.83333 ≈ 1.41422.</p>
+                <p class="ai-learning-activity">Learner: apply it to x³ − 2 = 0, x₀ = 1.5. Check against 1.2963, 1.2609 (∛2 ≈ 1.2599).</p></div>
+              <div class="ai-learning-example"><h5>Trapezoidal and Simpson’s rule, n = 2</h5>
+                <p>∫₀¹ x² dx: trapezoid gives 0.25(0 + 2·0.25 + 1) = 0.375; Simpson gives (0.5/3)(0 + 4·0.25 + 1) = 1/3, the exact value.</p>
+                <p class="ai-learning-activity">Learner: repeat for ∫₀¹ x³ dx. Expect 0.3125 and 0.25.</p></div>
+            </details>
+          </article>
+<article class="ai-topic-card ai-visualisation-card" role="listitem">
+  <span aria-hidden="true">⌁</span>
+  <h4>Mathematical Visualisation and Exploration</h4>
+  <p>Use plots, animations and parameter sweeps to see how results depend on inputs, then confirm what a picture suggests by analysis.</p>
+  <details class="ai-taylor-card-detail"><summary>Taylor example, figures and accuracy table</summary>
+      <p>The plots compare sin x with Taylor polynomials of degrees 1, 3, 5 and 7 about x = 0. The error plot is for x ≥ 0 on a logarithmic scale and includes the tolerance 0.01 line.</p>
+      <figure class="ai-taylor-figure"><img src="assets/taylor-sin-polynomials.png" alt="Graph of sin x and its Taylor polynomials of degrees 1, 3, 5 and 7 over minus 2π to 2π. All curves agree near zero; lower-degree polynomials depart sooner and grow outside the interval of approximation."><figcaption>Figure 1. sin x and its Taylor polynomials of degrees 1, 3, 5 and 7 on [−2π, 2π].</figcaption></figure>
+      <figure class="ai-taylor-figure"><img src="assets/taylor-sin-errors.png" alt="Logarithmic plot of absolute errors for Taylor degrees 1, 3, 5 and 7 for nonnegative x, with a horizontal tolerance line at 0.01. Higher-degree curves cross the tolerance at larger x."><figcaption>Figure 2. Absolute error of each polynomial for x ≥ 0 (logarithmic scale), with tolerance 0.01.</figcaption></figure>
+      <p class="ai-learning-objective">The error stays below 0.01 only for |x| below about 0.39, 1.04, 1.76 and 2.50 for degrees 1, 3, 5 and 7. At x = π, the degree-7 polynomial gives −0.0752 although sin π = 0. Its first omitted term is π⁹/9! ≈ 0.0821.</p>
+      <div class="ai-learning-table-wrap" role="region" aria-label="Scrollable Taylor polynomial accuracy table" tabindex="0"><table><caption>Accuracy of Taylor polynomials of sin x (computed values)</caption><thead><tr><th>Degree n</th><th>Error &lt; 0.01 for |x| below</th><th>T<sub>n</sub>(π)</th><th>Error at π</th><th>Omitted-term bound at π</th><th>Error within bound?</th></tr></thead><tbody>
+        <tr><td>1</td><td>0.39</td><td>3.1416</td><td>3.1416</td><td>5.1677</td><td>Yes</td></tr><tr><td>3</td><td>1.04</td><td>−2.0261</td><td>2.0261</td><td>2.5502</td><td>Yes</td></tr><tr><td>5</td><td>1.76</td><td>0.5240</td><td>0.5240</td><td>0.5993</td><td>Yes</td></tr><tr><td>7</td><td>2.50</td><td>−0.0752</td><td>0.0752</td><td>0.0821</td><td>Yes</td></tr><tr><td>9</td><td>3.25</td><td>0.0069</td><td>0.0069</td><td>0.0074</td><td>Yes</td></tr><tr><td>11</td><td>4.00</td><td>−0.0004</td><td>0.0004</td><td>0.0005</td><td>Yes</td></tr>
+      </tbody></table></div>
+      <p><b>Evidence and proof:</b> Thresholds in the table are computational evidence from numerical evaluation. The error bound is an established alternating-series result when the omitted terms decrease; it holds for every listed row. At x = π, the degree-7 error is below the first omitted-term bound. The graph shows where the approximation fails; the bound explains why.</p>
+      <p><b>Responsible use:</b> Check plotting code on known cases: the degree-1 polynomial must equal x, and every polynomial must pass through the origin. AI-generated plotting code can produce a wrong function or a misleading range.</p>
+    </details>
+  <details><summary>Academic description, objectives and example</summary>
+    <p>Graphs and animations reveal structure that formulas can hide: where an approximation fails, how a response changes with a parameter, and which features may be artefacts. A plot is limited by its axes, sampling and code, so predict before plotting, read the picture quantitatively, and confirm it analytically.</p>
+    <p><b>Learning objectives:</b> predict qualitative behaviour before plotting; read thresholds and errors; connect a graph feature to a formula or theorem; distinguish what a picture suggests from what a proof establishes.</p>
+    <p><b>Example:</b> compare sin x with its Taylor polynomials of degrees 1, 3, 5 and 7 about x = 0 on [−2π, 2π]. Predict the curves first, then compare the plots and error thresholds.</p>
+    <p class="ai-learning-activity">Learner: explain how increasing the degree changes the interval on which the approximation stays within 0.01.</p>
+  </details>
+</article>
+<article class="ai-topic-card" role="listitem">
+            <span aria-hidden="true">✓</span>
+            <h4>Independent verification</h4>
+            <p>Rework the result and test it by substitution, estimation, a second method, or units.</p>
+            <details><summary>Examples</summary>
+            <p class="ai-learning-objective"><b>Learning objective (added):</b> Confirm a result by substitution, estimation, a second method or units.</p>
+              <div class="ai-learning-example"><h5>Substitution (differentiate back)</h5>
+                <p>AI claim: ∫ x cos x dx = x sin x − cos x + C. Differentiating gives 2 sin x + x cos x, so <strong>the sign is wrong</strong>. Correct: x sin x + cos x + C, since its derivative is x cos x.</p></div>
+              <div class="ai-learning-example"><h5>Estimation</h5>
+                <p>AI claim: ∫₀¹ e^(x²) dx = 3.2. On [0, 1] the integrand lies between 1 and e ≈ 2.72, so the integral cannot exceed 2.72. <strong>Rejected.</strong> (The true value is about 1.46.)</p></div>
+              <div class="ai-learning-example"><h5>Units</h5>
+                <p>AI claim: pendulum period T = 2π√(g/L). Units of √(g/L) are 1/s, not s. Correct: T = 2π√(L/g).</p></div>
+              <div class="ai-learning-example"><h5>Second method</h5>
+                <p>Σ k (k = 1 to n) = n(n + 1)/2. Test n = 4: 1 + 2 + 3 + 4 = 10 = 4·5/2.</p></div>
+            </details>
+          </article>
+<article class="ai-topic-card" role="listitem">
+            <span aria-hidden="true">!</span>
+            <h4>Hallucination detection</h4>
+            <p>Check unfamiliar formulas, unsupported steps, and citations against reliable mathematical sources.</p>
+            <details><summary>Examples</summary>
+            <p class="ai-learning-objective"><b>Learning objective (added):</b> Recognise wrong formulas, invented results, unsupported jumps and unverifiable citations.</p>
+              <table><tr><th>Red flag</th><th>Example</th><th>Check</th></tr>
+              <tr><td>Wrong formula</td><td>L{sin at} = a/(s² − a²)</td><td>Table: a/(s² + a²)</td></tr>
+              <tr><td>Wrong condition</td><td>Cauchy–Riemann: uₓ = u_y, vₓ = −v_y</td><td>Correct: uₓ = v_y, u_y = −vₓ</td></tr>
+              <tr><td>Wrong value</td><td>∫₀^∞ e^(−x²) dx = √π</td><td>Correct: √π/2 (the full line gives √π)</td></tr>
+              <tr><td>Invented result</td><td>“By the Bernstein–Laplace theorem…”</td><td>Search a textbook index</td></tr>
+              <tr><td>Unsupported jump</td><td>“Clearly, the series converges.”</td><td>Which test applies?</td></tr>
+              <tr><td>Unverifiable citation</td><td>Author, journal, or year that cannot be found</td><td>Look up the DOI or publisher page</td></tr></table>
+            </details>
+          </article>
+<article class="ai-topic-card" role="listitem">
+            <span aria-hidden="true">⌘</span>
+            <h4>AI agents and GNANA-AI</h4>
+            <p>Organize mathematical tasks into explicit steps and check each generated result. Approved GNANA applications are reserved for the lab below.</p>
+            <details><summary>Examples</summary>
+            <p class="ai-learning-objective"><b>Learning objective (added):</b> Break a multi-step task into explicit agent steps and check each intermediate output.</p>
+              <div class="ai-learning-example"><h5>Volume under z = 4 − x² − y² above z = 0</h5>
+                <table><tr><th>Agent step</th><th>Output</th><th>Learner checkpoint</th></tr>
+                <tr><td>Region</td><td>x² + y² ≤ 4</td><td>z = 0 at r = 2?</td></tr>
+                <tr><td>Coordinates</td><td>Polar</td><td>Jacobian r included?</td></tr>
+                <tr><td>Integral</td><td><span >∫₀<sup>2π</sup>∫₀² (4 − r²) r dr dθ</span> <small>[C-1]</small></td><td>Limits correct?</td></tr>
+                <tr><td>Evaluate</td><td>2π·[2r² − r⁴/4]₀² = 8π</td><td>Recompute inner integral</td></tr></table></div>
+              <div class="ai-learning-example"><h5>Area between y = x and y = x²</h5>
+                <p>Agent steps: intersections at x = 0, 1; integrand x − x²; result ½ − ⅓ = 1/6.</p>
+                <p class="ai-learning-activity">Learner: confirm which curve is on top between 0 and 1.</p></div>
+            </details>
+          </article>
+<article class="ai-topic-card" role="listitem" aria-labelledby="ai-engineering-model-title">
+  <span aria-hidden="true">∿</span>
+  <h4 id="ai-engineering-model-title">AI-assisted engineering mathematical modelling</h4>
+  <p>Use AI to move from a physical system to a differential equation, solve it, and test the result against physical reasoning.</p>
+  <p class="ai-learning-objective"><b>Learning objective:</b> translate a physical system into an initial-value problem, solve it, and interpret and verify the response.</p>
+  <details><summary>Complete mass–spring–damper worked example</summary>
+    <p><b>AI prompt:</b> “Model a mass–spring–damper with m = 2 kg, c = 8 N·s/m, k = 26 N/m, driven from rest by a 10 N step force. State the assumptions, derive the ODE, solve it, and list checks I can perform.”</p>
+    <div class="ai-learning-example"><h5>1. Physical interpretation</h5><p>A mass m on a spring of stiffness k with a viscous damper of coefficient c is driven by a force F(t). With displacement x(t), Newton’s second law gives m x″ + c x′ + kx = F(t). Assumptions: a linear spring, viscous damping, one-dimensional motion and constant parameters.</p></div>
+    <div class="ai-learning-example"><h5>2. Model parameters</h5><div class="ai-learning-table-wrap" role="region" aria-label="Scrollable mass spring damper parameters" tabindex="0"><table><thead><tr><th>Quantity</th><th>Value</th><th>Unit</th></tr></thead><tbody>
+      <tr><td>Mass m</td><td>2</td><td>kg</td></tr><tr><td>Damping c</td><td>8</td><td>N·s/m</td></tr><tr><td>Stiffness k</td><td>26</td><td>N/m</td></tr><tr><td>Step force F(t)</td><td>10 for t ≥ 0</td><td>N</td></tr><tr><td>Natural frequency ω<sub>n</sub> = √(k/m)</td><td>√13 ≈ 3.606 (0.574 Hz)</td><td>rad/s</td></tr><tr><td>Critical damping c<sub>c</sub> = 2√(km)</td><td>2√52 ≈ 14.42</td><td>N·s/m</td></tr><tr><td>Damping ratio ζ = c/c<sub>c</sub></td><td>≈ 0.555 (underdamped)</td><td>–</td></tr>
+    </tbody></table></div></div>
+    <div class="ai-learning-example"><h5>3. Governing equation</h5><p>2x″ + 8x′ + 26x = 10, equivalently x″ + 4x′ + 13x = 5.</p></div>
+    <div class="ai-learning-example"><h5>4. Forcing function and initial conditions</h5><p>A step (suddenly applied constant) force is chosen because its steady state F/k is easy to predict physically. The mass starts at rest at equilibrium: x(0) = 0, x′(0) = 0.</p></div>
+    <div class="ai-learning-example"><h5>5. Step-by-step solution</h5><p>The characteristic equation r² + 4r + 13 = 0 gives r = −2 ± 3i, so x<sub>h</sub> = e<sup>−2t</sup>(A cos 3t + B sin 3t). A constant particular solution gives x<sub>p</sub> = 5/13. The initial conditions give A = −5/13 and B = −10/39.</p><p><b>x(t) = (5/13)[1 − e<sup>−2t</sup>(cos 3t + (2/3) sin 3t)]</b>, with x′(t) = (5/3)e<sup>−2t</sup> sin 3t.</p></div>
+    <div class="ai-learning-example"><h5>6. Physical interpretation</h5><ul><li>The steady state is 5/13 ≈ 0.385 m, equal to F/k.</li><li>The damped angular frequency is 3 rad/s and the period is 2π/3 ≈ 2.09 s; the envelope decays as e<sup>−2t</sup>.</li><li>The first peak occurs at t = π/3 ≈ 1.047 s, where x ≈ 0.432 m. The overshoot is e<sup>−2π/3</sup> ≈ 12.3% of the steady-state value.</li><li>The conservative envelope estimate for settling within 2% is (ln 50)/2 ≈ 1.96 s.</li></ul></div>
+    <div class="ai-learning-example"><h5>7. Independent verification by substitution</h5><p>x″ = (5/3)e<sup>−2t</sup>(3 cos 3t − 2 sin 3t). Then 2x″ = e<sup>−2t</sup>(10 cos 3t − (20/3) sin 3t), 8x′ = e<sup>−2t</sup>(40/3) sin 3t, and 26x = 10 − e<sup>−2t</sup>(10 cos 3t + (20/3) sin 3t). The cosine terms cancel and the sine coefficient is (−20 + 40 − 20)/3 = 0, giving 2x″ + 8x′ + 26x = 10. Also x(0) = 0 and x′(0) = 0. A spot check gives x(1) ≈ 0.431 m, slightly below the peak.</p></div>
+    <div class="ai-learning-example"><h5>8. Engineering significance</h5><p>Very small ζ gives long ringing; ζ ≥ 1 removes overshoot but can respond slowly; ζ ≈ 0.5 to 0.7 is a common compromise. The same equation describes vehicle suspensions, vibration isolators and instrument pointers; an analogous RLC equation is Lq″ + Rq′ + q/C = V(t).</p><p class="ai-learning-activity">Learner: change c to 4 N·s/m. Predict ζ and overshoot, then solve again. Check against ζ ≈ 0.277, roots −1 ± i√12, and overshoot ≈ 40%.</p></div>
+  </details>
+</article>
         </div>
-        <h4 class="ai-minor-heading">A practical learning workflow</h4>
-        <ol class="ai-process-grid ai-learning-workflow">
-          <li><span>01</span><strong>Identify the problem</strong><p>Write down the question and what is known.</p></li>
-          <li><span>02</span><strong>Request a structured explanation</strong><p>Ask AI to show the method and intermediate steps.</p></li>
-          <li><span>03</span><strong>Examine assumptions</strong><p>Check the definitions, conditions, and notation used.</p></li>
-          <li><span>04</span><strong>Rework it independently</strong><p>Repeat the reasoning without relying on the generated answer.</p></li>
-          <li><span>05</span><strong>Verify the result</strong><p>Use a mathematical check appropriate to the problem.</p></li>
+        <h4 class="ai-minor-heading">A practical six-stage learning workflow</h4>
+        <ol class="ai-process-grid ai-learning-workflow" aria-label="Six-stage practical learning workflow">
+          <li><span>01</span><strong>Identify the problem</strong><p>State the equation, known information and required result.</p><p><b>Example:</b> Solve y″ + 4y = 0 with y(0) = 1 and y′(0) = 0.</p></li>
+          <li><span>02</span><strong>Request a structured explanation</strong><p>Ask for the method, reasoning and intermediate steps.</p><p><b>Example:</b> The characteristic equation r² + 4 = 0 gives r = ±2i, so y = A cos 2t + B sin 2t.</p></li>
+          <li><span>03</span><strong>Examine assumptions</strong><p>Check definitions, conditions and notation before accepting the method.</p><p><b>Example:</b> This is a linear, constant-coefficient homogeneous equation with two initial conditions.</p></li>
+          <li><span>04</span><strong>Rework it independently</strong><p>Close the explanation and reproduce the solution unaided.</p><p><b>Example:</b> y(0) = 1 gives A = 1; y′(0) = 0 gives B = 0; hence y = cos 2t.</p></li>
+          <li><span>05</span><strong>Verify the result independently</strong><p>Substitute into the equation and check both initial conditions.</p><p><b>Example:</b> y″ = −4 cos 2t, so y″ + 4y = 0; y(0) = 1 and y′(0) = −2 sin 0 = 0.</p></li>
+          <li><span>06</span><strong>Apply to a new problem and reflect</strong><p>Change the initial conditions, solve and verify the new result, then explain what changed.</p><p><b>Example:</b> y(0) = 2, y′(0) = 4 gives y = 2 cos 2t + 2 sin 2t. It satisfies the same equation, y(0) = 2 and y′(0) = 4.</p></li>
         </ol>
-        <aside class="ai-example" aria-label="Illustrative algebra example">
-          <div><p class="eyebrow eyebrow-dark">ILLUSTRATIVE EXAMPLE</p><h4>Check a linear equation</h4><p>For <span class="math-inline">2x + 3 = 11</span>, an explanation gives <span class="math-inline">x = 4</span>. Rework the steps and substitute the result:</p></div>
-          <div class="ai-example-calculation"><code>2x + 3 = 11 → 2x = 8 → x = 4</code><code>2(4) + 3 = 11</code><p>The substitution satisfies the original equation.</p></div>
-        </aside>
-      </section>
+        <p class="ai-workflow-feedback"><b>If a stage 5 check fails:</b> return to stage 3 and examine the assumptions, conditions and notation before trying the verification again.</p>
+        <aside class="ai-verification-principle" aria-label="Independent verification principle"><strong>Never accept an AI-generated mathematical result without independent verification.</strong></aside>
 
+        <section class="ai-challenge-section" aria-labelledby="ai-challenge-title">
+          <div class="ai-challenge-heading"><p class="eyebrow eyebrow-dark">PRACTISE · CHECK · TRANSFER</p><h4 id="ai-challenge-title">Challenge Yourself: Learn Beyond the AI Answer</h4><p>Attempt each task before opening its instructor key. The seeded errors below are prepared examples for error detection.</p></div>
+          <article class="ai-challenge-activity">
+            <h5>A. Find the Error</h5>
+            <p><b>Task:</b> One step in this proposed solution to L⁻¹{1/[s(s + 1)]} is wrong. Locate it, explain why, and correct the result.</p>
+            <div class="ai-learning-table-wrap" role="region" aria-label="Scrollable inverse Laplace example" tabindex="0"><table><caption>Proposed solution with one error</caption><thead><tr><th>Line</th><th>Solution</th></tr></thead><tbody>
+              <tr><td>1</td><td>Write 1/[s(s + 1)] = A/s + B/(s + 1).</td></tr><tr><td>2</td><td>Then 1 = A(s + 1) + Bs.</td></tr><tr><td>3</td><td>Putting s = 0 gives A = 1. Putting s = −1 gives 1 = B, so B = 1.</td></tr><tr><td>4</td><td>Hence 1/[s(s + 1)] = 1/s + 1/(s + 1).</td></tr><tr><td>5</td><td>Therefore f(t) = 1 + e⁻ᵗ.</td></tr>
+            </tbody></table></div>
+            <p><b>Additional seeded-error tasks:</b> Find and correct the error in each statement. Give a check for your correction.</p>
+            <ul class="ai-seeded-errors"><li>∫ x cos x dx = x sin x − cos x + C</li><li>L{sin at} = a/(s² − a²)</li><li>Σ 1/n converges because 1/n → 0</li></ul>
+            <details class="ai-instructor-key"><summary>Instructor key for Activity A</summary><div>
+              <p>In line 3, setting s = −1 gives 1 = −B, so B = −1. The correct decomposition is 1/s − 1/(s + 1), and f(t) = 1 − e⁻ᵗ. Recombining the incorrect fractions gives (2s + 1)/[s(s + 1)], not the original. Also, the initial value theorem gives f(0⁺) = lim sF(s) = 0, whereas 1 + e⁰ = 2. The corrected result passes the transform check: L{1 − e⁻ᵗ} = 1/[s(s + 1)].</p>
+              <ul><li>Correct integral: x sin x + cos x + C; differentiating the proposed answer gives 2 sin x + x cos x.</li><li>Correct transform: L{sin at} = a/(s² + a²).</li><li>The harmonic series diverges; terms tending to zero is necessary, not sufficient.</li></ul>
+            </div></details>
+          </article>
+          <article class="ai-challenge-activity">
+            <h5>B. Change the Conditions</h5>
+            <p><b>Task:</b> Begin with y″ + 4y = 0, y(0) = 1, y′(0) = 0, whose solution is y = cos 2t. For each variation, predict the amplitude and period before solving and verifying.</p>
+            <div class="ai-learning-table-wrap" role="region" aria-label="Scrollable changed conditions tasks" tabindex="0"><table><caption>Variations to solve</caption><thead><tr><th>Variation</th><th>Find</th></tr></thead><tbody>
+              <tr><td>y(0) = 2, y′(0) = 4</td><td>Solution, amplitude and period</td></tr><tr><td>y(0) = 0, y′(0) = 2</td><td>Solution, amplitude and period</td></tr><tr><td>y″ + 16y = 0, y(0) = 1, y′(0) = 0</td><td>Solution, amplitude and period</td></tr>
+            </tbody></table></div>
+            <details class="ai-instructor-key"><summary>Instructor key for Activity B</summary><div>
+              <div class="ai-learning-table-wrap" role="region" aria-label="Scrollable changed conditions answers" tabindex="0"><table><caption>Verified solutions</caption><thead><tr><th>Variation</th><th>Solution</th><th>Amplitude</th><th>Period</th></tr></thead><tbody>
+                <tr><td>y(0) = 2, y′(0) = 4</td><td>2 cos 2t + 2 sin 2t = 2√2 cos(2t − π/4)</td><td>2√2 ≈ 2.83</td><td>π</td></tr><tr><td>y(0) = 0, y′(0) = 2</td><td>sin 2t</td><td>1</td><td>π</td></tr><tr><td>y″ + 16y = 0, y(0) = 1, y′(0) = 0</td><td>cos 4t</td><td>1</td><td>π/2</td></tr>
+              </tbody></table></div><p>The equation fixes the frequency; the initial conditions set amplitude and phase. In the first variation, A = 2 and 2B = 4, so B = 2; rewriting gives amplitude 2√2 and phase π/4. Changing 4 to 16 changes ω from 2 to 4 and halves the period.</p>
+            </div></details>
+          </article>
+          <article class="ai-challenge-activity">
+            <h5>C. Explain the Result</h5>
+            <p><b>Task:</b> y(t) = 2 cos 2t + 2 sin 2t is the displacement in metres of a 1 kg mass on a spring with stiffness 4 N/m and no damping. In a short paragraph, state its amplitude, period and maximum speed, then explain why total energy does not change.</p>
+            <details class="ai-instructor-key"><summary>Instructor key for Activity C</summary><div>
+              <p>The amplitude is 2√2 ≈ 2.83 m and period π ≈ 3.14 s. Maximum speed is Rω = 2√2 · 2 = 4√2 ≈ 5.66 m/s. Total energy is ½kR² = ½ · 4 · 8 = 16 J, equal to the maximum kinetic energy ½mv² = ½ · 1 · 32 = 16 J. With no damping and a conservative spring, energy remains constant while it changes between kinetic and potential forms.</p>
+              <p><b>Advanced extension:</b> For the damped companion system, x(t) = (5/13)[1 − e⁻²ᵗ(cos 3t + (2/3) sin 3t)]. Explain why 5/13 ≈ 0.385 m is the static deflection F/k, why the response overshoots by about 12.3%, and what the decay rate 2 and frequency 3 measure.</p>
+            </div></details>
+          </article>
+          <div class="ai-learning-table-wrap ai-activity-rubric" role="region" aria-label="Scrollable three-activity assessment rubric" tabindex="0"><table><caption>Assessment rubric for the three activities</caption><thead><tr><th>Criterion</th><th>Developing</th><th>Secure</th><th>Strong</th></tr></thead><tbody>
+            <tr><th scope="row">Mathematical correctness</th><td>Final answer only</td><td>Correct working</td><td>Correct working with a stated check</td></tr><tr><th scope="row">Reasoning in words</th><td>Describes what was done</td><td>Explains why steps are valid</td><td>Links the result to the underlying theorem</td></tr><tr><th scope="row">Interpretation</th><td>Restates the formula</td><td>Gives units and meaning</td><td>Connects the result to a physical principle</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <section class="ai-taylor-appendix" aria-labelledby="ai-taylor-appendix-title">
+          <h4 id="ai-taylor-appendix-title">Interactive Taylor Explorer Appendix</h4>
+          <p>This is a downloadable desktop Python program. It uses Matplotlib to plot sin x and its Taylor polynomial and error, with a slider for odd degrees from 1 to 15. It is not a browser-based interactive tool.</p>
+          <p><b>Setup:</b> Install Python and the NumPy and Matplotlib packages (for example, <code>pip install numpy matplotlib</code>). Save the downloaded file as <code>taylor_explorer.py</code> and run <code>python taylor_explorer.py</code>.</p>
+          <a class="ai-python-download" href="downloads/taylor_explorer.py" download>Download the Taylor Explorer Python program</a>
+          <details class="ai-python-source"><summary>View the complete Python source</summary><pre><code class="language-python">"""
+Taylor polynomial explorer for sin(x)  (Mathematical Visualisation and Exploration).
+
+Run:   python taylor_explorer.py
+Needs: numpy and matplotlib (pip install numpy matplotlib).
+Use the slider to change the degree of the Taylor polynomial about x = 0.
+Predict first, then move the slider and compare with your prediction.
+A picture is evidence, not proof: confirm what you see with an error bound.
+"""
+import math
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.widgets import Slider
+
+
+def taylor_sin(x, degree):
+    """Purpose: evaluate the Taylor polynomial of sin x about 0, up to the given
+    odd degree, at the points x. Terms are (-1)^k x^(2k+1) / (2k+1)!."""
+    x = np.asarray(x, dtype=float)
+    total = np.zeros_like(x)
+    for k in range((degree + 1) // 2):           # k = 0 ... (degree-1)/2
+        total += (-1) ** k * x ** (2 * k + 1) / math.factorial(2 * k + 1)
+    return total
+
+
+def accuracy_limit(degree, tol=0.01, x_max=7.0, points=70001):
+    """Purpose: find the smallest x &gt; 0 at which |sin x - T_n(x)| first exceeds
+    tol. Below this value the polynomial is accurate to within tol."""
+    x = np.linspace(0.0, x_max, points)
+    err = np.abs(np.sin(x) - taylor_sin(x, degree))
+    bad = np.where(err &gt; tol)[0]                 # indices where the error is too big
+    return x[bad[0]] if bad.size else x_max
+
+
+def omitted_term_bound(x, degree):
+    """Purpose: alternating-series bound on the error at x, namely the size of the
+    first omitted term x^(degree+2)/(degree+2)!. It is valid when the omitted
+    terms decrease in size, as they do at x = pi for degree 1 and above."""
+    return abs(x) ** (degree + 2) / math.factorial(degree + 2)
+
+
+def build_explorer(start_degree=3):
+    """Purpose: build the interactive figure (curves, error plot, slider) and
+    return (figure, slider, update) so that the figure can also be driven or
+    saved by other code, for example in a test."""
+    x = np.linspace(-2 * math.pi, 2 * math.pi, 1200)
+    fig, (ax_f, ax_e) = plt.subplots(2, 1, figsize=(8, 7), sharex=True)
+    plt.subplots_adjust(bottom=0.18, hspace=0.12)
+
+    # Top panel: the function and its polynomial approximation
+    ax_f.plot(x, np.sin(x), "k", lw=2, label="sin x")
+    (poly_line,) = ax_f.plot(x, taylor_sin(x, start_degree), "C3", lw=1.8,
+                             label="Taylor polynomial")
+    ax_f.set_ylim(-2.5, 2.5)
+    ax_f.set_ylabel("value")
+    ax_f.legend(loc="upper right")
+    info = ax_f.text(0.02, 0.05, "", transform=ax_f.transAxes, fontsize=9,
+                     bbox=dict(facecolor="white", alpha=0.85))
+
+    # Bottom panel: absolute error on a log scale, with the tolerance line
+    err0 = np.abs(np.sin(x) - taylor_sin(x, start_degree)) + 1e-16   # avoid log(0)
+    (err_line,) = ax_e.semilogy(x, err0, "C3")
+    ax_e.axhline(0.01, color="gray", ls="--", lw=1)
+    ax_e.text(-2 * math.pi + 0.1, 0.012, "tolerance 0.01", fontsize=8, color="gray")
+    ax_e.set_ylim(1e-8, 1e2)
+    ax_e.set_xlabel("x")
+    ax_e.set_ylabel("|sin x - T_n(x)|")
+
+    # Slider: odd degrees only, because sin x is an odd function
+    slider = Slider(plt.axes([0.15, 0.06, 0.7, 0.03]), "degree n", 1, 15,
+                    valinit=start_degree, valstep=2)
+
+    def update(val):
+        """Purpose: redraw both panels when the slider changes."""
+        n = int(slider.val)
+        poly_line.set_ydata(taylor_sin(x, n))
+        err_line.set_ydata(np.abs(np.sin(x) - taylor_sin(x, n)) + 1e-16)
+        t_pi = taylor_sin(np.array([math.pi]), n)[0]      # value of T_n at x = pi
+        info.set_text(f"degree {n}\naccurate to 0.01 for |x| &lt; {accuracy_limit(n):.2f}\n"
+                      f"T_n(pi) = {t_pi:.4f}   (sin pi = 0)\n"
+                      f"omitted-term bound at pi: {omitted_term_bound(math.pi, n):.4f}")
+        fig.canvas.draw_idle()
+
+    slider.on_changed(update)
+    update(start_degree)
+    return fig, slider, update
+
+
+if __name__ == "__main__":
+    # Example usage: open the interactive window
+    fig, slider, update = build_explorer()
+    plt.show()
+</code></pre></details>
+          <p class="ai-academic-note"><b>Academic practice:</b> Make a prediction before moving the slider; check the plotting code against known values; treat plots as computational evidence and confirm conclusions with an error bound.</p>
+        </section>
+        <aside class="ai-academic-practices" aria-labelledby="ai-academic-practices-title"><h4 id="ai-academic-practices-title">Four practices for responsible AI-assisted learning</h4><ul><li>Reveal instructor answer keys only after students attempt the task.</li><li>Label claims as established results, illustrative examples or computational evidence.</li><li>Show an independent verification step in worked examples.</li><li>Provide text descriptions for figures and interactive material.</li></ul></aside>
+      </section>
       <section class="ai-subsection" id="ai-mathematics-lab" aria-labelledby="ai-mathematics-lab-title">
         <div class="ai-subsection-heading"><p class="ai-section-index">02 / EXPLORE</p><div><h3 id="ai-mathematics-lab-title">GNANA AI Mathematics Lab</h3><p>Explore standalone GNANA mathematical and educational applications designed to support learning, computation, visualization, and mathematical exploration.</p></div></div>
         <div class="ai-bot-grid" role="list" aria-label="GNANA AI Mathematics and learning bots">
@@ -359,26 +725,454 @@
 
       <section class="ai-subsection" id="ai-research" aria-labelledby="ai-research-title">
         <div class="ai-subsection-heading"><p class="ai-section-index">03 / INVESTIGATE</p><div><h3 id="ai-research-title">AI in Mathematical Research</h3><p>Computational tools can support parts of a research workflow. Mathematical claims, numerical results, interpretations, and references still require independent examination.</p></div></div>
-        <div class="ai-topic-grid" role="list" aria-label="AI-supported mathematical research topics">
-          <article class="ai-topic-card" role="listitem"><span aria-hidden="true">⌕</span><h4>Literature exploration</h4><p>Use search and language tools to explore terminology and candidate sources; confirm every source directly.</p></article>
-          <article class="ai-topic-card" role="listitem"><span aria-hidden="true">𝑓</span><h4>Mathematical modelling</h4><p>Compare possible formulations, variables, assumptions, and boundary conditions.</p></article>
-          <article class="ai-topic-card" role="listitem"><span aria-hidden="true">∑</span><h4>Scientific computing</h4><p>Use computational methods to explore models and organize reproducible calculations.</p></article>
-          <article class="ai-topic-card" role="listitem"><span aria-hidden="true">Δ</span><h4>Numerical methods</h4><p>Examine discretization, convergence, stability, and error for a chosen method.</p></article>
-          <article class="ai-topic-card" role="listitem"><span aria-hidden="true">⟳</span><h4>Computational experiments</h4><p>Vary parameters systematically and record the setup, data, and observed outcomes.</p></article>
-          <article class="ai-topic-card" role="listitem"><span aria-hidden="true">?</span><h4>Hypothesis exploration</h4><p>Use computation to investigate a conjecture, while distinguishing evidence from proof.</p></article>
-          <article class="ai-topic-card" role="listitem"><span aria-hidden="true">✓</span><h4>Interpretation and validation</h4><p>Check outputs against the mathematical model, known limits, and independent calculations.</p></article>
+        <div class="ai-topic-grid" role="list" aria-label="AI-supported mathematical research dimensions">
+<article class="ai-topic-card" role="listitem"><span aria-hidden="true">⌕</span><h4>Literature exploration</h4><p>Use search and language tools to explore terminology and candidate sources; confirm every source directly.</p><details class="ai-research-card-detail"><summary>Research activities, examples and checks</summary><div><p>A language model can shorten the first weeks of a literature search because it is good at vocabulary. A researcher working on Roman domination in graphs, for example, may learn that closely related ideas appear under neighbouring names, such as weak Roman domination and Roman {2}-domination (also called Italian domination). Each new name is a new search term. The tool supplies keywords; the researcher still has to read the papers to learn what those keywords mean.</p>
+<p>Theme identification works in a similar way. If a researcher already holds thirty abstracts, an AI tool can be asked to group them by problem type and method. The groupings are a first draft, and they should be tested against the papers themselves, since a model may merge two techniques that only look alike in an abstract. For classification and comparison, it helps to fix the axes in advance, as in Table 1, and to fill each cell from the paper rather than from the model&#x27;s summary.</p>
+<div class="ai-research-table-wrap" role="region" aria-label="Scrollable academic comparison table" tabindex="0"><table><caption>Table 1. Axes for classifying and comparing papers.</caption>
+<thead>
+<tr>
+<th>Axis</th>
+<th>Question to ask of each paper</th>
+<th>Typical categories</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Problem setting</td>
+<td>What is proved, computed or modelled, and under what hypotheses?</td>
+<td>Existence, bounds, algorithms, characterisation</td>
+</tr>
+
+<tr>
+<td>Method</td>
+<td>Which technique carries the argument?</td>
+<td>Induction, spectral methods, variational methods, numerical schemes</td>
+</tr>
+
+<tr>
+<td>Assumptions</td>
+<td>What does the result require that a reader might overlook?</td>
+<td>Linearity, regularity, finite dimension, parameter ranges</td>
+</tr>
+
+<tr>
+<td>Strength of result</td>
+<td>Is the statement exact, asymptotic or empirical?</td>
+<td>Theorem, bound, conjecture, numerical observation</td>
+</tr>
+
+<tr>
+<td>Limitations</td>
+<td>What does the paper say it cannot do?</td>
+<td>Open cases, restricted classes, computational cost</td>
+</tr>
+</tbody>
+</table></div>
+<p>Research gaps need particular care. A gap is a claim about absence, and a language model cannot establish absence; it can only propose candidates. A candidate becomes a gap after the researcher has searched several databases with varied terms, read the most recent papers on the topic, and asked a second question that tools rarely answer well: is the problem open because it is hard and interesting, or because it is trivial, already solved under another name, or known to be false?</p>
+<p>Citation integrity is the point at which AI-assisted literature work most often fails. A model may produce a reference with plausible authors, a real journal and a believable title that corresponds to no published paper, or it may attach correct authors to the wrong volume and pages. A reference should therefore be treated as unverified until the researcher has located its record in a publisher or indexing database, matched the authors, title, year, volume, pages and DOI, opened the paper, and confirmed that it actually contains the claim attributed to it. A mismatch in any one field is enough to discard the reference or to correct it from the source.</p><p class="ai-research-ai-note"><strong>AI role and researcher responsibility.</strong> AI suggests terms and groups supplied abstracts; it cannot establish a gap. Researchers read papers, check details and verify claims.</p></div></details></article>
+<article class="ai-topic-card" role="listitem"><span aria-hidden="true">𝑓</span><h4>Mathematical modelling</h4><p>Compare possible formulations, variables, assumptions, and boundary conditions.</p><details class="ai-research-card-detail"><summary>Research activities, examples and checks</summary><div><p>Modelling turns a physical question into mathematics, and its quality depends on the assumptions chosen on the way. An AI tool is useful here as a questioner. Asked to list the variables of a heat-conduction problem, or to name the assumptions hidden in a proposed equation, it can surface items the researcher forgot. It cannot decide which assumptions are acceptable for the application, because that judgement depends on physics and on what the model will be used for.</p>
+<p>Consider a thin rod of length L with temperature u(x,t). The independent variables are position x and time t; the dependent variable is u; the parameters are the length L and the thermal diffusivity α = κ/(ρcp), where κ is conductivity, ρ density and cp specific heat. Under the assumptions of one-dimensional conduction and constant material properties, the governing equation is</p>
+<p class="ai-research-equation">ut = α uxx,   0 &lt; x &lt; L,   t &gt; 0,   u(x,0) = f(x)(1)</p>
+<p>The equation alone does not define a problem; the boundary conditions do, and different physical situations lead to different formulations (Table 2).</p>
+<div class="ai-research-table-wrap" role="region" aria-label="Scrollable academic comparison table" tabindex="0"><table><caption>Table 2. Alternative boundary-condition formulations for the rod (illustrative).</caption>
+<thead>
+<tr>
+<th>Formulation</th>
+<th>Conditions</th>
+<th>Long-time state</th>
+<th>Physical reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fixed ends</td>
+<td>u(0,t) = T0,  u(L,t) = T1</td>
+<td>u = T0 + (T1 − T0)x/L</td>
+<td>Both ends held by thermal reservoirs</td>
+</tr>
+
+<tr>
+<td>Insulated ends</td>
+<td>ux(0,t) = ux(L,t) = 0</td>
+<td>Constant, equal to the initial average (1/L)∫ f dx</td>
+<td>No heat exchange with the surroundings</td>
+</tr>
+
+<tr>
+<td>Mixed</td>
+<td>u(0,t) = T0,  ux(L,t) = 0</td>
+<td>u = T0 everywhere</td>
+<td>One end held, the other insulated</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each long-time state can be checked directly. It must satisfy uxx = 0 and the stated boundary conditions. For insulated ends, the average temperature is conserved because d/dt ∫ u dx = α[ux] from 0 to L, which is zero; this explains why the constant equals the initial average.</p>
+<p>Alternative formulations may also differ in dimension. If the rod is so small or so conductive that its temperature is nearly uniform (an engineering rule of thumb is a Biot number hLc/κ below about 0.1), a lumped model replaces the partial differential equation by an ordinary one, ρ cp V dT/dt = −hA(T − T∞). Its solution is T = T∞ + (T0 − T∞)e−t/τ with τ = ρ cp V/(hA). A dimensional check confirms that τ has units of seconds. Comparing the two models, and stating when the simpler one is justified, is a modelling result in its own right.</p><p class="ai-research-ai-note"><strong>AI role and researcher responsibility.</strong> AI surfaces variables and assumptions; researchers decide suitability, derive the model and check conditions, dimensions and limits.</p></div></details></article>
+<article class="ai-topic-card" role="listitem"><span aria-hidden="true">∑</span><h4>Scientific computing</h4><p>Use computational methods to explore models and organize reproducible calculations.</p><details class="ai-research-card-detail"><summary>Research activities, examples and checks</summary><div><p>Computation in mathematics comes in two kinds that should not be confused. Symbolic computation manipulates expressions exactly: it can find the eigenvalues of A = [[0, 1], [−13, −4]] as the roots of the characteristic polynomial</p>
+<p class="ai-research-equation">det(A − λI) = λ² + 4λ + 13 = 0,   λ = −2 ± 3i(2)</p>
+<p>Numerical computation works with floating-point numbers and returns approximations, such as −2.000 ± 3.000i, with rounding errors that the researcher must keep in mind. In the same way, matrix operations and eigenvalue analysis are not only calculational tools. For a linear system x′ = Ax, the eigenvalues decide the long-term behaviour: all real parts negative means asymptotic stability, and non-zero imaginary parts mean oscillation. Here the real part −2 gives decay and the imaginary part 3 gives oscillation at 3 rad/s.</p>
+<p>Floating-point arithmetic has pitfalls that a fluent AI-written program can hide. As an illustrative example, the limit limx→0(1 − cos x)/x² equals 1/2, which is an established result. In double precision, however, evaluating the expression at x = 10−8 returns 0, because 1 − cos x subtracts two nearly equal numbers and loses every significant digit. Rewriting the numerator as 2 sin²(x/2) removes the cancellation and returns 0.5. Code should always be tested at the extremes of its input range and against cases with known answers.</p>
+<p>Visualisation helps a researcher see behaviour that a table of numbers conceals, but plots can mislead through axis scaling, coarse sampling or an unlabelled unit. Reproducible experiments need a record that another person could follow: software and library versions, parameter values, solver tolerances, random seeds and the scripts themselves, preferably under version control. When an AI tool writes the code, the researcher reads it line by line, runs it, and tests it before any result is believed.</p><p class="ai-research-ai-note"><strong>AI role and researcher responsibility.</strong> AI drafts code and plots; researchers inspect and execute code, test known cases, check floating-point behaviour and record settings.</p></div></details></article>
+<article class="ai-topic-card" role="listitem"><span aria-hidden="true">Δ</span><h4>Numerical methods</h4><p>Examine discretization, convergence, stability, and error for a chosen method.</p><details class="ai-research-card-detail"><summary>Research activities, examples and checks</summary><div><p>Numerical methods replace exact solutions by sequences of computable steps, so the questions that matter are how large the error is, how it behaves as the step shrinks, and whether the method is stable. Take the explicit Euler method for y′ = f(t,y):</p>
+<p class="ai-research-equation">yn+1 = yn + h f(tn, yn)(3)</p>
+<p>Applied to the test equation y′ = λy it gives yn+1 = (1 + hλ)yn, so the numerical solution decays only if |1 + hλ| &lt; 1. For y′ = −10y with y(0) = 1, this requires h &lt; 0.2. Table 3 shows the three regimes at t = 2, where the exact value is e−20 ≈ 2 × 10−9.</p>
+<div class="ai-research-table-wrap" role="region" aria-label="Scrollable academic comparison table" tabindex="0"><table><caption>Table 3. Euler&#x27;s method for y′ = −10y (illustrative example, values at t = 2).</caption>
+<thead>
+<tr>
+<th>Step size h</th>
+<th>Factor 1 − 10h</th>
+<th>Computed y(2)</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.25</td>
+<td>−1.5</td>
+<td>(−1.5)8 ≈ 25.6</td>
+<td>Unstable: growing oscillation</td>
+</tr>
+
+<tr>
+<td>0.10</td>
+<td>0</td>
+<td>0</td>
+<td>Stable: decays immediately</td>
+</tr>
+
+<tr>
+<td>0.05</td>
+<td>0.5</td>
+<td>≈ 9 × 10−13</td>
+<td>Stable and decaying</td>
+</tr>
+</tbody>
+</table></div>
+<p>The order of a method is measured experimentally by halving h. If the error is proportional to hp, then p ≈ log₂(e(h)/e(h/2)). For y′ = −y on [0,1], Euler&#x27;s error at t = 1 is 0.01920 for h = 0.1 and 0.00939 for h = 0.05, a ratio of 2.04, so p ≈ 1. The classical fourth-order Runge–Kutta method gives errors of about 3.3 × 10−7 and 2.0 × 10−8, a ratio near 17, consistent with p = 4. The ratios are computational evidence for the order; the orders themselves are established results proved by Taylor expansion.</p>
+<p>For algebraic equations, Newton&#x27;s method on x² − 2 = 0 from x0 = 1.5 gives x1 = 1.416667 and x2 = 1.414216. The errors, about 2.5 × 10−3 and 2.1 × 10−6, follow the quadratic pattern en+1 ≈ en²/(2√2). Quadratic convergence is a local property, and Newton&#x27;s method can fail or wander when started far from a root, so comparing algorithms means comparing order, cost per step, stability region and robustness, not only speed on one example.</p>
+<p>Finally, interpreting accuracy requires separating three sources of error: truncation error from the method, rounding error from the arithmetic, and model error from the formulation. A numerical solution that is accurate to ten digits is still wrong if the model omitted an important effect.</p><p class="ai-research-ai-note"><strong>AI role and researcher responsibility.</strong> AI compares methods and drafts implementations; researchers check error, convergence, stability, cost and robustness.</p></div></details></article>
+<article class="ai-topic-card" role="listitem"><span aria-hidden="true">⟳</span><h4>Computational experiments</h4><p>Vary parameters systematically and record the setup, data, and observed outcomes.</p><details class="ai-research-card-detail"><summary>Research activities, examples and checks</summary><div><p>A computational experiment is an experiment in the ordinary sense: parameters are varied deliberately, outcomes are recorded, and conclusions are limited to what was observed. A compact illustrative example is the logistic map xn+1 = r xn(1 − xn). With x0 = 0.2, discarding the first 1000 iterations and recording the next several, the long-term behaviour changes with r as shown in Table 4.</p>
+<div class="ai-research-table-wrap" role="region" aria-label="Scrollable academic comparison table" tabindex="0"><table><caption>Table 4. Long-term behaviour of the logistic map (x_{0} = 0.2, transient of 1000 iterations discarded).</caption>
+<thead>
+<tr>
+<th>r</th>
+<th>Observed behaviour</th>
+<th>Recorded values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.8</td>
+<td>Fixed point</td>
+<td>0.6429 (equals 1 − 1/r)</td>
+</tr>
+
+<tr>
+<td>3.2</td>
+<td>Period 2</td>
+<td>0.5130, 0.7995</td>
+</tr>
+
+<tr>
+<td>3.5</td>
+<td>Period 4</td>
+<td>0.5009, 0.8750, 0.3828, 0.8269</td>
+</tr>
+
+<tr>
+<td>3.9</td>
+<td>No repeating pattern</td>
+<td>Values keep wandering over (0, 1)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sensitivity analysis asks how strongly an output responds to a change in an input. Locally it can be measured by the relative sensitivity S = (∂y/∂p)(p/y). In the enzyme-membrane study, the logarithmic sensitivity of flux to φ is about 2 at φ = 0.1 and about 1 at φ = 10, showing the transition from reaction-limited to diffusion-limited behaviour. The exact values depend on β and are reported as computational evidence in the biosensor study. A different sensitivity appears in the logistic map at r = 3.9: starts 0.2 and 0.2 + 10−9 differ by more than 0.1 after 33 iterations. Long-term prediction is then impossible in practice, and statistical descriptions replace single trajectories.</p>
+<p>Interpreting the data means distinguishing transients from long-term behaviour, repeating runs from several initial conditions, and checking that a pattern does not disappear when the step size, tolerance or random seed changes. An experiment log should state the model, parameter ranges, initial conditions, numerical settings, software versions and the exact commands used, so that a reader can rerun it.</p><p class="ai-research-ai-note"><strong>AI role and researcher responsibility.</strong> AI helps write sweeps; researchers plan variables, define outputs, control settings, preserve raw data and test patterns under changed settings.</p></div></details></article>
+<article class="ai-topic-card" role="listitem"><span aria-hidden="true">?</span><h4>Hypothesis exploration</h4><p>Use computation to investigate a conjecture, while distinguishing evidence from proof.</p><details class="ai-research-card-detail"><summary>Research activities, examples and checks</summary><div><p>Computation is an efficient way to look for patterns, test special cases and hunt for counterexamples. Its limitation is that a finite number of confirming cases proves nothing about all cases. Table 5 collects three conjectures that show the difference.</p>
+<div class="ai-research-table-wrap" role="region" aria-label="Scrollable academic comparison table" tabindex="0"><table><caption>Table 5. Conjectures, computational evidence and outcomes (illustrative examples).</caption>
+<thead>
+<tr>
+<th>Conjecture</th>
+<th>Computational evidence</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>n² + n + 41 is prime for every n ≥ 0</td>
+<td>Prime for n = 0, 1, …, 39 (forty cases)</td>
+<td>False. n = 40 gives 1681 = 41²</td>
+</tr>
+
+<tr>
+<td>Every number 22ⁿ + 1 is prime</td>
+<td>Prime for n = 0, 1, 2, 3, 4</td>
+<td>False. 232 + 1 = 4 294 967 297 = 641 × 6 700 417</td>
+</tr>
+
+<tr>
+<td>1 + 3 + 5 + … + (2n − 1) = n²</td>
+<td>Holds for every n tested</td>
+<td>True, and provable by induction</td>
+</tr>
+</tbody>
+</table></div>
+<p>The third statement is established by a short argument. It holds for n = 1. If the sum of the first n odd numbers is n², then adding the next odd number gives n² + (2n + 1) = (n + 1)², which is the statement for n + 1. This is the difference between evidence and proof: the first two conjectures had impressive evidence and were false, while the third needs no further testing once it is proved.</p>
+<p>Several habits make exploration productive. Test small and boundary cases first (n = 0, 1, 2). Search for counterexamples systematically, using brute force over a small domain, random sampling, and extreme values. When a counterexample appears, verify it in exact arithmetic by hand, as the identity 40² + 40 + 41 = 41² above. When a pattern holds, try to explain it, because an unexplained pattern is only a guess. A conjecture suggested by an AI tool deserves the same treatment as one from any other source, with the additional step of checking whether it is already known, which a model may fail to mention. Large computer searches can contribute to proofs, but only when the search is exhaustive over a finite domain and the arithmetic is certified; sampling, however large, is evidence.</p>
+<p>Evidence is not proof. A numerical pattern, however many cases it covers, should be reported as an observation or a conjecture. The word “theorem” is reserved for statements with a complete, checked proof.</p><p class="ai-research-ai-note"><strong>AI role and researcher responsibility.</strong> AI suggests conjectures and counterexamples; finite samples are evidence, not proof. Researchers check exact cases, prior work and proofs.</p></div></details></article>
+<article class="ai-topic-card" role="listitem"><span aria-hidden="true">✓</span><h4>Interpretation and validation</h4><p>Check outputs against the mathematical model, known limits, and independent calculations.</p><details class="ai-research-card-detail"><summary>Research activities, examples and checks</summary><div><p>Validation is the stage that separates a research result from a plausible-looking output. Independent verification of a derivation means redoing it without the generated text in view, substituting the result back into the original problem, and testing special cases. Dimensional consistency is a cheap and powerful check. If an AI-generated formula gives the period of a simple pendulum as T = 2π√(g/L), the units of √(g/L) are 1/s, not s, so the formula is wrong; the established result is T = 2π√(L/g) for small oscillations.</p>
+<p>Comparing an analytical and a numerical answer catches errors in both. Suppose a summary states that ∫₀¹ e−x² dx = 1 − e−1 ≈ 0.632. Simpson&#x27;s rule with two subintervals gives (0.5/3)(1 + 4e−0.25 + e−1) ≈ 0.7472, and the reference value, (√π/2) erf(1), is 0.746824. The claimed value is far from both. It arose from treating the integrand as e−x, which has an elementary antiderivative that e−x² lacks.</p>
+<div class="ai-research-table-wrap" role="region" aria-label="Scrollable academic comparison table" tabindex="0"><table><caption>Table 6. A checklist of common errors in generated mathematics.</caption>
+<thead>
+<tr>
+<th>Type of error</th>
+<th>Typical sign</th>
+<th>How to detect it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Algebraic or sign slip</td>
+<td>Result does not satisfy the original equation</td>
+<td>Substitute back; differentiate an integral</td>
+</tr>
+
+<tr>
+<td>Wrong formula</td>
+<td>Differs from a standard table</td>
+<td>Compare with a trusted reference table</td>
+</tr>
+
+<tr>
+<td>Unjustified step</td>
+<td>“Clearly” or “it follows” without a reason</td>
+<td>Ask which theorem applies and check its hypotheses</td>
+</tr>
+
+<tr>
+<td>Wrong numerical value</td>
+<td>Disagrees with a rough estimate or bound</td>
+<td>Estimate the magnitude; use a second method</td>
+</tr>
+
+<tr>
+<td>Unit mismatch</td>
+<td>Quantities of different dimension are added or equated</td>
+<td>Track units through every step</td>
+</tr>
+
+<tr>
+<td>Fabricated reference</td>
+<td>Source cannot be found or does not say what is claimed</td>
+<td>Locate and read the original</td>
+</tr>
+</tbody>
+</table></div>
+<p>Critical interpretation also means treating an AI-generated result as a hypothesis. Useful questions to put to such a result are whether it survives a limiting case, whether a second independent method agrees, whether it would hold with different numerical settings, and what a counterexample would look like.</p><p class="ai-research-ai-note"><strong>AI role and researcher responsibility.</strong> AI proposes validation steps or derivations; researchers verify by substitution, units, limits and an independent method.</p></div></details></article>
         </div>
         <h4 class="ai-minor-heading">A reproducible research workflow</h4>
         <ol class="ai-process-grid ai-research-workflow">
-          <li><span>01</span><strong>Define the problem</strong><p>State the research question and scope.</p></li>
-          <li><span>02</span><strong>Formulate mathematically</strong><p>Specify variables, assumptions, and equations.</p></li>
-          <li><span>03</span><strong>Choose computational approaches</strong><p>Explain why each method fits the formulation.</p></li>
-          <li><span>04</span><strong>Run numerical experiments</strong><p>Record parameters, inputs, and computational settings.</p></li>
-          <li><span>05</span><strong>Examine results critically</strong><p>Check scale, sensitivity, and plausible alternatives.</p></li>
-          <li><span>06</span><strong>Validate mathematically</strong><p>Use analysis, benchmarks, or an independent method.</p></li>
-          <li><span>07</span><strong>Document reproducibly</strong><p>Record procedures, sources, code, and limitations.</p></li>
+          <li><span>01</span><strong>Define the problem</strong><p>Scope a question with measurable criteria. AI may sharpen wording; the researcher judges significance and scope.</p><a class="ai-research-stage-link" href="#biosensor-stage-1">Biosensor Stage 1 <span aria-hidden="true">↘</span></a></li>
+          <li><span>02</span><strong>Formulate mathematically</strong><p>List variables, units, assumptions and equations. AI may flag omissions; the researcher derives the model and checks units.</p><a class="ai-research-stage-link" href="#biosensor-stage-2">Biosensor Stage 2 <span aria-hidden="true">↘</span></a></li>
+          <li><span>03</span><strong>Choose computational approaches</strong><p>Give each method a rationale and test plan. AI may compare methods or draft code; the researcher understands and tests it.</p><a class="ai-research-stage-link" href="#biosensor-stage-3">Biosensor Stage 3 <span aria-hidden="true">↘</span></a></li>
+          <li><span>04</span><strong>Run numerical experiments</strong><p>Control parameters, preserve raw outputs and log versions, tolerances and seeds. AI may help draft sweep scripts.</p><a class="ai-research-stage-link" href="#biosensor-stage-4">Biosensor Stage 4 <span aria-hidden="true">↘</span></a></li>
+          <li><span>05</span><strong>Examine results critically</strong><p>Inspect scale, sensitivity and alternative explanations. AI may suggest artefacts; the researcher tests them.</p><a class="ai-research-stage-link" href="#biosensor-stage-5">Biosensor Stage 5 <span aria-hidden="true">↘</span></a></li>
+          <li><span>06</span><strong>Validate mathematically</strong><p>Use substitution, limiting cases, dimensions and independent methods; verify every AI-drafted proof step.</p><a class="ai-research-stage-link" href="#biosensor-stage-6">Biosensor Stage 6 <span aria-hidden="true">↘</span></a></li>
+          <li><span>07</span><strong>Document reproducibly</strong><p>Record text, code, data, versions, limitations and AI disclosure so the work can be rerun.</p><a class="ai-research-stage-link" href="#biosensor-stage-7">Biosensor Stage 7 <span aria-hidden="true">↘</span></a></li>
         </ol>
         <p class="ai-caution">AI-generated research claims, derivations, numerical results, and references are suggestions to verify—not evidence by themselves.</p>
+        <div class="ai-research-academic-content"><h4 class="ai-research-main-heading">AI in Mathematical Research: Methods, Workflow and Case Study</h4>
+        <p>This resource distinguishes established results, illustrative examples and computational evidence. All biosensor parameter values are illustrative, not measured; no experimental data are used; conclusions concern the mathematical model, not a commercial device; computational observations are not proofs; and monotonicity of the linear-response range in φ remains an unproved conjecture. No references are invented.</p>
+        <section class="ai-research-case-study" id="biosensor-case-study" aria-labelledby="biosensor-case-study-title"><h4 id="biosensor-case-study-title">Case Study: An Enzyme-Loaded Biosensor Membrane</h4>
+        <p>This study examines steady substrate diffusion into a membrane containing immobilised enzyme. Michaelis–Menten consumption makes the model nonlinear. Exact limits and a first integral provide independent checks.</p><p class="ai-research-equation">u″ = φ²u/(1 + u), &nbsp; u(0) = β, &nbsp; u′(1) = 0</p>
+        <p>The case study follows all seven workflow stages. AI may help draft or explore; the researcher remains responsible for assumptions, computation, interpretation and verification.</p>
+        <section class="biosensor-overview"><h5>Study overview</h5><p>The model connects steady glucose transport to sensor response. φ²=VL²/(DK) is the ratio of diffusion time to reaction time; β=c₀/K is bulk concentration relative to the Michaelis constant. The output is flux j=−u′(0), proportional to current.</p><p>Values are illustrative, no experimental data are used, and conclusions apply to the mathematical model only.</p>
+        <div class="ai-research-table-wrap" role="region" aria-label="Scrollable biosensor table" tabindex="0"><table><caption>Table 1. The study at a glance.</caption><thead><tr><th>Item</th><th>Content</th></tr></thead><tbody><tr><td>Problem</td><td>Steady substrate transport through an enzyme-loaded membrane on an electrode, with Michaelis–Menten consumption</td></tr><tr><td>Model</td><td>u″ = φ² u/(1 + u),  u(0) = β,  u′(1) = 0</td></tr><tr><td>Dimensionless parameters</td><td>φ² = VL²/(DK) (diffusion time over reaction time);  β = c0/K (bulk concentration over Michaelis constant)</td></tr><tr><td>Quantity of interest</td><td>Substrate flux into the membrane, j = −u′(0), which is proportional to the sensor current</td></tr><tr><td>Main findings</td><td>(i) Three exact upper bounds hold for every computed flux. (ii) The concentration range of linear response (5% tolerance) grows from 0.053K when reaction limits the response to 0.164K when diffusion limits it, about threefold. (iii) For φ ≳ 3 the flux is nearly independent of membrane thickness.</td></tr><tr><td>Validation</td><td>Exact first-integral identity, flux balance, independent collocation solver, second-order grid convergence, analytic limits, dimensional analysis</td></tr></tbody></table></div>
+        </section>
+        <section class="biosensor-stage" id="biosensor-stage-1"><h5>2. Stage 1: Define the Problem</h5>
+        <p>In a glucose oxidase sensor, the enzyme is held in a thin membrane over an electrode. Glucose from the sample diffuses into the membrane and is converted by the enzyme, and the hydrogen peroxide produced is oxidised at the electrode, which yields a current that tracks the conversion rate. A designer wants to know how much enzyme to load and how thick to make the membrane, and a user wants to know over what concentration range the current is proportional to the concentration. Both questions concern the same mathematical object, the substrate profile inside the membrane.</p>
+        <p>The research question is therefore stated as follows: how do membrane thickness and enzyme loading affect the steady-state response of an enzyme-membrane biosensor and the concentration range of linear response, and which exact results are available to validate a numerical model? Three sub-questions follow. How does the flux depend on the two dimensionless groups φ and β? Up to what concentration does the sensor respond within 5% of a linear law? Which statements about the model can be proved, as opposed to merely observed?</p>
+        <p>The scope is deliberately narrow. The study covers steady state, one spatial dimension, a single substrate and no external mass-transfer resistance. Transient response, oxygen limitation, product inhibition and an outer diffusion-limiting layer are excluded and are listed in Section 3.4 as separate studies. Acceptance criteria are fixed before any computation: the numerical flux must agree with an independent method to a relative difference below 10−4; the error must fall at second order under grid refinement; every computed flux must satisfy the analytic bounds of Section 4; and the linear range must be reported with an explicit definition.</p>
+        <p>An AI tool is helpful at this stage for turning a loose aim such as “study the biosensor response” into a testable question, for listing neglected effects, and for proposing acceptance criteria. It cannot decide which effects may be neglected for the intended application, what accuracy is adequate, or whether the question deserves a researcher&#x27;s time. Those decisions are recorded in the problem statement above. The expected outcome of this stage is a one-paragraph statement with a defined scope and measurable criteria, which later stages can be checked against.</p>
+        </section>
+        <section class="biosensor-stage" id="biosensor-stage-2"><h5>3. Stage 2: Formulate Mathematically</h5>
+        <h6>3.1 Physical interpretation and assumptions</h6>
+        <p>The membrane occupies 0 &lt; x &lt; L. Its outer face at x = 0 touches the sample, where the substrate concentration is c0. Its inner face at x = L is the electrode, which is impermeable to the substrate. Inside the membrane the substrate moves by Fickian diffusion with coefficient D and is consumed at the rate V c/(K + c) per unit volume, where V is the maximum volumetric rate (proportional to enzyme loading) and K is the Michaelis constant. The assumptions are: steady state, one-dimensional transport, constant D, uniformly distributed enzyme, a surface concentration equal to the bulk value (no stagnant layer outside the membrane), single-substrate kinetics, and a perfectly blocking electrode.</p>
+        <h6>3.2 Governing equation and boundary conditions</h6>
+        <p>Conservation of substrate in the steady state equates the diffusive term to the consumption rate:</p>
+        <p class="ai-research-equation">D d²c/dx² = V c/(K + c),   c(0) = c0,   dc/dx(L) = 0(1)</p>
+        <p>Both sides have units of mol m−3 s−1. The first boundary condition states that the surface concentration equals the bulk concentration. The second states that no substrate crosses the electrode.</p>
+        <h6>3.3 Nondimensionalisation and the observable</h6>
+        <p class="ai-research-equation">Introduce ξ = x/L and u = c/K. Then d²c/dx² = (K/L²)u″ and the right-hand side becomes V K u/(K(1 + u)), so the equation reduces to</p>
+        <p class="ai-research-equation">u″ = φ² u/(1 + u),   u(0) = β,   u′(1) = 0,   φ² = VL²/(DK),   β = c0/K(2)</p>
+        <p>The group φ² equals (L²/D)/(K/V), the ratio of the time for diffusion across the membrane to the characteristic time of the enzymatic reaction. A small φ means that the reaction is slow compared with diffusion, so the substrate profile is almost flat and the reaction controls the response. A large φ means that the substrate is consumed near the outer face and diffusion controls the response. The quantity of interest is the flux into the membrane, J = −D dc/dx at x = 0. In dimensionless form J = (DK/L) j, with j = −u′(0). For a sensor in which each substrate molecule converted releases n electrons at the electrode, the current density is i = nFJ.</p>
+        <div class="ai-research-table-wrap" role="region" aria-label="Scrollable biosensor table" tabindex="0"><table><caption>Table 2. Symbols and illustrative values (not measured data).</caption><thead><tr><th>Quantity</th><th>Symbol</th><th>Illustrative value</th><th>Unit</th></tr></thead><tbody><tr><td>Membrane thickness</td><td>L</td><td>100 × 10−6</td><td>m</td></tr><tr><td>Diffusion coefficient</td><td>D</td><td>3 × 10−10</td><td>m² s−1</td></tr><tr><td>Maximum reaction rate</td><td>V</td><td>0.3</td><td>mol m−3 s−1</td></tr><tr><td>Michaelis constant</td><td>K</td><td>10</td><td>mol m−3</td></tr><tr><td>Bulk concentration</td><td>c0</td><td>1</td><td>mol m−3</td></tr><tr><td>Electrons per conversion</td><td>n</td><td>2</td><td>–</td></tr><tr><td>Thiele-type modulus</td><td>φ = L√(V/(DK))</td><td>1.000</td><td>–</td></tr><tr><td>Dimensionless concentration</td><td>β = c0/K</td><td>0.100</td><td>–</td></tr></tbody></table></div>
+        <h6>3.4 Alternative formulations</h6>
+        <p>Several alternatives are physically reasonable and mathematically different. A stagnant layer outside the membrane replaces the condition u(0) = β by a Robin condition that couples the surface concentration to the flux. A time-dependent formulation adds uτ and describes the response time. A second substrate such as oxygen gives a coupled pair of equations, and product inhibition modifies the rate law. Each of these is a study of its own. The steady, single-substrate model is chosen first because it has exact limits against which a code can be validated, and a validated code is the natural starting point for the extensions.</p>
+        <p>An AI tool can draft such a formulation quickly and can be asked which assumptions it has silently made. The researcher then performs the nondimensionalisation by hand, as above, and checks that every term carries consistent units. The outcome of the stage is the symbol table, the numbered equations and an explicit list of assumptions.</p>
+        </section>
+        <section class="biosensor-stage" id="biosensor-stage-3"><h5>4. Stage 3: Choose Computational Approaches</h5>
+        <p>The methods are chosen to complement each other. Analytic results cover limiting regimes and provide bounds. A finite-difference code covers the general case. A second, structurally different solver provides an independent check. Section 4.1 derives the analytic results that the later validation relies on; they are established mathematics.</p>
+        <h6>4.1 Analytic results</h6>
+        <p class="ai-research-equation">Linear regime (β ≪ 1). When u is small the rate law becomes φ²u, and the problem u″ = φ²u has the solution</p>
+        <p class="ai-research-equation">u(ξ) = β cosh(φ(1 − ξ))/cosh φ,   jlin = β φ tanh φ(3)</p>
+        <p class="ai-research-equation">Substitution confirms it: u″ = φ²u, u(0) = β, and u′(1) = −βφ sinh(0)/cosh φ = 0. Differentiating at ξ = 0 gives jlin.</p>
+        <p>Reaction-limited bound. Because u″ &gt; 0 and u′(1) = 0, the slope u′ increases to zero at the electrode, so u′ ≤ 0 and u is non-increasing (u &gt; 0 follows from the maximum principle). Hence u ≤ β throughout. Integrating the equation over (0, 1) and using u′(1) = 0 gives j = ∫ φ²u/(1 + u) dξ, and since u/(1 + u) is increasing in u,</p>
+        <p class="ai-research-equation">j ≤ φ² β/(1 + β)(4)</p>
+        <p>with near-equality when φ ≪ 1, where the profile is almost uniform.</p>
+        <p>First integral and the thick-membrane bound. Multiplying the equation by u′ gives d/dξ[(u′)²/2] = φ² d/dξ[u − ln(1 + u)]. Integrating from ξ to 1 and using u′(1) = 0, with uL denoting the concentration at the electrode, yields an exact relation valid for every φ:</p>
+        <p class="ai-research-equation">j = φ √( 2[ (β − ln(1 + β)) − (uL − ln(1 + uL)) ] )(5)</p>
+        <p>The function g(u) = u − ln(1 + u) is increasing for u ≥ 0 and g(0) = 0, so uL ≥ 0 gives the bound j ≤ φ√(2 g(β)). It is attained in the limit φ → ∞, where uL → 0. In dimensional form the thick-membrane flux J = √(DVK) √(2(β − ln(1 + β))) does not contain L at all.</p>
+        <p>The linear flux jlin is also an upper bound, because the linear model consumes substrate faster than the saturable one; this follows from a standard comparison argument and is tested numerically below. Together, the three bounds are</p>
+        <p class="ai-research-equation">j ≤ min{ βφ tanh φ,  φ²β/(1 + β),  φ√(2(β − ln(1 + β))) }(6)</p>
+        <h6>4.2 Numerical methods and test plan</h6>
+        <p>The numerical method is a second-order central finite-difference scheme on N intervals. The condition u′(1) = 0 is imposed through a ghost node, and the nonlinear algebraic system is solved by Newton&#x27;s method, whose Jacobian is tridiagonal and cheap to factor. For an independent check, SciPy&#x27;s collocation solver for boundary-value problems is used, which rests on a different discretisation. Shooting is not chosen, because the problem is stiff for large φ and integration from the outer face amplifies errors. Table 3 summarises the roles.</p>
+        <div class="ai-research-table-wrap" role="region" aria-label="Scrollable biosensor table" tabindex="0"><table><caption>Table 3. Methods and their roles in the study.</caption><thead><tr><th>Approach</th><th>What it provides</th><th>Role</th><th>Limitation</th></tr></thead><tbody><tr><td>Linear analytic solution</td><td>Exact flux βφ tanh φ</td><td>Small-β limit; upper bound</td><td>Valid only for β ≪ 1</td></tr><tr><td>Reaction-limited bound</td><td>φ²β/(1 + β)</td><td>Small-φ limit; upper bound</td><td>Loose for large φ</td></tr><tr><td>First integral</td><td>Exact identity and thick-membrane limit</td><td>Validation of any numerical flux</td><td>Needs the electrode value uL</td></tr><tr><td>Finite differences with damped Newton</td><td>General solutions, second order</td><td>Main computational tool</td><td>Needs grid and convergence checks</td></tr><tr><td>Collocation (solve_bvp)</td><td>Independent general solution</td><td>Second-method comparison</td><td>May struggle for stiff cases</td></tr></tbody></table></div>
+        <p>The tests are fixed before the experiments are run: every flux must satisfy the three bounds; the first-integral identity and the flux balance j = ∫ φ²u/(1 + u) dξ must hold to numerical accuracy; the finite-difference flux must agree with the collocation flux; the error must fall as h²; and the limiting cases must be reproduced. An AI tool can compare these methods and draft the solver, and it often does so fluently. The researcher has to understand why Newton&#x27;s method converges, what the ghost node does, and how the code will be tested on problems with known answers.</p>
+        </section>
+        <section class="biosensor-stage" id="biosensor-stage-4"><h5>5. Stage 4: Run Numerical Experiments</h5>
+        <p>Three experiments were planned. The first fixes φ = 1 and varies β. The second fixes β = 1 and varies φ. The third finds the concentration range of linear response as a function of φ and computes logarithmic sensitivities. All runs are deterministic, use a grid of N = 800 intervals (3200 for φ = 30, and 1600 for the comparison with the thick-membrane limit) and a Newton tolerance of 10−11. The software environment was Python 3.12.3, NumPy 2.5.4, SciPy 1.18.1. The scripts that produced every number appear in Appendix A.</p>
+        <div class="ai-research-table-wrap" role="region" aria-label="Scrollable biosensor table" tabindex="0"><table><caption>Table 4. Experiment 1: flux for φ = 1 as the bulk concentration varies (computational results).</caption><thead><tr><th>β = c0/K</th><th>Flux j</th><th>Linear flux jlin</th><th>j / jlin</th><th>Electrode value uL</th></tr></thead><tbody><tr><td>0.05</td><td>0.0369</td><td>0.0381</td><td>0.970</td><td>0.033</td></tr><tr><td>0.10</td><td>0.0717</td><td>0.0762</td><td>0.942</td><td>0.066</td></tr><tr><td>0.50</td><td>0.2886</td><td>0.3808</td><td>0.758</td><td>0.361</td></tr><tr><td>1.00</td><td>0.4588</td><td>0.7616</td><td>0.602</td><td>0.776</td></tr><tr><td>2.00</td><td>0.6409</td><td>1.5232</td><td>0.421</td><td>1.683</td></tr><tr><td>5.00</td><td>0.8253</td><td>3.8080</td><td>0.217</td><td>4.588</td></tr><tr><td>20.00</td><td>0.9516</td><td>15.2319</td><td>0.062</td><td>19.524</td></tr></tbody></table></div>
+        <p>Under the illustrative values of Table 2, φ = 1.000 and β = 0.100 give j = 0.07172, a flux of J = 2.15e-6 mol m−2 s−1 and, for n = 2, a current density of about 41.5 μA cm−2. These dimensional numbers inherit the illustrative status of the parameters.</p>
+        <figure class="biosensor-figure"><img src="research-assets/biosensor-substrate-profiles.png" alt="Substrate concentration profiles through the membrane for φ values 0.3, 1, 3 and 10." loading="lazy">
+        <figcaption>Figure 1. Substrate profiles in the membrane for β = 1. A larger φ confines the substrate to a thin layer next to the sample.</figcaption></figure>
+        <div class="ai-research-table-wrap" role="region" aria-label="Scrollable biosensor table" tabindex="0"><table><caption>Table 5. Experiment 2: flux at β = 1 for increasing φ, with the three analytic bounds.</caption><thead><tr><th>φ</th><th>Flux j</th><th>Linear bound</th><th>Reaction-limited bound</th><th>Thick-membrane bound</th><th>j / thick bound</th></tr></thead><tbody><tr><td>0.1</td><td>0.0050</td><td>0.0100</td><td>0.0050</td><td>0.0783</td><td>0.064</td></tr><tr><td>0.3</td><td>0.0447</td><td>0.0874</td><td>0.0450</td><td>0.2350</td><td>0.190</td></tr><tr><td>1</td><td>0.4588</td><td>0.7616</td><td>0.5000</td><td>0.7834</td><td>0.586</td></tr><tr><td>3</td><td>2.3162</td><td>2.9852</td><td>4.5000</td><td>2.3502</td><td>0.986</td></tr><tr><td>10</td><td>7.8338</td><td>10.0000</td><td>50.0000</td><td>7.8339</td><td>1.000</td></tr></tbody></table></div>
+        <div class="ai-research-table-wrap" role="region" aria-label="Scrollable biosensor table" tabindex="0"><table><caption>Table 6. Experiment 3a: largest β for which the flux stays within 5% of the linear law.</caption><thead><tr><th>φ</th><th>Linear-range limit β*</th></tr></thead><tbody><tr><td>0.1</td><td>0.053</td></tr><tr><td>0.3</td><td>0.056</td></tr><tr><td>1</td><td>0.085</td></tr><tr><td>3</td><td>0.160</td></tr><tr><td>10</td><td>0.164</td></tr><tr><td>30</td><td>0.164</td></tr></tbody></table></div>
+        <p class="ai-research-equation">The analytic limits are β* = 1/0.95 − 1 = 0.0526 for small φ, where j/jlin = 1/(1 + β), and β* = 0.164 for φ → ∞, found by solving φ√(2g(β))/(βφ) = 0.95 numerically.</p>
+        <figure class="biosensor-figure"><img src="research-assets/biosensor-linear-response.png" alt="Flux relative to the linear model versus dimensionless bulk concentration β for φ values 0.1, 1, 3 and 10." loading="lazy">
+        <figcaption>Figure 2. Flux relative to the linear model as a function of β. The deviation from linearity begins at lower β when φ is small.</figcaption></figure>
+        <div class="ai-research-table-wrap" role="region" aria-label="Scrollable biosensor table" tabindex="0"><table><caption>Table 7. Experiment 3b: logarithmic sensitivities of the flux, ∂ln j/∂ln φ and ∂ln j/∂ln β.</caption><thead><tr><th>φ</th><th>∂ln j/∂ln φ at β = 0.1</th><th>∂ln j/∂ln φ at β = 1</th><th>∂ln j/∂ln β at β = 0.1</th><th>∂ln j/∂ln β at β = 1</th></tr></thead><tbody><tr><td>0.1</td><td>1.99</td><td>2.00</td><td>0.91</td><td>0.50</td></tr><tr><td>1</td><td>1.59</td><td>1.82</td><td>0.94</td><td>0.58</td></tr><tr><td>3</td><td>1.03</td><td>1.09</td><td>0.97</td><td>0.80</td></tr><tr><td>10</td><td>1.00</td><td>1.00</td><td>0.97</td><td>0.81</td></tr></tbody></table></div>
+        <p>The scripts record every setting, so each row can be regenerated. An AI tool can write the sweep loops and suggest sensible parameter ranges; the researcher controls which parameters vary, keeps the run log and stores raw outputs unedited. The outcome of the stage is a set of tables and figures that can be traced to code and settings.</p>
+        </section>
+        <section class="biosensor-stage" id="biosensor-stage-5"><h5>6. Stage 5: Examine Results Critically</h5>
+        <h6>6.1 What the results show</h6>
+        <p>The profiles in Figure 1 and the exponents in Table 7 describe three regimes. For φ ≈ 0.1 the concentration is almost uniform, the flux scales as φ² (the exponent ∂ln j/∂ln φ is close to 2), and the response is controlled by the enzyme. For φ ≳ 3 the substrate is consumed within a thin layer, the flux scales as φ (exponent near 1), and the response is controlled by diffusion. The transition occurs near φ ≈ 1. At β = 1 and φ = 10 the flux equals the thick-membrane value to four digits.</p>
+        <p>Two consequences are of practical interest. First, once φ exceeds about 3, thickness and enzyme loading buy little: in dimensional form the thick-membrane flux contains √V but not L, so doubling the enzyme loading raises the flux by about 41%, and thickening the membrane raises it not at all. Second, in the thick limit the flux grows as √(2β) for large β and never saturates, whereas a membrane with moderate φ approaches the plateau φ² only when β is large enough to keep the whole membrane supplied. The phrase “saturation at Vmax” from the kinetics of a free enzyme is therefore not a safe description of a diffusion-limited membrane.</p>
+        <h6>6.2 A solver failure that a bound exposed</h6>
+        <p>An early version of the solver started Newton&#x27;s method from a uniform concentration and applied full Newton steps without a convergence check. For φ = 10 and β = 5 it returned the flux 47.8 without any warning. The first-integral bound gives j ≤ 10√(2(5 − ln 6)) = 25.33 for this case, so the value was impossible. The check caught the error because it did not depend on the code under test. The cause was a failed Newton iteration. The final solver starts from the linear profile, shortens a step until the residual decreases, and raises an error if it does not converge; for the same case it returns 25.3307. The episode is an example of why a result computed by code, whether written by hand or generated by an AI tool, is not accepted until it has passed a test that the code did not design.</p>
+        <h6>6.3 Hypothesis exploration and alternative explanations</h6>
+        <p>The numbers in Table 6 suggest a conjecture: the linear range grows with φ and saturates at the thick-membrane limit. This is computational evidence, supported by a partial explanation. The two end values are the roots of two explicit equations, 1/(1 + β) = 0.95 and √(2g(β))/β = 0.95, and the numerical values for intermediate φ interpolate between them. A proof of monotonicity in φ has not been attempted and remains open.</p>
+        <p>Several caveats limit the conclusions. The 5% criterion is a convention, and a different tolerance gives different numbers. The finite-difference error at large φ is controlled only if the grid resolves the boundary layer of thickness 1/φ, which is why φ = 30 uses a finer grid; at N = 800 the limit for φ = 30 came out as 0.163 rather than 0.164, a grid effect that was resolved by refinement and not interpreted. And the model omits an outer diffusion-limiting layer, oxygen and inhibition, so statements about real sensors would require those extensions and data.</p>
+        </section>
+        <section class="biosensor-stage" id="biosensor-stage-6"><h5>7. Stage 6: Validate Mathematically</h5>
+        <p>Validation applies the tests that were fixed in Stage 3. Table 8 lists ten test cases that span the three regimes. For each, the numerical flux was compared with the analytic bounds, the first-integral identity, the flux balance, and the independent collocation solution. All ten cases satisfy the three bounds (confirmed), and the largest relative discrepancies were 1.36e-5 for the first-integral identity, 1.95e-5 for the flux balance and 1.36e-5 for the collocation comparison. These agree with the discretisation error expected from N = 800.</p>
+        <div class="ai-research-table-wrap" role="region" aria-label="Scrollable biosensor table" tabindex="0"><table><caption>Table 8. Validation of the numerical flux in ten test cases (relative discrepancies).</caption><thead><tr><th>β</th><th>φ</th><th>Flux j</th><th>Tightest bound</th><th>Bounds satisfied</th><th>First integral</th><th>Flux balance</th><th>Collocation</th></tr></thead><tbody><tr><td>0.1</td><td>1</td><td>0.07172</td><td>0.07616</td><td>yes</td><td>4.82e-7</td><td>6.45e-7</td><td>5.15e-7</td></tr><tr><td>1</td><td>1</td><td>0.45875</td><td>0.50000</td><td>yes</td><td>1.44e-7</td><td>1.95e-7</td><td>1.60e-7</td></tr><tr><td>5</td><td>1</td><td>0.82526</td><td>0.83333</td><td>yes</td><td>1.61e-8</td><td>2.17e-8</td><td>1.80e-8</td></tr><tr><td>1</td><td>3</td><td>2.31616</td><td>2.35018</td><td>yes</td><td>1.23e-6</td><td>1.76e-6</td><td>1.26e-6</td></tr><tr><td>5</td><td>3</td><td>6.56289</td><td>7.50000</td><td>yes</td><td>1.30e-7</td><td>1.95e-7</td><td>1.51e-7</td></tr><tr><td>1</td><td>10</td><td>7.83383</td><td>7.83394</td><td>yes</td><td>1.36e-5</td><td>1.95e-5</td><td>1.36e-5</td></tr><tr><td>5</td><td>10</td><td>25.33074</td><td>25.33077</td><td>yes</td><td>1.11e-6</td><td>2.18e-6</td><td>1.11e-6</td></tr><tr><td>50</td><td>20</td><td>191.97539</td><td>191.97536</td><td>yes</td><td>1.71e-7</td><td>1.21e-7</td><td>1.71e-7</td></tr><tr><td>0.5</td><td>0.3</td><td>0.02960</td><td>0.03000</td><td>yes</td><td>2.34e-8</td><td>3.12e-8</td><td>2.60e-8</td></tr><tr><td>2</td><td>0.1</td><td>0.00666</td><td>0.00667</td><td>yes</td><td>6.50e-10</td><td>8.67e-10</td><td>7.24e-10</td></tr></tbody></table></div>
+        <p>Grid refinement is the remaining numerical check. For φ = 1 and β = 1 the collocation solution gives the reference flux 0.458751, and Table 9 shows that the finite-difference error falls by a factor of 4 each time the grid is halved, the signature of second-order convergence.</p>
+        <div class="ai-research-table-wrap" role="region" aria-label="Scrollable biosensor table" tabindex="0"><table><caption>Table 9. Grid convergence of the finite-difference flux (φ = 1, β = 1).</caption><thead><tr><th>Intervals N</th><th>Flux j</th><th>Absolute error</th><th>Error ratio</th></tr></thead><tbody><tr><td>25</td><td>0.458678</td><td>7.38e-5</td><td>–</td></tr><tr><td>50</td><td>0.458733</td><td>1.86e-5</td><td>3.97</td></tr><tr><td>100</td><td>0.458747</td><td>4.67e-6</td><td>3.98</td></tr><tr><td>200</td><td>0.458750</td><td>1.17e-6</td><td>3.99</td></tr><tr><td>400</td><td>0.458751</td><td>2.93e-7</td><td>4.00</td></tr><tr><td>800</td><td>0.458751</td><td>7.32e-8</td><td>4.00</td></tr></tbody></table></div>
+        <p class="ai-research-equation">The limiting cases give a further, independent check. For φ = 0.1 and β = 1 the flux is 0.004996 against the reaction-limited value 0.005, and for φ = 10 the flux is within 10−5 relative of the thick-membrane value (Table 10).</p>
+        <div class="ai-research-table-wrap" role="region" aria-label="Scrollable biosensor table" tabindex="0"><table><caption>Table 10. Approach to the thick-membrane limit at β = 1.</caption><thead><tr><th>φ</th><th>Computed flux</th><th>Thick-membrane value</th><th>Ratio</th></tr></thead><tbody><tr><td>3</td><td>2.31616</td><td>2.35018</td><td>0.98553</td></tr><tr><td>10</td><td>7.83391</td><td>7.83394</td><td>1.00000</td></tr><tr><td>20</td><td>15.66766</td><td>15.66787</td><td>0.99999</td></tr></tbody></table></div>
+        <div class="ai-research-table-wrap" role="region" aria-label="Scrollable biosensor table" tabindex="0"><table><caption>Table 11. Summary of the validation evidence.</caption><thead><tr><th>Claim</th><th>Check</th><th>Result</th></tr></thead><tbody><tr><td>The solver solves the stated equation</td><td>Flux balance and first-integral identity</td><td>Agreement to 2 × 10−5 or better</td></tr><tr><td>The solution is independent of the method</td><td>Collocation solver</td><td>Agreement to 1.4 × 10−5 or better</td></tr><tr><td>The scheme is second order</td><td>Grid halving</td><td>Error ratio 3.97 to 4.00</td></tr><tr><td>The flux obeys the physics</td><td>Three analytic bounds</td><td>Satisfied in all test cases</td></tr><tr><td>The limits are right</td><td>Small φ, large φ, small β</td><td>Reproduced</td></tr><tr><td>Units are consistent</td><td>Dimensional analysis</td><td>φ is dimensionless; J in mol m−2 s−1</td></tr></tbody></table></div>
+        <p>An AI tool may propose these checks and can draft the proofs of Section 4.1, but each proof step was verified by the researcher. A claim that has no entry in the table above would not yet count as validated.</p>
+        </section>
+        <section class="biosensor-stage" id="biosensor-stage-7"><h5>8. Stage 7: Document Reproducibly</h5>
+        <p>The aim of documentation is that another researcher can rerun the work and obtain the same numbers. The record for this study has the elements listed in Table 12. The code of the solver is reproduced in Appendix A; the table-generating script, the raw results file and the figure scripts are kept with it under version control.</p>
+        <div class="ai-research-table-wrap" role="region" aria-label="Scrollable biosensor table" tabindex="0"><table><caption>Table 12. Elements of the research record.</caption><thead><tr><th>Element</th><th>Content in this study</th></tr></thead><tbody><tr><td>Problem statement and criteria</td><td>Section 2</td></tr><tr><td>Model, assumptions and symbols</td><td>Section 3 and Table 2</td></tr><tr><td>Derivations</td><td>Section 4.1: linear solution, reaction-limited bound, first integral</td></tr><tr><td>Code</td><td>Appendix A (solver); experiment script; figure script</td></tr><tr><td>Environment</td><td>Python 3.12.3, NumPy 2.5.4, SciPy 1.18.1</td></tr><tr><td>Settings</td><td>N = 800 (1600 and 3200 where stated); Newton tolerance 10−11; deterministic runs, no random numbers</td></tr><tr><td>Outputs</td><td>Raw results file generated by the experiment script; Figures 1 and 2</td></tr><tr><td>Validation</td><td>Tables 8 to 11</td></tr><tr><td>Limitations</td><td>Section 6.3</td></tr><tr><td>AI disclosure</td><td>Statement below</td></tr></tbody></table></div>
+        <p>Illustrative disclosure statement. An AI assistant was used to draft the formulation, to suggest limiting cases and test strategies, and to write the initial solver and plotting scripts. The researcher re-derived the nondimensional model, the limiting solutions and the first integral by hand, ran the code, and validated every reported number as described in Section 7. An early version of the solver returned an incorrect result for one parameter set, which was detected by an analytic bound and corrected. The researcher is responsible for all content.</p>
+        <p>The disclosure statement above is written as a model. The wording required by a journal or institution takes precedence over it.</p>
+        </section>
+        <section class="biosensor-conclusion"><h5>9. Engineering Significance and Conclusion</h5>
+        <p>The study yields three design-relevant statements about the model. The concentration range over which the response stays within 5% of linear is narrow, about 5% of K when the reaction limits the response, and it extends to about 16% of K when diffusion limits it. This is the reason many practical sensors add an outer diffusion-limiting layer, an extension that would enter the model through a Robin boundary condition and that is a natural next study. Beyond φ ≈ 3, extra thickness does not raise the flux, so the extra response time is not worthwhile. And the flux then scales as the square root of the enzyme loading, so loading is an inefficient lever.</p>
+        <p>More general lessons concern the research process. Exact limits and bounds converted a problem without a closed-form solution into one that could be validated rigorously. A failure of the first code was found by a bound derived independently of it. And each stage left a written product that a reader can inspect: a problem statement, a symbol table, derivations, scripts, validation tables and a disclosure. Table 13 summarises the division of work between the AI tool and the researcher.</p>
+        <div class="ai-research-table-wrap" role="region" aria-label="Scrollable biosensor table" tabindex="0"><table><caption>Table 13. Division of work across the seven stages in this study.</caption><thead><tr><th>Stage</th><th>AI assistance</th><th>Researcher&#x27;s responsibility</th><th>Outcome</th></tr></thead><tbody><tr><td>1. Define the problem</td><td>Turn a vague aim into a testable question; list neglected effects</td><td>Choose scope and acceptance criteria</td><td>Scoped question with criteria</td></tr><tr><td>2. Formulate mathematically</td><td>Draft the model; expose hidden assumptions</td><td>Nondimensionalise by hand; check units</td><td>Symbol table, equations, assumptions</td></tr><tr><td>3. Choose approaches</td><td>Compare methods; draft the solver</td><td>Derive limits and bounds; plan the tests</td><td>Method rationale and test plan</td></tr><tr><td>4. Run experiments</td><td>Write the sweep scripts</td><td>Control the parameters; keep the run log</td><td>Tables, figures, raw data</td></tr><tr><td>5. Examine critically</td><td>Suggest artefacts and alternative explanations</td><td>Inspect results; follow up anomalies</td><td>Findings and a list of caveats</td></tr><tr><td>6. Validate</td><td>Propose checks; draft proofs</td><td>Verify every step and every number</td><td>Validation tables</td></tr><tr><td>7. Document</td><td>Improve clarity of the prose</td><td>Verify content; disclose AI use</td><td>Complete, rerunnable record</td></tr></tbody></table></div>
+        <p>A result that passes these tests belongs to the researcher, not to the tool.</p>
+        </section>
+        <details class="biosensor-code-details"><summary>Appendix A: Solver Source Code</summary><div><p>The supplied source listing is reproduced below; it has not been executed or independently tested in this integration.</p>
+        <p>The listing below is the complete module used for all computations. Each function begins with a short statement of its purpose, and comments explain the numerical choices. The example at the end reproduces the first rows of Table 4 in the flux columns.</p>
+        <pre class="biosensor-code"><code>&quot;&quot;&quot;
+Steady substrate transport in an enzyme-loaded biosensor membrane.
+Dimensionless model:  u&#x27;&#x27; = phi^2 * u / (1 + u),  u(0) = beta,  u&#x27;(1) = 0.
+Symbols: xi = x/L, u = c/K, beta = c0/K, phi^2 = V L^2 / (D K).
+Output of interest: dimensionless flux j = -u&#x27;(0)  (flux J = D K j / L).
+&quot;&quot;&quot;
+import numpy as np
+from scipy.linalg import solve_banded
+from scipy.integrate import solve_bvp
+from scipy.optimize import brentq
+
+def solve_fd(beta, phi, N=400, tol=1e-11, max_iter=200):
+    &quot;&quot;&quot;Purpose: solve the nonlinear boundary-value problem by central finite
+    differences and a damped Newton method. Returns the grid xi and concentration u.
+    u&#x27;(1) = 0 is imposed with a ghost node (second order). The starting guess is the
+    exact linear solution, and the step is halved until the residual decreases.
+    A RuntimeError is raised if Newton&#x27;s method does not converge, so that a
+    failed solve can never be mistaken for a result.&quot;&quot;&quot;
+    h = 1.0 / N
+    xi = np.linspace(0, 1, N + 1)
+    u = beta * np.cosh(phi * (1 - xi)) / np.cosh(phi)  # linear-model starting guess
+
+    def residual_and_jacobian(u):
+        w = u[1:]  # unknowns u_1 ... u_N
+        left = u[:-1]  # u_{i-1}
+        right = np.append(u[2:], u[-2])  # u_{i+1}; ghost node u_{N+1} = u_{N-1}
+        F = (left - 2*w + right) / h**2 - phi**2 * w / (1 + w)
+        ab = np.zeros((3, N))  # tridiagonal Jacobian, banded storage
+        ab[1] = -2/h**2 - phi**2 / (1 + w)**2
+        ab[0, 1:] = 1/h**2
+        ab[2, :-1] = 1/h**2
+        ab[2, -2] = 2/h**2  # ghost node doubles the u_{N-1} coefficient
+        return F, ab
+
+    F, ab = residual_and_jacobian(u)
+    for _ in range(max_iter):
+        du = solve_banded((1, 1), ab, -F)  # Newton correction
+        t = 1.0
+        while t &gt; 1e-6:  # backtracking line search
+            trial = u.copy(); trial[1:] += t * du
+            if trial[1:].min() &gt; -0.999:  # keep 1 + u positive
+                Ft, abt = residual_and_jacobian(trial)
+                if np.linalg.norm(Ft) &lt; np.linalg.norm(F) or np.linalg.norm(Ft) &lt; 1e-9:
+                    break
+            t *= 0.5
+        u, F, ab = trial, Ft, abt
+        if np.max(np.abs(t * du)) &lt; tol:
+            return xi, u
+    raise RuntimeError(&quot;Newton iteration did not converge&quot;)
+
+def flux_boundary(xi, u):
+    &quot;&quot;&quot;Purpose: flux j = -u&#x27;(0) from a second-order one-sided difference.&quot;&quot;&quot;
+    h = xi[1] - xi[0]
+    return -(-3*u[0] + 4*u[1] - u[2]) / (2*h)
+
+def flux_balance(xi, u, phi):
+    &quot;&quot;&quot;Purpose: flux from total consumption, j = integral of phi^2 u/(1+u) over [0,1]
+    (valid because u&#x27;(1)=0). Independent of the boundary difference formula.&quot;&quot;&quot;
+    f = phi**2 * u / (1 + u)
+    h = xi[1] - xi[0]
+    return h * (f.sum() - 0.5*(f[0] + f[-1]))  # trapezoidal rule
+
+def flux_linear(beta, phi):
+    &quot;&quot;&quot;Purpose: exact flux of the linearised model (u &lt;&lt; 1): beta*phi*tanh(phi).&quot;&quot;&quot;
+    return beta * phi * np.tanh(phi)
+
+def flux_thick(beta, phi):
+    &quot;&quot;&quot;Purpose: exact flux as phi -&gt; infinity, from the first integral:
+    phi*sqrt(2*(beta - ln(1+beta))).&quot;&quot;&quot;
+    return phi * np.sqrt(2*(beta - np.log1p(beta)))
+
+def flux(beta, phi, N=400):
+    xi, u = solve_fd(beta, phi, N)
+    return flux_boundary(xi, u)
+
+def linear_range(phi, level=0.95, N=400):
+    &quot;&quot;&quot;Purpose: largest beta for which the true flux is still &gt;= level * linear flux.&quot;&quot;&quot;
+    g = lambda b: flux(b, phi, N) / flux_linear(b, phi) - level
+    return brentq(g, 1e-4, 200.0, xtol=1e-6)
+
+if __name__ == &quot;__main__&quot;:
+    # --- Example usage: base case phi = 1 ---
+    for beta in (0.1, 0.5, 1.0, 2.0, 5.0):
+        xi, u = solve_fd(beta, 1.0)
+        print(beta, round(flux_boundary(xi, u), 5), round(flux_balance(xi, u, 1.0), 5),
+              round(flux_linear(beta, 1.0), 5), round(u[-1], 5))</code></pre></div></details>
+        </section></div>
+        <section class="ai-research-responsible" aria-labelledby="ai-research-responsible-title"><h4 id="ai-research-responsible-title">Responsible AI-Assisted Mathematical Research</h4><ol class="ai-research-principles">
+<li><strong>Mathematical correctness.</strong> Fluent output may contain invalid steps, omitted hypotheses or arithmetic errors. Check each step, substitute results back and verify independently.</li>
+<li><strong>Source and citation integrity.</strong> Use references located and read by the author; verify bibliographic details and that each source supports its claim.</li>
+<li><strong>Computational reproducibility.</strong> Record versions, parameters, tolerances, seeds, scripts, data and environment; test AI-written code on known cases.</li>
+<li><strong>Research originality.</strong> Check novelty against literature, credit borrowed material and reproduce arguments without the tool.</li>
+<li><strong>Research ethics and AI disclosure.</strong> Record tool/version, use and verification; follow venue policy, protect confidential work and report limitations.</li></ol>
+<h5>Limitations of AI-generated mathematics</h5><p>Generated derivations may be fluent but wrong, omit theorem conditions or apply a method to another problem. References may be fabricated or inaccurate. Numbers quoted without an executed run are not evidence; executed code may still use poor settings or suffer floating-point errors.</p>
+<h5>Research checklist</h5><ul class="ai-research-checklist"><li>Has each derivation step been checked and substituted into the original problem?</li><li>Has each reference been located, read and matched to its claim?</li><li>Can another researcher rerun the computation from code, data and settings?</li><li>Is each claim identified as proved, computational evidence or conjecture?</li><li>Can the author defend the contribution without the tool and disclose AI use?</li></ul><p class="ai-caution">A result that passes these checks belongs to the researcher, not the tool. Computational evidence is not mathematical proof.</p></section>
       </section>
 
       <section class="ai-subsection" id="ai-meets-mathematics" aria-labelledby="ai-meets-mathematics-title">
@@ -412,7 +1206,7 @@
 
     <section class="library-section section" id="videos">
       <div class="section-heading"><div><p class="eyebrow eyebrow-dark">MATHEMATICS VIDEO LIBRARY</p><h2>Watch an idea take shape.</h2></div><p>Browse videos and articles connecting mathematics with real systems.</p></div>
-      <div class="video-resources-heading"><p class="eyebrow eyebrow-dark">MATHEMATICS IN REAL LIFE / ENGINEERING APPLICATIONS</p><h3>See mathematics at work.</h3></div>
+      <div class="video-resources-heading" id="mathematics-in-real-life"><p class="eyebrow eyebrow-dark">MATHEMATICS IN REAL LIFE / ENGINEERING APPLICATIONS</p><h3>See mathematics at work.</h3></div>
       <div class="video-resource-grid" role="list" aria-label="Mathematics in real life and engineering application videos and posts">
         <article class="video-resource-card" role="listitem"><a class="video-thumbnail-link" href="https://youtu.be/gRQkjdKcO1I" target="_blank" rel="noopener noreferrer" aria-label="Watch Aircraft That Defies Gravity on YouTube (opens in a new tab)"><div class="video-thumbnail"><img src="https://img.youtube.com/vi/gRQkjdKcO1I/hqdefault.jpg" alt="Aircraft That Defies Gravity video thumbnail" loading="lazy"><span class="play-button" aria-hidden="true">▶</span></div></a><span class="video-resource-platform">YOUTUBE VIDEO</span><h4>Aircraft That Defies Gravity</h4><p>Mathematics in Flight / Aerodynamics</p><a class="video-resource-link" href="https://youtu.be/gRQkjdKcO1I" target="_blank" rel="noopener noreferrer" aria-label="Watch Aircraft That Defies Gravity on YouTube (opens in a new tab)">Watch on YouTube <span aria-hidden="true">↗</span></a></article>
         <article class="video-resource-card" role="listitem"><a class="video-thumbnail-link" href="https://youtu.be/egOZcIsWHQQ" target="_blank" rel="noopener noreferrer" aria-label="Watch How Does a Huge Roof Stand on So Few Pillars? on YouTube (opens in a new tab)"><div class="video-thumbnail"><img src="https://img.youtube.com/vi/egOZcIsWHQQ/hqdefault.jpg" alt="How Does a Huge Roof Stand on So Few Pillars? video thumbnail" loading="lazy"><span class="play-button" aria-hidden="true">▶</span></div></a><span class="video-resource-platform">YOUTUBE VIDEO</span><h4>How Does a Huge Roof Stand on So Few Pillars?</h4><p>Structural Engineering</p><a class="video-resource-link" href="https://youtu.be/egOZcIsWHQQ" target="_blank" rel="noopener noreferrer" aria-label="Watch How Does a Huge Roof Stand on So Few Pillars? on YouTube (opens in a new tab)">Watch on YouTube <span aria-hidden="true">↗</span></a></article>
@@ -420,11 +1214,104 @@
         <article class="video-resource-card" role="listitem"><a class="video-thumbnail-link" href="https://gnanamath.blogspot.com/2026/08/bike-suspension-modeling-math-behind-it.html" target="_blank" rel="noopener noreferrer" aria-label="Open Bike Suspension Modelling article on Blogger (opens in a new tab)"><div class="video-thumbnail"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgX2u8ss160VyibEHrYHmBgiUnog4j85g9Ft1gbMMH7056vzEgwLMWAQlwSnFZ-iTvYMDdDrmh_rIubQ6JjerIut2jjJCeiXwofljQWZQsmayBYhOYBU0YVwNx4FUCU_It0uxub7rnUgzSdBAfWau709Bx-glpftrq5jMl24ZYKQowFSWyuQqwW0Cx2v0Yx/s320/174981.jpg" alt="Bike suspension model illustration from the GNANA MATH article" loading="lazy"><span class="play-button" aria-hidden="true">▶</span></div></a><span class="video-resource-platform">GOOGLE BLOGGER POST</span><h4>Bike Suspension Modelling</h4><p>Mathematical Modelling</p><a class="video-resource-link" href="https://gnanamath.blogspot.com/2026/08/bike-suspension-modeling-math-behind-it.html" target="_blank" rel="noopener noreferrer" aria-label="Open Bike Suspension Modelling on Google Blogger (opens in a new tab)">Open Post <span aria-hidden="true">↗</span></a></article>
         <article class="video-resource-card" role="listitem"><a class="video-thumbnail-link" href="https://gnanamath.blogspot.com/2026/08/why-do-we-feel-slow-while-waiting-in.html" target="_blank" rel="noopener noreferrer" aria-label="Open Why Do We Feel Slow While Waiting at a Toll Gate? article on Blogger (opens in a new tab)"><div class="video-thumbnail"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg5XJyeIGTFKYtgJ9wZTzjyuQYU9a2oKk1hyjFTJoHeNCdNqFkw10udgMCRTzmG_QyCQXn48TobQY5jRfmtMgKAjI5w7hL40iS83Z_soBU2BerGwfRUnKPacsGmET3yjp2kSuxy0D-E-NGBFIs8WVwhcTaO-XKrjM8twJZN3GAHTualYkzZ9wIvTgAL_ek-/s320/148752.png" alt="Toll gate image from the GNANA MATH article" loading="lazy"><span class="play-button" aria-hidden="true">▶</span></div></a><span class="video-resource-platform">GOOGLE BLOGGER POST</span><h4>Why Do We Feel Slow While Waiting at a Toll Gate?</h4><p>Traffic Flow and Mathematical Thinking</p><a class="video-resource-link" href="https://gnanamath.blogspot.com/2026/08/why-do-we-feel-slow-while-waiting-in.html" target="_blank" rel="noopener noreferrer" aria-label="Open Why Do We Feel Slow While Waiting at a Toll Gate? on Google Blogger (opens in a new tab)">Open Post <span aria-hidden="true">↗</span></a></article>
       </div>
-      <div class="library-categories"><article><span class="video-mark">▶</span><h3>Mathematics</h3><p>Video selections to be added.</p><span class="coming">LINKS PENDING</span></article><article><span class="video-mark">▶</span><h3>Engineering Mathematics</h3><p>Video selections to be added.</p><span class="coming">LINKS PENDING</span></article><article><span class="video-mark">▶</span><h3>Mathematical Modelling</h3><p>Video selections to be added.</p><span class="coming">LINKS PENDING</span></article><article><span class="video-mark">▶</span><h3>Manim Animations</h3><p>Video selections to be added.</p><span class="coming">LINKS PENDING</span></article><article><span class="video-mark">▶</span><h3>AI + Mathematics</h3><p>Video selections to be added.</p><span class="coming">LINKS PENDING</span></article><article><span class="video-mark">▶</span><h3>Popular Mathematics</h3><p>Video selections to be added.</p><span class="coming">LINKS PENDING</span></article><article><span class="video-mark">▶</span><h3>Temple Engineering</h3><p>Video selections to be added.</p><span class="coming">LINKS PENDING</span></article></div>
+      <div class="interactive-articles-heading" id="math-video-lab">
+        <p class="eyebrow eyebrow-dark">MATH VIDEO LAB / INTERACTIVE ARTICLES</p>
+        <h3>Explore mathematics through interactive articles.</h3>
+        <p>Read, investigate, and experiment with mathematical models. Each article includes its own interactive illustrations or simulations.</p>
+      </div>
+      <div class="video-resource-grid math-article-grid" role="list" aria-label="Interactive Math Video Lab articles">
+        <article class="video-resource-card math-article-card" role="listitem">
+          <span class="video-resource-platform">ENGINEERING MATHEMATICS · INTERACTIVE ARTICLE</span>
+          <h4>The Mathematics Behind Elevators: From Newton's Laws to Smooth Motion and Intelligent Control</h4>
+          <p>Explore forces, calculus, jerk, motion profiles, counterweights, and feedback control through interactive elevator models.</p>
+          <a class="video-resource-link" href="GNANA_MATH_LAB/The_Mathematics_Behind_Elevators_Refined.html" aria-label="Read The Mathematics Behind Elevators interactive article">Read interactive article <span aria-hidden="true">↗</span></a>
+          <p class="math-article-crosslinks">Related: <a href="#engineering">Engineering Mathematics</a></p>
+        </article>
+        <article class="video-resource-card math-article-card" role="listitem">
+          <span class="video-resource-platform">VECTOR CALCULUS · INTERACTIVE ARTICLE</span>
+          <h4>Three Theorems That Turn Fields into Engineering Design</h4>
+          <p>See how Green, Stokes, and Gauss connect local fields to boundary measurements in electromagnetics, fluids, and computation.</p>
+          <a class="video-resource-link" href="GNANA_MATH_LAB/Three_Theorems_Engineering_Design_V2.html" aria-label="Read Three Theorems That Turn Fields into Engineering Design">Read interactive article <span aria-hidden="true">↗</span></a>
+          <p class="math-article-crosslinks">Related: <a href="#quick-reference-explorer">Vector Calculus quick reference</a></p>
+        </article>
+        <article class="video-resource-card math-article-card" role="listitem">
+          <span class="video-resource-platform">DIFFERENTIAL EQUATIONS · INTERACTIVE ARTICLE</span>
+          <h4>Waves and Heat: Three PDE Models Behind Everyday Engineering</h4>
+          <p>Compare wave and heat equations with live string, rod, and plate demonstrations, including numerical stability ideas.</p>
+          <a class="video-resource-link" href="GNANA_MATH_LAB/Waves_and_Heat_GNANA_MATH_Header_References_Author_V4.html" aria-label="Read Waves and Heat: Three PDE Models Behind Everyday Engineering">Read interactive article <span aria-hidden="true">↗</span></a>
+          <p class="math-article-crosslinks">Related: <a href="#mathematics">Differential Equations</a> · <a href="#engineering">Engineering Mathematics</a></p>
+        </article>
+        <article class="video-resource-card math-article-card" role="listitem">
+          <span class="video-resource-platform">CONTROL SYSTEMS · INTERACTIVE ARTICLE</span>
+          <h4>Balancing the Impossible: A State-Space Controller in Action</h4>
+          <p>Experiment with an inverted pendulum to understand state-space models, feedback gains, LQR, stability, and control limits.</p>
+          <a class="video-resource-link" href="GNANA_MATH_LAB/Balancing_the_Impossible_GNANA_MATH_GitHub_Article%20(1).html" aria-label="Read Balancing the Impossible: A State-Space Controller in Action">Read interactive article <span aria-hidden="true">↗</span></a>
+          <p class="math-article-crosslinks">Related: <a href="#engineering">Engineering Mathematics</a></p>
+        </article>
+      </div>
+      <div class="video-learning-hub" id="video-visual-learning" aria-labelledby="video-learning-title">
+        <div class="video-learning-heading">
+          <p class="eyebrow eyebrow-dark">LEARNING PATHWAYS</p>
+          <h3 id="video-learning-title">Video &amp; Visual Learning</h3>
+          <p class="video-learning-subtitle">Explore mathematics through videos, animations, interactive demonstrations and real-world applications.</p>
+          <p>Choose a learning pathway to explore mathematical ideas, engineering applications, mathematical models, computational experiments and visual demonstrations.</p>
+        </div>
+        <div class="library-categories" role="list" aria-label="Video and visual learning pathways">
+          <a class="learning-hub-card" role="listitem" href="#mathematics">
+            <span class="learning-hub-index">01 / FOUNDATIONS</span><span class="learning-hub-mark" aria-hidden="true">∑</span>
+            <h4>Mathematical Topics</h4><p>Browse a catalogue of core mathematics topics. Learning pathways are in development; available e-books are linked on relevant topic cards.</p>
+            <span class="learning-hub-action">Browse mathematical topics <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="learning-hub-card" role="listitem" href="#engineering">
+            <span class="learning-hub-index">02 / APPLICATIONS</span><span class="learning-hub-mark" aria-hidden="true">∿</span>
+            <h4>Engineering Mathematics</h4><p>Explore From Symbols to Systems, Quick Reference PDFs and existing engineering mathematics content. Topic pathways are still developing.</p>
+            <span class="learning-hub-action">Explore engineering mathematics <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="learning-hub-card" role="listitem" href="#modelling-resources">
+            <span class="learning-hub-index">03 / MODELLING</span><span class="learning-hub-mark" aria-hidden="true">f(x)</span>
+            <h4>Mathematical Modelling &amp; Simulations</h4><p>Connect existing engineering models and interactive simulations, from vehicle suspension and traffic flow to elevators, heat and feedback control.</p>
+            <span class="learning-hub-action">Explore modelling resources <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="learning-hub-card" role="listitem" href="#math-video-lab">
+            <span class="learning-hub-index">04 / VISUALISE</span><span class="learning-hub-mark" aria-hidden="true">▶</span>
+            <h4>Interactive Mathematics Lab</h4><p>Explore interactive mathematical articles, demonstrations and visualizations.</p>
+            <span class="learning-hub-action">Explore interactive articles <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="learning-hub-card" role="listitem" href="#ai">
+            <span class="learning-hub-index">05 / COMPUTE</span><span class="learning-hub-mark" aria-hidden="true">∑ × AI</span>
+            <h4>Mathematics &amp; AI</h4><p>Explore mathematics with AI-assisted learning, computational tools, reasoning and verification.</p>
+            <span class="learning-hub-action">Explore mathematics and AI <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="learning-hub-card" role="listitem" href="#mathematics-in-real-life">
+            <span class="learning-hub-index">06 / CONNECTIONS</span><span class="learning-hub-mark" aria-hidden="true">π</span>
+            <h4>Mathematics in Real Life</h4><p>See mathematics applied to engineering and everyday systems through selected videos and articles.</p>
+            <span class="learning-hub-action">Explore mathematics at work <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="learning-hub-card" role="listitem" href="#temple">
+            <span class="learning-hub-index">07 / STRUCTURES</span><span class="learning-hub-mark" aria-hidden="true">⌂</span>
+            <h4>Temple Mathematics &amp; Engineering</h4><p>Explore geometry, structures, forces and engineering principles through evidence-aware models of monumental architecture.</p>
+            <span class="learning-hub-action">Explore temple engineering <span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
+        <section class="modelling-resource-collection" id="modelling-resources" aria-labelledby="modelling-resources-title">
+          <div class="interactive-articles-heading">
+            <p class="eyebrow eyebrow-dark">MODELLING · SIMULATION · ENGINEERING</p>
+            <h3 id="modelling-resources-title">Mathematical Modelling &amp; Simulations</h3>
+            <p>Follow existing models from real systems to interactive demonstrations. These links open the original articles and simulations.</p>
+          </div>
+          <div class="video-resource-grid" role="list" aria-label="Mathematical modelling and simulation resources">
+            <article class="video-resource-card" role="listitem"><span class="video-resource-platform">ENGINEERING · MODELLING ARTICLE</span><h4>Bike Suspension Modelling</h4><p>Explore the mathematical model behind a bicycle suspension system.</p><a class="video-resource-link" href="https://gnanamath.blogspot.com/2026/08/bike-suspension-modeling-math-behind-it.html" target="_blank" rel="noopener noreferrer">Open article <span aria-hidden="true">↗</span></a></article>
+            <article class="video-resource-card" role="listitem"><span class="video-resource-platform">TRAFFIC FLOW · APPLICATION ARTICLE</span><h4>Why Do We Feel Slow While Waiting at a Toll Gate?</h4><p>Explore traffic flow and the mathematics of waiting at a toll gate.</p><a class="video-resource-link" href="https://gnanamath.blogspot.com/2026/08/why-do-we-feel-slow-while-waiting-in.html" target="_blank" rel="noopener noreferrer">Open article <span aria-hidden="true">↗</span></a></article>
+            <article class="video-resource-card" role="listitem"><span class="video-resource-platform">ELEVATOR · INTERACTIVE ARTICLE</span><h4>The Mathematics Behind Elevators</h4><p>Investigate motion profiles, jerk, counterweights and feedback control.</p><a class="video-resource-link" href="GNANA_MATH_LAB/The_Mathematics_Behind_Elevators_Refined.html">Open interactive article <span aria-hidden="true">↗</span></a></article>
+            <article class="video-resource-card" role="listitem"><span class="video-resource-platform">WAVES &amp; HEAT · INTERACTIVE ARTICLE</span><h4>Waves and Heat</h4><p>Compare wave and heat models through string, rod and plate demonstrations.</p><a class="video-resource-link" href="GNANA_MATH_LAB/Waves_and_Heat_GNANA_MATH_Header_References_Author_V4.html">Open interactive article <span aria-hidden="true">↗</span></a></article>
+            <article class="video-resource-card" role="listitem"><span class="video-resource-platform">CONTROL SYSTEMS · INTERACTIVE ARTICLE</span><h4>Balancing the Impossible</h4><p>Explore inverted-pendulum dynamics, state-space models and feedback control.</p><a class="video-resource-link" href="GNANA_MATH_LAB/Balancing_the_Impossible_GNANA_MATH_GitHub_Article%20(1).html">Open interactive article <span aria-hidden="true">↗</span></a></article>
+          </div>
+        </section>
+      </div>
     </section>
 
     <section class="resources-section" id="resources">
-      <div class="resources-inner section"><div class="section-heading"><div><p class="eyebrow">LEARNING RESOURCES</p><h2>A library for learning and practice.</h2></div><p>Explore selected workshop and research materials alongside the learning library.</p></div>
+      <div class="resources-inner section"><div class="section-heading"><div><p class="eyebrow">LEARNING RESOURCES</p><h2>A library for learning and practice.</h2></div><p>Browse available learning, workshop and research materials. Some resources require authorized Google Drive access; other collections are still being prepared.</p></div>
         <section class="teaching-resources" aria-labelledby="teaching-resources-title">
           <div class="teaching-resources-heading"><p class="eyebrow">TEACHING METHODOLOGY</p><h3 id="teaching-resources-title">Teaching Resources</h3><p>Teaching-resource sections are mapped below. Verified Drive links or source files are still needed for materials that are not present in this local project.</p></div>
           <div class="teaching-resource-list">
@@ -506,7 +1393,7 @@
             <article role="listitem"><span class="quiz-round-number">ROUND 6</span><h4>Round 6 – Missing Concept</h4><p>Identify a missing concept in an engineering application sentence.</p><a class="resource-action quiz-start-link" href="https://gnana-math.github.io/gnana-math-quizzes/round6_missing_concept.html" target="_blank" rel="noopener noreferrer">Start Quiz <span aria-hidden="true">↗</span></a></article>
           </div>
         </section>
-        <div class="resource-grid"><article><span>01</span><h3>Lecture Notes</h3><p>Files and viewing links to be added.</p></article><article><span>02</span><h3>Formula Sheets</h3><p>Files and viewing links to be added.</p></article><article><span>03</span><h3>Problem Sets</h3><p>Files and viewing links to be added.</p></article><article><span>04</span><h3>Worked Examples</h3><p>Files and viewing links to be added.</p></article><article><span>05</span><h3>Tutorials</h3><p>Verified tutorials to be added.</p></article><article><span>06</span><h3>Interactive Tools</h3><p>Learning demonstrations will be collected here.</p></article><article><span>07</span><h3>Software Resources</h3><p>Descriptions and links to be reviewed.</p></article><article><span>08</span><h3>NPTEL &amp; Open Courses</h3><p>Open course links to be selected.</p></article></div>
+        <div class="resource-grid"><article><span>01</span><h3>Lecture Notes</h3><p>This collection is being prepared; files and viewing links are not yet available.</p></article><article><span>02</span><h3>Formula Sheets</h3><p>This collection is being prepared; files and viewing links are not yet available.</p></article><article><span>03</span><h3>Problem Sets</h3><p>This collection is being prepared; files and viewing links are not yet available.</p></article><article><span>04</span><h3>Worked Examples</h3><p>This collection is being prepared; files and viewing links are not yet available.</p></article><article><span>05</span><h3>Tutorials</h3><p>Verified tutorial links are not yet available.</p></article><article><span>06</span><h3>Interactive Tools</h3><p>Demonstrations are being gathered for this collection.</p></article><article><span>07</span><h3>Software Resources</h3><p>Descriptions and links are being reviewed.</p></article><article><span>08</span><h3>NPTEL &amp; Open Courses</h3><p>Course links are being reviewed for this collection.</p></article></div>
       </div>
     </section>
 
@@ -531,10 +1418,10 @@
       </div>
     </section>
 
-    <section class="about-band" id="about"><div class="about-monogram" aria-hidden="true">G.</div><div><p class="eyebrow">ABOUT DR. V. GNANARAJ</p><h2>Learning through clear mathematical thinking.</h2><p>Retired Professor of Mathematics, Thiagarajar College of Engineering, Madurai. Further biography details will be added from verified material.</p></div><a class="about-link" href="https://gnanamath.wordpress.com/">Visit the current site <span aria-hidden="true">↗</span></a></section>
-    <section class="about-subsections section" aria-label="Biography topics"><div><strong>Academic background</strong><span>Details to be added from verified biography.</span></div><div><strong>Teaching experience</strong><span>Details to be added from verified biography.</span></div><div><strong>Research interests</strong><span>Details to be added from verified biography.</span></div><div><strong>Mathematics education &amp; technology</strong><span>Details to be added from verified biography.</span></div></section>
+    <section class="about-band" id="about"><div class="about-monogram" aria-hidden="true">G.</div><div><p class="eyebrow">ABOUT DR. V. GNANARAJ</p><h2>Learning through clear mathematical thinking.</h2><p>Retired Professor of Mathematics, Thiagarajar College of Engineering, Madurai. A fuller biography will be added when verified details are available.</p></div><a class="about-link" href="https://gnanamath.wordpress.com/">Visit the current site <span aria-hidden="true">↗</span></a></section>
+    <section class="about-subsections section" aria-label="Biography topics"><div><strong>Academic background</strong><span>Further details are not yet published.</span></div><div><strong>Teaching experience</strong><span>Further details are not yet published.</span></div><div><strong>Research interests</strong><span>Further details are not yet published.</span></div><div><strong>Mathematics education &amp; technology</strong><span>Further details are not yet published.</span></div></section>
 
-    <section class="contact-section section" id="contact"><div><p class="eyebrow eyebrow-dark">CONTACT</p><h2>Connect with GNANA MATH.</h2><p>Contact details to be added by the site owner.</p></div><span class="contact-mark" aria-hidden="true">∴</span></section>
+    <section class="contact-section section" id="contact"><div><p class="eyebrow eyebrow-dark">CONTACT</p><h2>Connect with GNANA MATH.</h2><p>A public contact channel is not available on this site yet.</p></div><span class="contact-mark" aria-hidden="true">∴</span></section>
   </main>
 
   <footer class="site-footer">

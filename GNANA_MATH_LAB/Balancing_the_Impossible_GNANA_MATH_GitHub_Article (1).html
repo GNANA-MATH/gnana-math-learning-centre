@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Balancing the Impossible: A State-Space Controller in Action</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f8f6;--ink:#15211b;--mute:#52645a;--line:#d2ddd6;--acc:#0b7a5a;--warm:#c2410c;--card:#fff;--zero:#9db1a5;--fill:rgba(11,122,90,.14)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1612;--ink:#e3eee7;--mute:#9db1a5;--line:#263830;--acc:#4fd1a1;--warm:#ff9a5c;--card:#15211b;--zero:#4b6155;--fill:rgba(79,209,161,.16)}}
+:root[data-theme="dark"]{--bg:#0e1612;--ink:#e3eee7;--mute:#9db1a5;--line:#263830;--acc:#4fd1a1;--warm:#ff9a5c;--card:#15211b;--zero:#4b6155;--fill:rgba(79,209,161,.16)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Charter,"Iowan Old Style","Palatino Linotype",Georgia,serif}
+main{max-width:46rem;margin:0 auto;padding:2.5rem 1.2rem 4rem}
+h1{font:700 2.3rem/1.15 "Palatino Linotype",Palatino,Georgia,serif;margin:0 0 .8rem;letter-spacing:-.01em}
+h2{font:700 1.55rem/1.25 "Palatino Linotype",Palatino,Georgia,serif;margin:3.2rem 0 .6rem;padding-top:1.2rem;border-top:2px solid var(--acc)}
+.lead{font-size:1.2rem;color:var(--mute);margin:0 0 1.5rem}
+.by{font:.85rem system-ui,sans-serif;color:var(--mute);margin-bottom:2rem}
+.eq{font:italic 1.3rem/1.5 "Cambria Math",Cambria,"Times New Roman",serif;text-align:center;padding:.8rem .5rem;margin:1rem 0;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow-x:auto;white-space:nowrap}
+.mat{font:normal .95rem/1.35 ui-monospace,Menlo,Consolas,monospace;text-align:left;white-space:pre}
+.fig{margin:1.4rem 0;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.6rem}
+canvas,svg{display:block;width:100%;height:auto}
+.ctl{display:flex;flex-wrap:wrap;gap:.6rem .8rem;align-items:center;font:.85rem system-ui,sans-serif;margin-top:.6rem;color:var(--mute)}
+button,select{font:600 .85rem system-ui,sans-serif;padding:.45rem .9rem;border:1px solid var(--acc);background:transparent;color:var(--acc);border-radius:4px;cursor:pointer}
+select{background:var(--card)}
+button:hover,button:focus-visible{background:var(--acc);color:var(--bg);outline:none}
+.cap{font:.82rem/1.45 system-ui,sans-serif;color:var(--mute);margin:.5rem 0 0}
+.tbl{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;min-width:30rem;font:.9rem/1.45 system-ui,sans-serif}
+caption{text-align:left;font-weight:600;padding-bottom:.4rem}
+th,td{text-align:left;padding:.5rem .7rem;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+tbody tr:last-child td{border-bottom:2px solid var(--ink)}
+.note{border-left:3px solid var(--warm);padding:.2rem 1rem;margin:1.2rem 0;color:var(--mute);font-size:.98rem}
+@media (max-width:520px){body{font-size:17px}h1{font-size:1.8rem}.eq{font-size:1.05rem}}
+
+/* GNANA-MATH editorial refinements */
+.gnana-header{background:linear-gradient(135deg,#10243f 0%,#173b65 55%,#0d6b69 100%);color:#fff;padding:2.2rem 1.5rem;border-radius:14px;margin:0 0 2rem;box-shadow:0 8px 24px rgba(16,36,63,.16)}
+.gnana-header .brand{font:700 .82rem/1.3 system-ui,sans-serif;letter-spacing:.18em;color:#f4c95d;text-transform:uppercase;margin:0 0 .65rem}
+.gnana-header h1{font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.12;color:#fff;margin:0 0 .85rem}
+.gnana-header .subtitle{font:1.05rem/1.55 system-ui,sans-serif;color:#e3edf8;margin:0}
+.author-box{font: .92rem/1.5 system-ui,sans-serif;color:var(--mute);padding:1rem 1.1rem;border-left:4px solid #d6a72b;background:var(--card);border-radius:0 8px 8px 0;margin:1rem 0 1.8rem}
+.author-box strong{color:var(--ink)}
+.image-card{margin:1.5rem 0;padding:.75rem;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.045)}
+.image-card img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;border-radius:6px;background:#fff}
+.image-fallback{margin:.4rem 0;padding:.85rem 1rem;border:1px dashed var(--line);border-radius:6px;background:var(--card);color:var(--mute);font:.9rem/1.5 system-ui,sans-serif}
+.image-card figcaption{font: .82rem/1.5 system-ui,sans-serif;color:var(--mute);padding:.65rem .2rem .1rem}
+.image-card figcaption a{color:var(--acc)}
+.learning-box{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:1rem 1.1rem;margin:1.1rem 0}
+.learning-box h3{font:700 1.02rem system-ui,sans-serif;margin:0 0 .45rem;color:var(--acc)}
+.learning-box p{margin:.4rem 0}
+.learning-box ul{margin:.4rem 0 .3rem;padding-left:1.3rem}
+.key-takeaway{border:1px solid #d6a72b;border-left:5px solid #d6a72b;background:rgba(214,167,43,.09);padding:1rem 1.1rem;border-radius:8px;margin:1.4rem 0}
+.key-takeaway strong{color:var(--acc)}
+.references{font: .9rem/1.55 system-ui,sans-serif;color:var(--mute);margin-top:2.5rem;padding-top:1rem;border-top:2px solid var(--acc)}
+.references h2{margin-top:0}
+@media(max-width:520px){.gnana-header{padding:1.6rem 1.1rem}.image-card{padding:.5rem}}
+
+</style>
+</head>
+<body>
+<main>
+<header class="gnana-header">
+  <p class="brand">GNANA-MATH • Engineering Mathematics • Control Systems</p>
+  <h1>Balancing the Impossible: A State-Space Controller in Action</h1>
+  <p class="subtitle">From an unstable inverted pendulum to feedback control—exploring how a matrix of gains can keep a moving system balanced.</p>
+</header>
+<div class="author-box"><strong>By Prof. Vaitheeswaran Gnanaraj</strong><br>Retired Professor of Mathematics<br>Thiagarajar College of Engineering, Madurai</div>
+<p class="lead">A broom balanced upright on your palm falls unless you continuously correct its motion. A state-feedback controller performs a similar task using sensors, mathematical modelling, and a carefully designed feedback law. This article connects the physical intuition with the state-space equations and an interactive simulation.</p>
+<div class="learning-box"><h3>Learning objectives</h3><ul><li>Understand what a state vector represents.</li><li>Interpret the matrices <b>A</b> and <b>B</b> in a state-space model.</li><li>Explain why an inverted pendulum is unstable.</li><li>Understand feedback control, gain selection, and closed-loop poles.</li><li>Experiment with the live controller and interpret the response.</li></ul></div>
+
+<h2>1. First, balance a rod on your palm</h2>
+<p>Before looking at a machine, imagine balancing a long rod vertically on your open palm. It is not enough to keep your hand still: when the rod leans, you instinctively move your palm underneath it. If it leans farther or faster, your correction becomes more urgent. Your eyes, brain, and hand form a feedback-control system.</p>
+<div class="learning-box"><h3>The control idea in everyday life</h3><p><b>Observe:</b> notice the rod's lean and how quickly it is leaning. <b>Decide:</b> estimate where your supporting hand should move. <b>Act:</b> move the palm to help bring the rod back upright. <b>Repeat:</b> keep correcting as the rod moves.</p><p>This is a qualitative analogy for feedback control—not a literal model of the human nervous system. The animation below uses a simple mathematical rule to demonstrate the balancing idea.</p></div>
+<div class="fig">
+<canvas id="palmcv" width="720" height="420" aria-label="Animated rod balanced on a moving palm, with the palm moving to correct the rod tilt"></canvas>
+<div class="ctl"><button id="palmtoggle">Pause balancing</button><button id="palmpushL">Push left</button><button id="palmpushR">Push right</button><button id="palmreset">Reset</button></div>
+<p class="cap">Illustrative animation: the rod leans, and the palm shifts underneath it using a simple feedback rule. Push buttons add a disturbance. The model is intentionally simplified to show the control concept, not to reproduce the biomechanics of a person.</p>
+</div>
+<p>Notice the key principle: <b>the supporting point moves in response to the rod's state</b>. This is the same broad idea used in a self-balancing robot or the cart-inverted-pendulum model that we will now study mathematically.</p>
+
+<h2>2. From the palm to an engineering model</h2>
+<p>The palm-balancing analogy gives intuition. Engineers replace the human observer and hand with sensors, a mathematical model, a controller, and an actuator. In the cart-pendulum system, the cart is the moving support and the horizontal force is the control action.</p>
+<h2>3. State equations in one paragraph</h2>
+<p>Classical transfer functions look at one input and one output. State-space descriptions track everything the system remembers: a list of variables, the <em>state</em> <b>x</b>, whose present value together with the input fixes the future. The model has a standard shape:</p>
+<div class="eq"><b>ẋ</b> = <b>A x</b> + <b>B</b> <i>u</i>,&nbsp;&nbsp;&nbsp;<i>u</i> = −<b>K x</b></div>
+<p>The first equation is the machine, with matrix <b>A</b> describing how it moves by itself and <b>B</b> how the input <i>u</i> pushes it. The second is the controller: measure every state, multiply by a row of gains <b>K</b>, and feed back the result. Substituting gives <b>ẋ</b> = (<b>A</b> − <b>BK</b>)<b>x</b>. The controller has changed the matrix that governs the motion, and with it the poles from the previous article. Choosing <b>K</b> means choosing where the poles go.</p>
+<div class="fig">
+<svg viewBox="0 0 520 190" role="img" aria-label="Block diagram of state feedback" font-family="system-ui,sans-serif" font-size="14" fill="currentColor" stroke="currentColor" stroke-width="2">
+<rect x="150" y="30" width="220" height="56" rx="4" fill="none"/><text x="260" y="55" text-anchor="middle" stroke="none">Plant</text><text x="260" y="75" text-anchor="middle" stroke="none">ẋ = Ax + Bu</text>
+<line x1="40" y1="58" x2="150" y2="58"/><text x="48" y="48" stroke="none">u</text>
+<line x1="370" y1="58" x2="470" y2="58"/><text x="430" y="48" stroke="none">x</text><circle cx="420" cy="58" r="3"/>
+<line x1="420" y1="58" x2="420" y2="145"/><line x1="420" y1="145" x2="370" y2="145"/>
+<rect x="150" y="120" width="220" height="50" rx="4" fill="none"/><text x="260" y="150" text-anchor="middle" stroke="none">Controller gain −K</text>
+<line x1="150" y1="145" x2="40" y2="145"/><line x1="40" y1="145" x2="40" y2="58"/>
+</svg>
+<p class="cap">Figure 1. The feedback loop measures the state and returns a weighted sum as the control input.</p>
+</div>
+<div class="learning-box"><h3>What does “state” mean?</h3><p>Think of the state as a compact snapshot of the system at one instant. Position alone is not enough to predict the future: the velocity also matters. For this pendulum, four quantities—cart position, cart velocity, pendulum angle, and angular velocity—describe the motion sufficiently for the model to predict its next instant.</p><p><b>Engineering idea:</b> the state is the information the controller needs to make its next decision.</p></div>
+
+<h2>4. The plant: a pendulum on a cart</h2>
+<p>The inverted pendulum is the standard test of a controller. A cart of mass <i>M</i> = 1 kg slides along a track. A pendulum of mass <i>m</i> = 0.2 kg and length <i>l</i> = 0.5 m is hinged on top and starts upright, the unstable position. The only input is a horizontal force <i>u</i> on the cart. For small angles <i>θ</i> the equations of motion linearise to <i>M p̈</i> = <i>u</i> − <i>mgθ</i> and <i>Ml θ̈</i> = (<i>M</i> + <i>m</i>)<i>gθ</i> − <i>u</i>. With state <b>x</b> = (<i>p</i>, <i>v</i>, <i>θ</i>, <i>ω</i>), the cart position, cart velocity, pendulum angle and angular velocity:</p>
+<div class="eq mat">      ┌ 0  1     0     0 ┐        ┌  0 ┐
+ A =  │ 0  0  −1.96   0 │   B =  │  1 │
+      │ 0  0     0     1 │        │  0 │
+      └ 0  0  23.54    0 ┘        └ −2 ┘</div>
+<p>The poles of <b>A</b> are 0, 0, −4.85 and <b>+4.85</b>. The last one is in the right half-plane, so any tiny tilt grows like e<sup>4.85<i>t</i></sup> and doubles in about 0.14 s. The system is unstable, and without feedback nothing can hold it up.</p>
+
+<figure class="image-card">
+<img data-image-fallback src="https://commons.wikimedia.org/wiki/Special:FilePath/Cart-pendulum.svg" alt="Schematic of an inverted pendulum mounted on a moving cart" loading="lazy">
+<p class="image-fallback" hidden role="status">The cart-pendulum schematic could not be loaded. Its description is included in the caption.</p>
+<figcaption><b>Figure 2. Inverted pendulum on a cart.</b> The cart moves horizontally while the pendulum is kept upright. Image: <a href="https://commons.wikimedia.org/wiki/File:Cart-pendulum.svg" target="_blank" rel="noopener">Cart-pendulum.svg, Wikimedia Commons</a> (CC0).</figcaption>
+</figure>
+<div class="learning-box"><h3>Reading the matrices</h3><p>The matrix <b>A</b> describes how the system evolves when no control force is applied. The vector <b>B</b> tells us how a horizontal force enters the equations. The negative coefficient in the cart-acceleration equation and the large positive coefficient in the angular-acceleration equation reveal the coupling between cart motion and pendulum motion.</p><p>The positive pole <b>+4.85</b> is the mathematical warning sign: a small disturbance can grow rapidly. The controller must continually use the cart to move the pivot underneath the pendulum.</p></div>
+<h2>5. Choosing the gains</h2>
+<p>Each gain is a multiplier that tells the controller how strongly to respond to one measured state. The four gains are not chosen by trial and error in this demonstration; the LQR design balances two competing goals—small errors and moderate control effort.</p>
+<p>One standard recipe is the linear-quadratic regulator (LQR). You state how much you dislike a state error (weights <b>Q</b>) and how much you dislike control effort (weight <i>R</i>), and a matrix equation returns the best <b>K</b>. Two designs are built into the demo. The gentle one penalises effort more and the sharp one penalises angle and position error more.</p>
+<div class="tbl"><table>
+<caption>Table 1. Gains and closed-loop poles</caption>
+<thead><tr><th>Design</th><th>Gains <b>K</b> = (<i>k<sub>p</sub></i>, <i>k<sub>v</sub></i>, <i>k<sub>θ</sub></i>, <i>k<sub>ω</sub></i>)</th><th>Poles of <b>A</b> − <b>BK</b></th></tr></thead>
+<tbody>
+<tr><td>No controller</td><td>none</td><td>0, 0, −4.85, <b>+4.85</b> (unstable)</td></tr>
+<tr><td>Gentle</td><td>−1.00, −2.28, −32.45, −6.90</td><td>−5.79, −4.23, −0.75 ± 0.49j</td></tr>
+<tr><td>Sharp</td><td>−5.77, −7.58, −57.79, −13.23</td><td>−13.11, −3.34, −1.21 ± 1.06j</td></tr>
+</tbody></table></div>
+<p>All four poles now lie in the left half-plane. The sharp design settles faster and pays for it with a bigger force.</p>
+<p class="note">Look at the gain signs. The angle gain is easy to read: if the pendulum leans right, push the cart right and get under it. The cart terms are stranger: they push the cart <em>away</em> from home first, so that the pendulum tilts the right way, and only then does the cart return. This is a hallmark of non-minimum-phase systems and a good reason to leave the gain choice to mathematics.</p>
+
+<div class="learning-box"><h3>Why do the closed-loop poles matter?</h3><p>When the controller is included, the governing matrix becomes <b>A − BK</b>. Its eigenvalues (the closed-loop poles) describe how the controlled system behaves. Negative real parts indicate decaying modes; complex poles produce oscillations whose amplitudes decay when their real parts are negative.</p><p>The “sharp” controller has more aggressive gains and generally responds faster, but it can demand larger forces. Real motors and actuators have limits, so the design must consider saturation as well as stability.</p></div>
+<h2>6. See it work: cart-pendulum animation</h2>
+<p>The cart starts off-centre with the pendulum tilted. Watch the green arrow: it is the force <i>u</i> the controller applies, recomputed continuously from the four states. Push the pendulum, switch the controller off to watch it fall, then switch it on again after a reset.</p>
+<div class="fig">
+<canvas id="cv" width="720" height="440" aria-label="Animation of a cart balancing an inverted pendulum with live state readout and history plot"></canvas>
+<div class="ctl"><button id="simtoggle" type="button">Pause simulation</button><button id="tg">Controller: on</button><select id="kp" aria-label="Controller design"><option value="0">Gentle gains</option><option value="1">Sharp gains</option></select><button id="pl">Push left</button><button id="pr">Push right</button><button id="rs">Reset</button></div>
+<p class="cap">Top: the cart (to scale on a 6 m track) and pendulum, with the force arrow. Bottom: the last eight seconds of pendulum angle θ (green) and cart position p (orange). The controller sees only the four states; force is limited to ±40 N. The equations are solved without small-angle approximations.</p>
+</div>
+
+<figure class="image-card">
+<img data-image-fallback src="https://commons.wikimedia.org/wiki/Special:FilePath/Self-balancing%20robot.jpg" alt="A self-balancing robot illustrating feedback control in robotics" loading="lazy">
+<p class="image-fallback" hidden role="status">The self-balancing robot image could not be loaded. Its role is described in the caption.</p>
+<figcaption><b>Figure 3. A self-balancing robot.</b> A practical robot must continually sense its tilt and adjust motor torque to remain upright. Image: <a href="https://commons.wikimedia.org/wiki/File:Self-balancing_robot.jpg" target="_blank" rel="noopener">Self-balancing robot.jpg, Wikimedia Commons</a> (CC0).</figcaption>
+</figure>
+<h2>7. Where you meet it</h2>
+<div class="tbl"><table>
+<caption>Table 2. State feedback in homes and in engineering</caption>
+<thead><tr><th>Setting</th><th>What is being held steady</th><th>How the idea appears</th></tr></thead>
+<tbody>
+<tr><td>Hoverboard, self-balancing scooter (household)</td><td>Rider’s tilt</td><td>A tilt sensor and gyroscope supply <i>θ</i> and <i>ω</i>; the wheel motors act as the force <i>u</i>.</td></tr>
+<tr><td>Balancing a broom on your palm (household)</td><td>Broom angle</td><td>Your eyes and hand run the same loop: move under the lean, faster when it falls faster.</td></tr>
+<tr><td>Quadcopter hover, phone or camera gimbal (household)</td><td>Orientation</td><td>Gyro and accelerometer give the states; motor commands are <i>u</i> = −<b>Kx</b>.</td></tr>
+<tr><td>Rocket launch and landing (engineering)</td><td>Attitude, an inverted pendulum with thrust</td><td>Engine gimbal angle plays the part of the cart force.</td></tr>
+<tr><td>Overhead cranes (engineering)</td><td>Load sway</td><td>The trolley moves so the hanging load does not swing at the destination.</td></tr>
+<tr><td>Skyscrapers with tuned mass dampers (engineering)</td><td>Wind-induced sway</td><td>Active versions drive a mass to cancel measured motion.</td></tr>
+<tr><td>Aircraft autopilots (engineering)</td><td>Pitch, roll, yaw</td><td>Feedback gains from LQR, with estimated states from a Kalman filter.</td></tr>
+</tbody></table></div>
+<p>In practice you rarely measure every state. An <em>observer</em> or Kalman filter runs a model alongside the real system and estimates the missing states from the sensors you do have. The controller then uses the estimates exactly as above.</p>
+
+<h2>8. Try these</h2>
+<p>Switch the controller off and estimate how long the pendulum takes to reach a large angle; compare it with the 0.14 s doubling time. With the controller on, compare gentle and sharp gains: which reacts to a push with the larger force, and which brings the cart back sooner? Try two quick pushes in a row on gentle gains. Then ask why a real design would limit the force and how that limit could cause failure.</p>
+<div class="learning-box"><h3>Why does the controller need an observer?</h3><p>In a real system, sensors may directly measure only some variables. For example, an encoder may measure cart position and an inertial sensor may estimate angle. A state observer combines sensor measurements with the mathematical model to estimate the remaining states, such as velocity. A Kalman filter is a widely used observer when measurement noise is important.</p></div>
+<div class="key-takeaway"><strong>Key takeaway:</strong> State-space control turns the balancing problem into a repeated mathematical decision. Measure or estimate the state <b>x</b>, calculate the control input <b>u = −Kx</b>, apply the force, and repeat. The matrix <b>K</b> is designed so that the closed-loop system behaves in a stable, useful way.</div>
+<div class="references"><h2>References and image credits</h2><ol>
+<li>Cart-pendulum.svg, Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Cart-pendulum.svg" target="_blank" rel="noopener">File page and licence</a>.</li>
+<li>Self-balancing robot.jpg, Wikimedia Commons, Calleballe04. <a href="https://commons.wikimedia.org/wiki/File:Self-balancing_robot.jpg" target="_blank" rel="noopener">File page and licence</a>.</li>
+<li>Introductory concepts in state-space modelling, feedback control, linear-quadratic regulation (LQR), and pole stability are presented here as an educational explanation accompanying the supplied interactive model.</li>
+</ol><p class="cap">The equations, controller gains, numerical simulation, and interactive animation are retained from the supplied source HTML. The additional explanatory text and GNANA-MATH editorial layout are intended for first-year engineering students.</p></div>
+</main>
+<script>
+/* Palm-and-rod analogy animation: a deliberately simple feedback demonstration. */
+(function(){
+ var canvas=document.getElementById('palmcv'); if(!canvas)return;
+ var ctx=canvas.getContext('2d'), reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)'), running=!reducedMotion.matches, palmFrame=0, angle=.18, omega=0, handX=360, handV=0, last=0;
+ var g=9.81, rodLen=150, push=0;
+ function reset(){angle=.18;omega=0;handX=360;handV=0;push=0;}
+ function tick(t){palmFrame=0;if(!last)last=t;var dt=Math.min(.03,(t-last)/1000);last=t;
+  if(running){
+   /* Simplified unstable rod dynamics; palm position follows a PD-like correction. */
+   var desiredHand=360+Math.max(-130,Math.min(130,angle*260+omega*45));
+   var handAcc=14*(desiredHand-handX)-7*handV+push;
+   handV+=handAcc*dt; handX+=handV*dt; handX=Math.max(210,Math.min(510,handX));
+   /* Moving support gives a corrective effect; a small damping term is included. */
+   var supportAcc=handAcc/220;
+   omega+=(g/rodLen*Math.sin(angle)-supportAcc*Math.cos(angle)-.65*omega)*dt;
+   angle+=omega*dt;
+   push*=.90;
+  }
+  draw();if(running)palmFrame=requestAnimationFrame(tick);
+ }
+ function draw(){
+  ctx.clearRect(0,0,720,420);ctx.save();
+  ctx.fillStyle='#d8e2e9';ctx.fillRect(0,315,720,3);
+  ctx.fillStyle='#6b879c';ctx.fillRect(70,318,580,8);
+  /* Person's forearm */
+  ctx.fillStyle='#d8a17c';ctx.beginPath();ctx.roundRect(handX-34,335,68,58,20);ctx.fill();
+  /* palm and fingers */
+  ctx.beginPath();ctx.roundRect(handX-58,292,116,42,19);ctx.fill();
+  for(var i=0;i<4;i++){ctx.beginPath();ctx.roundRect(handX-48+i*25,260,20,44,10);ctx.fill();}
+  ctx.beginPath();ctx.roundRect(handX+48,282,28,40,13);ctx.fill();
+  /* rod with angle from vertical; pivot at palm center */
+  var pivotY=260,tipX=handX+rodLen*Math.sin(angle),tipY=pivotY-rodLen*Math.cos(angle);
+  ctx.lineWidth=13;ctx.strokeStyle='#173b65';ctx.lineCap='round';ctx.beginPath();ctx.moveTo(handX,pivotY);ctx.lineTo(tipX,tipY);ctx.stroke();
+  ctx.fillStyle='#f4c95d';ctx.beginPath();ctx.arc(tipX,tipY,10,0,Math.PI*2);ctx.fill();
+  /* vertical reference and angle arc */
+  ctx.setLineDash([6,6]);ctx.strokeStyle='#8aa0ad';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(handX,pivotY);ctx.lineTo(handX,pivotY-rodLen-25);ctx.stroke();ctx.setLineDash([]);
+  ctx.strokeStyle='#0b7a5a';ctx.lineWidth=3;ctx.beginPath();ctx.arc(handX,pivotY,45,-Math.PI/2,-Math.PI/2+angle,angle>=0);ctx.stroke();
+  ctx.fillStyle='#15211b';ctx.font='17px system-ui';ctx.fillText('Rod angle θ = '+angle.toFixed(2)+' rad',24,34);
+  ctx.fillText('Palm position = '+((handX-360)/100).toFixed(2)+' m (illustrative)',24,61);
+  ctx.fillStyle='#52645a';ctx.font='14px system-ui';ctx.fillText('The palm moves beneath the leaning rod',24,92);
+  ctx.restore();
+ }
+ var palmToggle=document.getElementById('palmtoggle');
+ function setPalmRunning(value){running=value;last=0;palmToggle.textContent=running?'Pause balancing':'Resume balancing';if(running&&!palmFrame)palmFrame=requestAnimationFrame(tick);else if(!running){if(palmFrame)cancelAnimationFrame(palmFrame);palmFrame=0;draw()}}
+ palmToggle.textContent=running?'Pause balancing':'Resume balancing';palmToggle.onclick=function(){setPalmRunning(!running)};
+ document.getElementById('palmpushL').onclick=function(){push-=35;omega-=.65;};
+ document.getElementById('palmpushR').onclick=function(){push+=35;omega+=.65;};
+ document.getElementById('palmreset').onclick=function(){reset();if(!running)draw()};
+ draw();if(running)palmFrame=requestAnimationFrame(tick);
+ if(reducedMotion.addEventListener)reducedMotion.addEventListener('change',function(e){setPalmRunning(!e.matches)});else if(reducedMotion.addListener)reducedMotion.addListener(function(e){setPalmRunning(!e.matches)});
+})();
+</script>
+<script>
+(function(){
+function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+var cv=document.getElementById('cv'),c=cv.getContext('2d');
+var M=1,m=.2,l=.5,g=9.81,KS=[[-1,-2.284,-32.446,-6.903],[-5.774,-7.583,-57.792,-13.229]],kk=0,on=true,S,u=0,hist=[],reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)'),simulationRunning=!reducedMotion.matches,simulationFrame=0;
+function reset(){S=[.6,0,.25,0];u=0;hist=[];if(!simulationRunning&&typeof draw==='function')draw()}
+/* Nonlinear cart-pendulum dynamics: returns derivative of state (p, v, theta, omega) */
+function f(s,F){var sn=Math.sin(s[2]),cs=Math.cos(s[2]),pd=(F+m*l*s[3]*s[3]*sn-m*g*sn*cs)/(M+m*sn*sn);return[s[1],pd,s[3],(g*sn-pd*cs)/l]}
+function add(s,d,h){return s.map(function(x,i){return x+h*d[i]})}
+/* State-feedback law u = -Kx, saturated at +-40 N */
+function ctl(s){if(!on)return 0;var K=KS[kk];return Math.max(-40,Math.min(40,-(K[0]*s[0]+K[1]*s[1]+K[2]*s[2]+K[3]*s[3])))}
+/* One fourth-order Runge-Kutta step of length dt */
+function step(dt){u=ctl(S);var a=f(S,u),b=f(add(S,a,dt/2),u),d=f(add(S,b,dt/2),u),e=f(add(S,d,dt),u);
+for(var i=0;i<4;i++)S[i]+=dt/6*(a[i]+2*b[i]+2*d[i]+e[i]);
+if(Math.abs(S[0])>3){S[0]=S[0]>0?3:-3;S[1]=0}
+if(S[2]>Math.PI)S[2]-=2*Math.PI;if(S[2]<-Math.PI)S[2]+=2*Math.PI}
+reset();
+function loop(){simulationFrame=0;if(!simulationRunning)return;
+for(var i=0;i<4;i++)step(1/240);
+hist.push([S[2],S[0]]);if(hist.length>480)hist.shift();
+draw();if(simulationRunning)simulationFrame=requestAnimationFrame(loop)}
+function draw(){
+c.clearRect(0,0,720,440);var cx=360+S[0]*100,top=170,L=125,bx=cx+L*Math.sin(S[2]),by=top-L*Math.cos(S[2]);
+c.lineWidth=2;c.strokeStyle=css('--zero');c.beginPath();c.moveTo(20,214);c.lineTo(700,214);c.moveTo(60,200);c.lineTo(60,228);c.moveTo(660,200);c.lineTo(660,228);c.stroke();
+c.fillStyle=css('--ink');c.fillRect(cx-40,top,80,35);c.beginPath();c.arc(cx-22,208,6,0,7);c.arc(cx+22,208,6,0,7);c.fill();
+c.strokeStyle=css('--acc');c.lineWidth=4;c.beginPath();c.moveTo(cx,top);c.lineTo(bx,by);c.stroke();c.fillStyle=css('--acc');c.beginPath();c.arc(bx,by,11,0,7);c.fill();
+if(Math.abs(u)>.3){var al=u*4,ay=top+17;c.strokeStyle=css('--warm');c.fillStyle=css('--warm');c.lineWidth=4;c.beginPath();c.moveTo(cx,ay);c.lineTo(cx+al,ay);c.stroke();var sg=u>0?1:-1;c.beginPath();c.moveTo(cx+al+sg*10,ay);c.lineTo(cx+al,ay-7);c.lineTo(cx+al,ay+7);c.fill()}
+c.font='13px system-ui,sans-serif';c.fillStyle=css('--ink');
+c.fillText('p = '+S[0].toFixed(2)+' m    v = '+S[1].toFixed(2)+' m/s    θ = '+S[2].toFixed(2)+' rad    ω = '+S[3].toFixed(2)+' rad/s    u = '+u.toFixed(1)+' N',20,22);
+c.fillStyle=css('--mute');c.fillText(on?'controller on':'controller off',600,42);
+if(Math.abs(S[2])>1.2){c.fillStyle=css('--warm');c.fillText('pendulum has fallen: press Reset',20,42)}
+c.strokeStyle=css('--line');c.lineWidth=1;c.strokeRect(20,270,680,160);c.strokeStyle=css('--zero');c.beginPath();c.moveTo(20,350);c.lineTo(700,350);c.stroke();
+c.save();c.beginPath();c.rect(20,270,680,160);c.clip();
+var ser=[[0,90,'--acc'],[1,50,'--warm']];
+for(var q=0;q<2;q++){c.strokeStyle=css(ser[q][2]);c.lineWidth=2.5;c.beginPath();for(var i=0;i<hist.length;i++){var x=20+680*i/480,y=350-ser[q][1]*hist[i][ser[q][0]];i?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}
+c.restore();c.fillStyle=css('--acc');c.fillText('θ (rad)',28,288);c.fillStyle=css('--warm');c.fillText('p (m)',90,288)}
+var tg=document.getElementById('tg'),simToggle=document.getElementById('simtoggle');
+function setSimulationRunning(value){simulationRunning=value;simToggle.textContent=simulationRunning?'Pause simulation':'Play simulation';if(simulationRunning&&!simulationFrame)simulationFrame=requestAnimationFrame(loop);else if(!simulationRunning){if(simulationFrame)cancelAnimationFrame(simulationFrame);simulationFrame=0;draw()}}
+simToggle.textContent=simulationRunning?'Pause simulation':'Play simulation';simToggle.onclick=function(){setSimulationRunning(!simulationRunning)};
+tg.onclick=function(){on=!on;tg.textContent='Controller: '+(on?'on':'off');if(!simulationRunning)draw()};
+document.getElementById('kp').onchange=function(e){kk=+e.target.value;if(!simulationRunning)draw()};
+document.getElementById('pl').onclick=function(){S[3]-=1.2;if(!simulationRunning)draw()};document.getElementById('pr').onclick=function(){S[3]+=1.2;if(!simulationRunning)draw()};
+document.getElementById('rs').onclick=reset;
+if(simulationRunning)simulationFrame=requestAnimationFrame(loop);else draw();
+if(reducedMotion.addEventListener)reducedMotion.addEventListener('change',function(e){setSimulationRunning(!e.matches)});else if(reducedMotion.addListener)reducedMotion.addListener(function(e){setSimulationRunning(!e.matches)});
+new IntersectionObserver(function(e){if(e[0].isIntersecting)reset()},{threshold:.6}).observe(cv);
+})();
+</script>
+<script>
+document.querySelectorAll('img[data-image-fallback]').forEach(function(image){
+  var fallback=image.nextElementSibling;
+  function showFallback(){
+    image.hidden=true;
+    if(fallback&&fallback.classList.contains('image-fallback'))fallback.hidden=false;
+  }
+  if(image.complete&&image.naturalWidth===0)showFallback();
+  else image.addEventListener('error',showFallback,{once:true});
+});
+</script>
+</body>
+</html>

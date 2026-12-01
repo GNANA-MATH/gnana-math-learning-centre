@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GNANA AI-Assisted Mathematical Learning: Content V2 (for review)</title>
+<style>
+body{font:16px/1.6 Georgia,"Times New Roman",serif;color:#000;background:#fff;max-width:900px;margin:0 auto;padding:24px}
+h1{font-size:28px;margin:0 0 8px}h2{font-size:20px;margin:0 0 6px}h3{font-size:16px;margin:0 0 4px}h4{font-size:22px;margin:32px 0 10px}h5{font-size:16px;margin:8px 0 4px}
+.ico,.tag{display:none}.card,.step{border:0;border-bottom:1px solid #999;padding:16px 0;margin:0}.step{border-top:0}
+.ex{margin:10px 0;padding:8px 12px;border-left:3px solid #888;background:#f4f4f4}
+.obj{font-style:italic;margin:6px 0}.principle{font-weight:bold;border:1px solid #000;padding:8px 12px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}th,td{border:1px solid #888;padding:4px 6px;text-align:left;vertical-align:top}th{background:#e8e8e8}
+summary{font-weight:bold;cursor:pointer}.do{display:block;margin-top:6px;font-weight:bold}.bad{color:#900;font-weight:bold}.ok{color:#060;font-weight:bold}
+.rev{background:#fff3b0}.n{font-weight:bold}.note{font-size:14px}.m{font-style:italic}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+<p><b>GNANA MATH LEARNING CENTRE</b> &mdash; Academic content V2, for review only (not for website integration)</p>
+<h1>AI-Assisted Mathematical Learning</h1>
+<p>Use AI as a study aid that can explain, question, and illustrate mathematical ideas. Keep the learner responsible for the reasoning and final verification.</p>
+<p class="principle">AI should support mathematical thinking, not replace mathematical thinking.</p>
+</header>
+
+<section  aria-label="AI-assisted learning practices">
+
+<!-- 1 -->
+<article class="card">
+  <div class="ico" aria-hidden="true">∑</div>
+  <h2>Mathematics education</h2>
+  <p>Use explanations and practice prompts to revisit concepts at an appropriate level.</p>
+  <details open><summary>Examples</summary>
+  <p class="obj"><b>Learning objective (added):</b> Revisit a concept at a suitable level and test understanding with self-generated practice.</p>
+    <div class="ex"><h3>Eigenvalues of a 2×2 matrix</h3>
+      <p><b>Prompt:</b> “Explain eigenvalues to a second-year engineering student, then give three practice problems without solutions.”</p>
+      <p>For A = [[4, 1], [2, 3]]: λ² − 7λ + 10 = 0, so λ = 2, 5, with eigenvectors (1, −2) and (1, 1).</p>
+      <span class="do">Learner: confirm trace = 7 = λ₁ + λ₂ and det = 10 = λ₁λ₂.</span></div>
+    <div class="ex"><h3>Cayley–Hamilton check</h3>
+      <p>For the same A, A² = [[18, 7], [14, 11]]. Then A² − 7A + 10I gives the zero matrix.</p>
+      <span class="do">Learner: verify each entry of A² − 7A + 10I.</span></div>
+    <div class="ex"><h3>Taylor series at the right level</h3>
+      <p>eˣ = 1 + x + x²/2! + x³/3! + …, so e⁰·¹ ≈ 1 + 0.1 + 0.005 + 0.000167 ≈ 1.10517.</p>
+      <span class="do">Learner: estimate e⁰·² with four terms and compare with a calculator.</span></div>
+  </details>
+</article>
+
+<!-- 2 -->
+<article class="card">
+  <div class="ico" aria-hidden="true">→</div>
+  <h2>Problem-solving support</h2>
+  <p>Ask for a sequence of steps, then identify which definitions and results justify each one.</p>
+  <details open><summary>Examples</summary>
+  <p class="obj"><b>Learning objective (added):</b> Follow a solution sequence and name the definition or theorem that justifies each step.</p>
+    <div class="ex"><h3>First-order linear ODE: y′ + 2y = e⁻ˣ</h3>
+      <table><tr><th>Step</th><th>Action</th><th>Justification to name</th></tr>
+      <tr><td>1</td><td>Integrating factor e²ˣ</td><td>P(x) = 2</td></tr>
+      <tr><td>2</td><td>(y·e²ˣ)′ = eˣ</td><td>Product rule in reverse</td></tr>
+      <tr><td>3</td><td>y·e²ˣ = eˣ + C</td><td>Integrate eˣ</td></tr>
+      <tr><td>4</td><td>y = e⁻ˣ + Ce⁻²ˣ</td><td>Divide by e²ˣ</td></tr></table>
+      <span class="do">Learner: hide column 3 and supply the reasons.</span></div>
+    <div class="ex"><h3>Integration by parts: ∫ x eˣ dx</h3>
+      <p>Take u = x, dv = eˣ dx. Then ∫ x eˣ dx = x eˣ − ∫ eˣ dx = (x − 1)eˣ + C.</p>
+      <span class="do">Learner: differentiate (x − 1)eˣ to recover x eˣ.</span></div>
+    <div class="ex"><h3>Limit by L’Hôpital</h3>
+      <p>lim<sub>x→0</sub> (1 − cos x)/x² has form 0/0. Differentiating top and bottom gives sin x/(2x), which equals ½·(sin x/x) and tends to ½.</p>
+      <span class="do">Learner: state which standard limit finishes the argument.</span></div>
+  </details>
+</article>
+
+<!-- 3 -->
+<article class="card">
+  <div class="ico" aria-hidden="true">⌘</div>
+  <h2>Prompt engineering</h2>
+  <p>State the problem, known information, notation, and the kind of explanation you need.</p>
+  <details open><summary>Examples</summary>
+  <p class="obj"><b>Learning objective (added):</b> Write prompts that state the problem, the known results, the notation and the explanation required.</p>
+    <div class="ex"><h3>Weak versus strong prompt</h3>
+      <table><tr><th>Weak</th><th>Strong</th></tr>
+      <tr><td>“Solve this Laplace problem.”</td><td>“Find L{t e⁻³ᵗ}. I know L{tⁿf(t)} = (−1)ⁿ dⁿF/dsⁿ and L{e⁻³ᵗ} = 1/(s+3). Show each step, name the theorem, and state the region of convergence.”</td></tr></table>
+      <p>Expected: 1/(s + 3)², Re(s) &gt; −3.</p>
+      <p class="rev"><b>Convention [C-2]:</b> the one-sided (unilateral) transform F(s) = ∫₀^∞ e^(−st) f(t) dt is used. For f(t) = e^(−3t) the integral converges exactly when Re(s) &gt; −3. Then L{t e^(−3t)} = −d/ds[1/(s + 3)] = 1/(s + 3)², with the same region.</p></div>
+    <div class="ex"><h3>Series convergence</h3>
+      <p><b>Strong prompt:</b> “Does Σ n/(n² + 1) converge? Use a comparison test, name it, and check its hypotheses.”</p>
+      <p>Limit comparison with Σ 1/n: the ratio tends to 1, so the series diverges.</p></div>
+    <div class="ex"><h3>Reusable template</h3>
+      <p>Problem · Given · Notation · Method wanted · Level · Output format (steps, table, or proof).</p>
+      <span class="do">Learner: rewrite one of your own vague questions in this form.</span></div>
+  </details>
+</article>
+
+<!-- 4 -->
+<article class="card">
+  <div class="ico" aria-hidden="true">¶</div>
+  <h2>Generated explanations</h2>
+  <p>Compare an explanation with course definitions, a textbook, or an independent derivation.</p>
+  <details open><summary>Examples</summary>
+  <p class="obj"><b>Learning objective (added):</b> Compare an AI explanation with definitions and tests, and classify each statement as correct, imprecise or false.</p>
+    <div class="ex"><h3>“The gradient is the slope and points uphill.”</h3>
+      <p><span class="bad">Imprecise:</span> the gradient is a vector of partial derivatives, not a scalar slope.</p>
+      <p><span class="ok">Correct:</span> D<sub>u</sub>f = ∇f·u = |∇f| cos θ is largest at θ = 0.</p>
+      <p>Test: f = x² + y² at (1, 2) gives ∇f = (2, 4), maximum rate √20.</p></div>
+    <div class="ex"><h3>“L{f′} = sF(s).”</h3>
+      <p><span class="bad">Incomplete:</span> the correct rule is L{f′} = sF(s) − f(0).</p>
+      <p>Test with f = eᵗ: sF − f(0) = s/(s − 1) − 1 = 1/(s − 1) = L{eᵗ}.</p></div>
+    <div class="ex"><h3>“det(A + B) = det A + det B.”</h3>
+      <p><span class="bad">False.</span> Counterexample: A = B = I (2×2) gives det(2I) = 4, but det I + det I = 2.</p></div>
+  </details>
+</article>
+
+<!-- 5 -->
+<article class="card">
+  <div class="ico" aria-hidden="true">∴</div>
+  <h2>Mathematical reasoning</h2>
+  <p>Check whether each conclusion follows from the preceding assumptions and statements.</p>
+  <details open><summary>Examples</summary>
+  <p class="obj"><b>Learning objective (added):</b> Judge whether each conclusion follows logically from the preceding statements.</p>
+    <div class="ex"><h3>“f is continuous at a, so f is differentiable at a.”</h3>
+      <p><span class="bad">Invalid.</span> f(x) = |x| is continuous at 0 but not differentiable there. The true direction: differentiable ⟹ continuous.</p></div>
+    <div class="ex"><h3>“The terms tend to 0, so the series converges.”</h3>
+      <p><span class="bad">Invalid.</span> The harmonic series Σ 1/n has terms tending to 0 yet diverges. The divergence test works only one way.</p></div>
+    <div class="ex"><h3>“x² = 4, so x = 2.”</h3>
+      <p><span class="bad">Needs justification:</span> the case x = −2 was dropped. The full solution set is {−2, 2}.</p>
+      <span class="do">Learner: mark each line of an AI proof as follows, needs justification, or invalid.</span></div>
+  </details>
+</article>
+
+<!-- 6 -->
+<article class="card">
+  <div class="ico" aria-hidden="true">▤</div>
+  <h2>Worked examples</h2>
+  <p>Use a worked example to study a method, then solve a related problem without copying it.</p>
+  <details open><summary>Examples</summary>
+  <p class="obj"><b>Learning objective (added):</b> Study a method on a worked case, then transfer it to a related problem independently.</p>
+    <div class="ex"><h3>Newton–Raphson for x² − 2 = 0, x₀ = 1.5</h3>
+      <p>x₁ = 1.5 − 0.25/3 = 1.41667; x₂ = 1.41667 − 0.006944/2.83333 ≈ 1.41422.</p>
+      <span class="do">Learner: apply it to x³ − 2 = 0, x₀ = 1.5. Check against 1.2963, 1.2609 (∛2 ≈ 1.2599).</span></div>
+    <div class="ex"><h3>Trapezoidal and Simpson’s rule, n = 2</h3>
+      <p>∫₀¹ x² dx: trapezoid gives 0.25(0 + 2·0.25 + 1) = 0.375; Simpson gives (0.5/3)(0 + 4·0.25 + 1) = 1/3, the exact value.</p>
+      <span class="do">Learner: repeat for ∫₀¹ x³ dx. Expect 0.3125 and 0.25.</span></div>
+  </details>
+</article>
+
+<!-- 7 -->
+<article class="card">
+  <div class="ico" aria-hidden="true">✓</div>
+  <h2>Independent verification</h2>
+  <p>Rework the result and test it by substitution, estimation, a second method, or units.</p>
+  <details open><summary>Examples</summary>
+  <p class="obj"><b>Learning objective (added):</b> Confirm a result by substitution, estimation, a second method or units.</p>
+    <div class="ex"><h3>Substitution (differentiate back)</h3>
+      <p>AI claim: ∫ x cos x dx = x sin x − cos x + C. Differentiating gives 2 sin x + x cos x, so <span class="bad">the sign is wrong</span>. Correct: x sin x + cos x + C, since its derivative is x cos x.</p></div>
+    <div class="ex"><h3>Estimation</h3>
+      <p>AI claim: ∫₀¹ e^(x²) dx = 3.2. On [0, 1] the integrand lies between 1 and e ≈ 2.72, so the integral cannot exceed 2.72. <span class="bad">Rejected.</span> (The true value is about 1.46.)</p></div>
+    <div class="ex"><h3>Units</h3>
+      <p>AI claim: pendulum period T = 2π√(g/L). Units of √(g/L) are 1/s, not s. Correct: T = 2π√(L/g).</p></div>
+    <div class="ex"><h3>Second method</h3>
+      <p>Σ k (k = 1 to n) = n(n + 1)/2. Test n = 4: 1 + 2 + 3 + 4 = 10 = 4·5/2.</p></div>
+  </details>
+</article>
+
+<!-- 8 -->
+<article class="card">
+  <div class="ico" aria-hidden="true">⌘</div>
+  <h2>AI agents and GNANA-AI</h2>
+  <p>Organize mathematical tasks into explicit steps and check each generated result. Approved GNANA applications are reserved for the lab below.</p>
+  <details open><summary>Examples</summary>
+  <p class="obj"><b>Learning objective (added):</b> Break a multi-step task into explicit agent steps and check each intermediate output.</p>
+    <div class="ex"><h3>Volume under z = 4 − x² − y² above z = 0</h3>
+      <table><tr><th>Agent step</th><th>Output</th><th>Learner checkpoint</th></tr>
+      <tr><td>Region</td><td>x² + y² ≤ 4</td><td>z = 0 at r = 2?</td></tr>
+      <tr><td>Coordinates</td><td>Polar</td><td>Jacobian r included?</td></tr>
+      <tr><td>Integral</td><td><span class="rev">∫₀<sup>2π</sup>∫₀² (4 − r²) r dr dθ</span> <small>[C-1]</small></td><td>Limits correct?</td></tr>
+      <tr><td>Evaluate</td><td>2π·[2r² − r⁴/4]₀² = 8π</td><td>Recompute inner integral</td></tr></table></div>
+    <div class="ex"><h3>Area between y = x and y = x²</h3>
+      <p>Agent steps: intersections at x = 0, 1; integrand x − x²; result ½ − ⅓ = 1/6.</p>
+      <span class="do">Learner: confirm which curve is on top between 0 and 1.</span></div>
+  </details>
+</article>
+
+<!-- 9 -->
+<article class="card">
+  <div class="ico" aria-hidden="true">!</div>
+  <h2>Hallucination detection</h2>
+  <p>Check unfamiliar formulas, unsupported steps, and citations against reliable mathematical sources.</p>
+  <details open><summary>Examples</summary>
+  <p class="obj"><b>Learning objective (added):</b> Recognise wrong formulas, invented results, unsupported jumps and unverifiable citations.</p>
+    <table><tr><th>Red flag</th><th>Example</th><th>Check</th></tr>
+    <tr><td>Wrong formula</td><td>L{sin at} = a/(s² − a²)</td><td>Table: a/(s² + a²)</td></tr>
+    <tr><td>Wrong condition</td><td>Cauchy–Riemann: uₓ = u_y, vₓ = −v_y</td><td>Correct: uₓ = v_y, u_y = −vₓ</td></tr>
+    <tr><td>Wrong value</td><td>∫₀^∞ e^(−x²) dx = √π</td><td>Correct: √π/2 (the full line gives √π)</td></tr>
+    <tr><td>Invented result</td><td>“By the Bernstein–Laplace theorem…”</td><td>Search a textbook index</td></tr>
+    <tr><td>Unsupported jump</td><td>“Clearly, the series converges.”</td><td>Which test applies?</td></tr>
+    <tr><td>Unverifiable citation</td><td>Author, journal, or year that cannot be found</td><td>Look up the DOI or publisher page</td></tr></table>
+  </details>
+</article>
+
+<article class="card">
+  <h2>10. AI-Assisted Engineering Mathematical Modelling <small>(new)</small></h2>
+  <p>Use AI to move from a physical system to a differential equation, solve it, and test the result against physical reasoning.</p>
+  <p class="obj"><b>Learning objective:</b> translate a physical system into an initial-value problem, solve it, and interpret and verify the response.</p>
+  <p><b>AI prompt:</b> “Model a mass–spring–damper with m = 2 kg, c = 8 N·s/m, k = 26 N/m, driven from rest by a 10 N step force. State the assumptions, derive the ODE, solve it, and list checks I can perform.”</p>
+  <div class="ex"><h3>1. Physical interpretation</h3>
+    <p>A mass m on a spring (stiffness k) with a viscous damper (coefficient c), driven by an external force F(t). Let x(t) be the displacement from equilibrium. Newton’s second law gives m x″ = F − c x′ − k x, that is, m x″ + c x′ + k x = F(t). Assumptions: linear spring, viscous damping, one-dimensional motion, constant parameters.</p></div>
+  <div class="ex"><h3>2. Model parameters</h3>
+    <table><tr><th>Quantity</th><th>Value</th><th>Unit</th></tr>
+    <tr><td>Mass m</td><td>2</td><td>kg</td></tr><tr><td>Damping c</td><td>8</td><td>N·s/m</td></tr>
+    <tr><td>Stiffness k</td><td>26</td><td>N/m</td></tr><tr><td>Force F(t)</td><td>10 for t ≥ 0</td><td>N</td></tr>
+    <tr><td>Natural frequency ω<sub>n</sub> = √(k/m)</td><td>√13 ≈ 3.606 (0.574 Hz)</td><td>rad/s</td></tr>
+    <tr><td>Critical damping c<sub>c</sub> = 2√(km)</td><td>2√52 ≈ 14.42</td><td>N·s/m</td></tr>
+    <tr><td>Damping ratio ζ = c/c<sub>c</sub></td><td>≈ 0.555 (underdamped)</td><td>–</td></tr></table></div>
+  <div class="ex"><h3>3. Governing equation</h3>
+    <p>2x″ + 8x′ + 26x = 10, equivalently x″ + 4x′ + 13x = 5.</p></div>
+  <div class="ex"><h3>4. Forcing function and initial conditions</h3>
+    <p>A step (suddenly applied constant) force is chosen because its steady state is easy to predict physically (F/k). The mass starts at rest at equilibrium: x(0) = 0, x′(0) = 0.</p></div>
+  <div class="ex"><h3>5. Step-by-step solution</h3>
+    <p>Homogeneous part: m² + 4m + 13 = 0 gives m = −2 ± 3i, so x<sub>h</sub> = e<sup>−2t</sup>(A cos 3t + B sin 3t).</p>
+    <p>Particular part: try x<sub>p</sub> = constant; 13x<sub>p</sub> = 5 gives x<sub>p</sub> = 5/13.</p>
+    <p>Conditions: x(0) = 5/13 + A = 0 gives A = −5/13. Since x′(0) = −2A + 3B = 0, B = 2A/3 = −10/39.</p>
+    <p><b>x(t) = (5/13)[1 − e<sup>−2t</sup>(cos 3t + (2/3) sin 3t)]</b>, and x′(t) = (5/3) e<sup>−2t</sup> sin 3t.</p></div>
+  <div class="ex"><h3>6. Physical interpretation of the response</h3>
+    <ul><li>Steady state 5/13 ≈ 0.385 m, equal to the static deflection F/k.</li>
+    <li>Damped frequency ω<sub>d</sub> = 3 rad/s, period 2π/3 ≈ 2.09 s; the envelope decays as e<sup>−2t</sup>.</li>
+    <li>First peak where x′ = 0, at t = π/3 ≈ 1.047 s: x = (5/13)(1 + e<sup>−2π/3</sup>) ≈ 0.432 m, an overshoot of e<sup>−2π/3</sup> ≈ 12.3% of the steady-state value. This agrees with e<sup>−ζπ/√(1−ζ²)</sup>.</li>
+    <li>Envelope reaches 2% at t = (ln 50)/2 ≈ 1.96 s, so the settling time is about 2 s.</li></ul></div>
+  <div class="ex"><h3>7. Independent verification by substitution</h3>
+    <p>From x′ = (5/3)e<sup>−2t</sup> sin 3t: x″ = (5/3)e<sup>−2t</sup>(3 cos 3t − 2 sin 3t).</p>
+    <p>2x″ = e<sup>−2t</sup>(10 cos 3t − (20/3) sin 3t); 8x′ = e<sup>−2t</sup>(40/3) sin 3t; 26x = 10 − e<sup>−2t</sup>(10 cos 3t + (20/3) sin 3t).</p>
+    <p>Sum: the cos 3t terms cancel, and the sin 3t coefficient is (−20 + 40 − 20)/3 = 0. Hence 2x″ + 8x′ + 26x = 10 ✓. Also x(0) = (5/13)(1 − 1) = 0 ✓ and x′(0) = 0 ✓. Spot check: x(1) ≈ 0.431 m, slightly below the peak.</p></div>
+  <div class="ex"><h3>8. Engineering significance</h3>
+    <p>The damping ratio decides the design trade-off: very small ζ gives long ringing, ζ ≥ 1 removes overshoot but responds slowly, and ζ ≈ 0.5 to 0.7 is a common compromise. The same equation describes vehicle suspensions, vibration isolators, instrument pointers, and, by analogy, an RLC circuit with L q″ + R q′ + q/C = V(t).</p>
+    <span class="do">Learner: change c to 4 N·s/m. Predict ζ and the overshoot, then re-solve. Expect ζ ≈ 0.277, roots −1 ± i√12, overshoot ≈ 40%.</span></div>
+</article>
+</section>
+
+<h4>A practical learning workflow</h4>
+<section  aria-label="Learning workflow">
+  <div class="step"><div class="n">01</div><h5>Identify the problem</h5><p>Write down the question and what is known.</p>
+    <div class="eg"><b>Example:</b> y″ + 4y = 0, y(0) = 1, y′(0) = 0. Constant coefficients, two initial conditions.</div></div>
+  <div class="step"><div class="n">02</div><h5>Request a structured explanation</h5><p>Ask AI to show the method and intermediate steps.</p>
+    <div class="eg"><b>Example:</b> characteristic equation m² + 4 = 0, so m = ±2i.</div></div>
+  <div class="step"><div class="n">03</div><h5>Examine assumptions</h5><p>Check the definitions, conditions, and notation used.</p>
+    <div class="eg"><b>Example:</b> complex roots give y = A cos 2t + B sin 2t.</div></div>
+  <div class="step"><div class="n">04</div><h5>Rework it independently</h5><p>Repeat the reasoning without relying on the generated answer.</p>
+    <div class="eg"><b>Example:</b> y(0) = 1 gives A = 1; y′(0) = 0 gives B = 0; so y = cos 2t.</div></div>
+</section>
+
+<p class="principle">Never accept an AI-generated mathematical result without independent verification.</p>
+
+<p class="note">Second illustration: find L⁻¹{1/(s(s + 1))}. Partial fractions give 1/s − 1/(s + 1), so the result is 1 − e⁻ᵗ. Learner: take the Laplace transform of 1 − e⁻ᵗ to confirm.</p>
+
+</div>
+</body>
+</html>

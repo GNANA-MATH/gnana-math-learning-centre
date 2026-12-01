@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Waves and Heat: Three PDE Models Behind Everyday Engineering</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f8fa;--ink:#14202b;--mute:#53636f;--line:#d3dce3;--teal:#0e6b78;--heat:#c2410c;--card:#ffffff;--curve:#0e6b78;--zero:#9fb0bb}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f171d;--ink:#e4ebf0;--mute:#9bacb8;--line:#2a3944;--teal:#5cc3d1;--heat:#ff8a4c;--card:#16222a;--curve:#5cc3d1;--zero:#4a5d6a}}
+:root[data-theme="dark"]{--bg:#0f171d;--ink:#e4ebf0;--mute:#9bacb8;--line:#2a3944;--teal:#5cc3d1;--heat:#ff8a4c;--card:#16222a;--curve:#5cc3d1;--zero:#4a5d6a}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Charter,"Iowan Old Style","Palatino Linotype",Georgia,serif}
+main{max-width:46rem;margin:0 auto;padding:2.5rem 1.2rem 4rem}
+h1{font:700 2.3rem/1.15 "Palatino Linotype",Palatino,Georgia,serif;margin:0 0 .8rem;letter-spacing:-.01em}
+h2{font:700 1.55rem/1.25 "Palatino Linotype",Palatino,Georgia,serif;margin:3.2rem 0 .6rem;padding-top:1.2rem;border-top:2px solid var(--teal)}
+h3{font:600 1.05rem/1.3 system-ui,sans-serif;margin:1.6rem 0 .4rem;color:var(--teal)}
+.lead{font-size:1.2rem;color:var(--mute);margin:0 0 1.5rem}
+.by{font:.85rem system-ui,sans-serif;color:var(--mute);margin-bottom:2rem}
+.eq{font:italic 1.35rem/1.4 "Cambria Math",Cambria,"Times New Roman",serif;text-align:center;padding:.8rem .5rem;margin:1rem 0;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow-x:auto;white-space:nowrap}
+.fig{margin:1.4rem 0;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.6rem}
+canvas{display:block;width:100%;height:auto;border-radius:3px;touch-action:none}
+.ctl{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;font:.85rem system-ui,sans-serif;margin-top:.6rem;color:var(--mute)}
+button{font:600 .85rem system-ui,sans-serif;padding:.4rem .9rem;border:1px solid var(--teal);background:transparent;color:var(--teal);border-radius:4px;cursor:pointer}
+button:hover,button:focus-visible{background:var(--teal);color:var(--bg);outline:none}
+input[type=range]{accent-color:var(--teal);width:9rem}
+.cap{font:.82rem/1.45 system-ui,sans-serif;color:var(--mute);margin:.5rem 0 0}
+.tbl{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;min-width:30rem;font:.9rem/1.45 system-ui,sans-serif}
+caption{text-align:left;font-weight:600;padding-bottom:.4rem}
+th,td{text-align:left;padding:.5rem .7rem;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);color:var(--ink)}
+tbody tr:last-child td{border-bottom:2px solid var(--ink)}
+.note{border-left:3px solid var(--heat);padding:.2rem 1rem;margin:1.2rem 0;color:var(--mute);font-size:.98rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:6px;padding:1rem 1.2rem;margin:1.3rem 0}
+.small{font-size:.92rem;color:var(--mute)}
+@media (max-width:520px){body{font-size:17px}h1{font-size:1.8rem}.eq{font-size:1.1rem}}
+@media (prefers-reduced-motion:reduce){button{transition:none}}
+
+/* GNANA-MATH standard article header */
+.article-title-header{max-width:1000px;margin:0 auto 30px;padding:30px 25px;background:linear-gradient(135deg,#10243e 0%,#173f63 55%,#0e6b78 100%);border-radius:14px;text-align:center;color:#fff;box-shadow:0 8px 24px rgba(10,30,50,.12)}
+.article-title-header .article-category{font:700 .82rem/1.3 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#f3c969;margin:0 0 12px}
+.article-title-header h1{font:700 clamp(1.8rem,4vw,2.7rem)/1.15 Georgia,'Times New Roman',serif;color:#fff;margin:0 0 14px;letter-spacing:-.02em}
+.article-title-header .article-subtitle{font:italic 1.05rem/1.5 system-ui,sans-serif;color:#d8e9f4;margin:0 auto;max-width:780px}
+.references{font: .95rem/1.55 system-ui,sans-serif}
+.references li{margin:.75rem 0}
+.references a{color:var(--teal);overflow-wrap:anywhere}
+@media(max-width:520px){.article-title-header{padding:25px 18px;border-radius:10px}.article-title-header .article-subtitle{font-size:.96rem}}
+
+</style>
+</head>
+<body>
+<main>
+<header class="article-title-header">
+  <p class="article-category">Engineering Mathematics</p>
+  <h1>Waves and Heat: Three PDE Models Behind Everyday Engineering</h1>
+  <p class="article-subtitle">From a vibrating guitar string to a warming spoon and a laptop’s heat field—explore how partial differential equations describe everyday physical behaviour.</p>
+</header>
+<p class="by" style="margin-bottom:.35rem;font-weight:600;color:var(--ink)">By Prof. Vaitheeswaran Gnanaraj</p>
+<p class="by" style="margin-top:0">Retired Professor of Mathematics, Thiagarajar College of Engineering, Madurai</p>
+<p class="by">An illustrated learning article for engineering mathematics. The figures are live numerical demonstrations: pause, restart, adjust the animation pace, and interact with the plate.</p>
+
+<p>These models share a local-balance idea: examine a small part of a medium and relate its evolution to the variation around it. Spatial curvature—represented by second derivatives—plays a central role. The wave equation relates curvature to <em>acceleration</em>; the heat equation relates curvature to the <em>rate of temperature change</em>. The different time derivatives help explain why one model supports oscillations and the other smooths disturbances.</p>
+<div class="callout"><strong>What are the “three equations” here?</strong><br>They are not three unrelated PDE types. We study one wave model in one spatial dimension, and the heat-diffusion model in one and two spatial dimensions. This lets us see how the spatial dimension changes the mathematical operator and the physical picture.</div>
+<p><strong>Notation:</strong> <i>u</i> denotes the field being modelled (displacement or temperature), <i>x</i> and <i>y</i> are spatial coordinates, and <i>t</i> is time. The models below assume idealized media and boundary conditions; real systems may require additional terms and more complicated geometry.</p>
+
+<h2>1. The one-dimensional wave equation</h2>
+<div class="eq">∂²u/∂t² = c² ∂²u/∂x²</div>
+<p>Here <i>u</i>(<i>x</i>,<i>t</i>) is the transverse displacement of an ideal stretched string. The wave speed is <i>c</i> = √(<i>T</i>/<i>ρ</i>), where <i>T</i> is tension and <i>ρ</i> is mass per unit length. In this simplified model, a curved segment experiences a restoring force; its acceleration is proportional to the local curvature. A straight segment has zero curvature and therefore zero transverse acceleration at that instant.</p>
+<p>For an unbounded or locally unbounded domain, d’Alembert’s representation is <i>f</i>(<i>x</i> − <i>ct</i>) + <i>g</i>(<i>x</i> + <i>ct</i>): two travelling wave profiles moving in opposite directions at speed <i>c</i>. On a finite string with fixed ends, reflected waves combine and the motion can be described through standing-wave modes. The demonstration begins with a triangular pluck and illustrates its evolution on a fixed-end string.</p>
+<div class="fig">
+<canvas id="cw" width="720" height="260" aria-label="Animation of a plucked string with fixed ends"></canvas>
+<div class="ctl"><button id="wp">Pause</button><button id="wr">Pluck again</button><label>Animation pace <input id="ws" type="range" min="1" max="8" value="3"></label></div>
+<p class="cap">Plucked string, ends fixed. The dashed line is the equilibrium position. The slider changes the number of numerical steps advanced per animation frame—not the physical wave speed. Central-difference scheme; its Courant number must satisfy <i>c</i>Δ<i>t</i>/Δ<i>x</i> ≤ 1 for this setup.</p>
+</div>
+<h3>Where you see it</h3>
+<div class="tbl"><table>
+<caption>Table 1. Wave equation in practice</caption>
+<thead><tr><th>Setting</th><th>What is <i>u</i></th><th>Why the equation matters</th></tr></thead>
+<tbody>
+<tr><td>Guitar, violin, piano (household)</td><td>String displacement</td><td>For an ideal string, the fundamental frequency is <i>f</i> = <i>c</i>/(2<i>L</i>). Shortening the vibrating length raises the pitch, other parameters held fixed.</td></tr>
+<tr><td>Skipping rope, slinky, clothesline (household)</td><td>Rope displacement</td><td>A flick sends a pulse that reflects off the fixed end and returns inverted.</td></tr>
+<tr><td>Coaxial and power cables (engineering)</td><td>Voltage and current</td><td>Pulses reflect at mismatched ends, which is why cables need terminators and why fault locators time the echo.</td></tr>
+<tr><td>Ultrasonic flaw testing, seismology (engineering)</td><td>Stress or displacement</td><td>Echo delay times <i>c</i> give the depth of a crack or a rock layer.</td></tr>
+<tr><td>Bridge cables, overhead lines (engineering)</td><td>Cable displacement</td><td>Natural frequencies of the cable are checked against wind and traffic excitation.</td></tr>
+</tbody></table></div>
+
+<h2>2. The one-dimensional heat equation</h2>
+<div class="eq">∂u/∂t = α ∂²u/∂x²</div>
+<p>Now <i>u</i>(<i>x</i>,<i>t</i>) represents temperature along a slender rod. The thermal diffusivity is <i>α</i> = <i>k</i>/(<i>ρ</i><i>c</i><sub>p</sub>), where <i>k</i> is thermal conductivity, <i>ρ</i> density, and <i>c</i><sub>p</sub> specific heat capacity. Fourier’s law describes heat flow down the temperature gradient; energy conservation leads to the heat equation when material properties are taken as constant and there is no internal heat source.</p>
+<p>Unlike the ideal wave model, the heat equation describes diffusion rather than a travelling disturbance with a finite propagation speed. A temperature peak smooths out, and each Fourier mode sin(<i>nπx</i>/<i>L</i>) decays as e<sup>−α(<i>nπ/L</i>)²<i>t</i></sup>. Higher spatial frequencies decay faster, so fine-scale variation disappears first. In this demonstration the rod ends are held at zero temperature relative to the chosen reference, representing ideal fixed-temperature boundaries.</p>
+<div class="fig">
+<canvas id="ch" width="720" height="260" aria-label="Animation of heat spreading along a rod"></canvas>
+<div class="ctl"><button id="hp">Pause</button><button id="hr">Reheat centre</button><label>Animation pace <input id="hs" type="range" min="1" max="10" value="4"></label></div>
+<p class="cap">The coloured bar is the rod seen from the side; the curve is its temperature profile. The slider changes animation pace, not the model diffusivity. Explicit FTCS scheme; the diffusion number must satisfy αΔ<i>t</i>/Δ<i>x</i>² ≤ ½ for this one-dimensional grid.</p>
+</div>
+<h3>Where you see it</h3>
+<div class="tbl"><table>
+<caption>Table 2. One-dimensional conduction in practice</caption>
+<thead><tr><th>Setting</th><th>Rod or wall</th><th>What the equation tells you</th></tr></thead>
+<tbody>
+<tr><td>Metal spoon in hot tea (household)</td><td>The spoon handle</td><td>Conduction carries heat along the handle. A characteristic diffusion time scales like <i>L</i>²/α; materials with higher thermal diffusivity generally respond faster, although contact and convection also matter.</td></tr>
+<tr><td>Skewer or knitting needle in a roast (household)</td><td>The skewer</td><td>Metal skewers carry heat into the centre and shorten cooking time.</td></tr>
+<tr><td>House wall or window pane (engineering)</td><td>Wall thickness</td><td>In a conduction-dominated transient, a characteristic diffusion time scales with thickness squared. Actual building heat transfer also depends on convection, radiation, layers, and boundary conditions.</td></tr>
+<tr><td>Cooling fins on a motor or heat sink (engineering)</td><td>Each fin</td><td>Fin length is chosen so the tip still helps; beyond a point extra length adds nothing.</td></tr>
+<tr><td>Quenching and heat treatment of steel (engineering)</td><td>Section thickness</td><td>Thick sections cool unevenly, which sets hardness and residual stress.</td></tr>
+</tbody></table></div>
+
+<h2>3. The two-dimensional heat equation</h2>
+<div class="eq">∂u/∂t = α (∂²u/∂x² + ∂²u/∂y²) = α ∇²u</div>
+<p>On a flat plate, diffusion occurs in two spatial directions. The two second derivatives combine into the Laplacian, ∇²<i>u</i>. It describes the local curvature of the temperature field and, in the discrete picture, the difference between a grid point and its neighbours. Heat spreads in all directions across the plate. The exact rate of cooling depends on geometry, boundary conditions, and how the initial hot spot is defined.</p>
+<p>Drag across the plate to inject heat. The edges are held at zero, so the heat you add eventually drains out through the boundary.</p>
+<div class="fig">
+<canvas id="c2" width="480" height="480" style="max-width:30rem;margin:0 auto" aria-label="Animation of heat spreading on a square plate"></canvas>
+<div class="ctl"><button id="2p">Pause</button><button id="2r">Reset</button><label>Animation pace <input id="2s" type="range" min="1" max="10" value="5"></label></div>
+<p class="cap">Square plate, edges held at zero. Drag or tap to add heat. The slider changes animation pace, not diffusivity. Explicit five-point scheme; the diffusion number must satisfy αΔ<i>t</i>/Δ<i>x</i>² ≤ ¼ for this two-dimensional grid.</p>
+</div>
+<h3>Where you see it</h3>
+<div class="tbl"><table>
+<caption>Table 3. Two-dimensional conduction in practice</caption>
+<thead><tr><th>Setting</th><th>Plate</th><th>What the equation tells you</th></tr></thead>
+<tbody>
+<tr><td>Frying pan on a hob (household)</td><td>Pan base</td><td>Thermal diffusion spreads a localized heat input across the base. Material, thickness, burner geometry, and contact conditions all influence how uniform the temperature becomes.</td></tr>
+<tr><td>Laptop or phone chassis (household)</td><td>Back panel</td><td>Heat from internal components spreads through the casing; the observed warm region depends on component location, material, internal interfaces, and cooling design.</td></tr>
+<tr><td>Under-floor heating (household)</td><td>Floor slab</td><td>Pipe spacing, slab thickness, material properties, and time determine how strongly temperature variations smooth out at the floor surface.</td></tr>
+<tr><td>Circuit boards and CPU heat spreaders (engineering)</td><td>Copper or aluminium plate</td><td>Simulations locate hot spots and size the spreader before any hardware is built.</td></tr>
+<tr><td>Welding and additive manufacturing (engineering)</td><td>Metal plate</td><td>The moving heat source leaves a temperature field that predicts distortion and cracking.</td></tr>
+</tbody></table></div>
+
+<h2>4. Side by side</h2>
+<div class="tbl"><table>
+<caption>Table 4. Comparison of the three models</caption>
+<thead><tr><th></th><th>1D wave</th><th>1D heat</th><th>2D heat</th></tr></thead>
+<tbody>
+<tr><td>Equation type</td><td>Hyperbolic</td><td>Parabolic</td><td>Parabolic</td></tr>
+<tr><td>Time derivative</td><td>Second order</td><td>First order</td><td>First order</td></tr>
+<tr><td>Behaviour</td><td>Travels, reflects, keeps its shape</td><td>Spreads, smooths, decays</td><td>Spreads faster, decays faster</td></tr>
+<tr><td>Propagation of influence</td><td>Finite speed in the ideal wave model, <i>c</i></td><td>Mathematically nonzero influence at arbitrarily large distance for <i>t</i> &gt; 0</td><td>Mathematically nonzero influence at arbitrarily large distance for <i>t</i> &gt; 0</td></tr>
+<tr><td>Energy</td><td>Conserved (without damping)</td><td>Dissipated</td><td>Dissipated</td></tr>
+<tr><td>Reversible in time</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>Fourier mode behaviour</td><td>Oscillates, frequency <i>nπc/L</i></td><td>Decays, rate α(<i>nπ/L</i>)²</td><td>Decays, rate α(<i>m</i>²+<i>n</i>²)π²/<i>L</i>²</td></tr>
+</tbody></table></div>
+<p class="note">A numerical lesson: explicit wave schemes are constrained by a Courant-type condition involving Δ<i>t</i>/Δ<i>x</i>; explicit heat schemes involve Δ<i>t</i>/Δ<i>x</i>². If the spatial grid is refined, the heat equation typically demands a much smaller time step. Implicit methods can relax stability restrictions, but they require solving systems at each step and do not automatically guarantee accuracy.</p>
+
+<h2>5. Try these: observe, predict, explain</h2>
+<ul>
+<li><strong>Wave:</strong> Pluck the string and predict where the travelling disturbances will meet. How do fixed-end reflections affect the shape?</li>
+<li><strong>Rod:</strong> Reheat the centre and observe how the profile smooths. In a physical model, increasing α would accelerate diffusion; this demo slider changes only animation pace.</li>
+<li><strong>Plate:</strong> Add two nearby hot spots. Watch their temperature fields overlap and smooth. What changes if the boundary is insulated instead of held at zero?</li>
+<li><strong>Model choice:</strong> Which equation would you select for vibration, heat conduction, or a transient temperature field across a thin component? What assumptions would you need to check?</li>
+</ul>
+<h2>6. A concise modelling guide</h2>
+<div class="tbl"><table><caption>Table 5. Selecting a model</caption><thead><tr><th>Physical question</th><th>Model</th><th>Typical assumptions</th></tr></thead><tbody>
+<tr><td>How does a mechanical disturbance travel or reflect?</td><td>Wave equation</td><td>Small displacement, linear response, idealized medium, specified initial and boundary conditions.</td></tr>
+<tr><td>How does temperature vary along a slender component?</td><td>1D heat equation</td><td>Dominant axial conduction; cross-section temperature approximately uniform; constant properties unless otherwise stated.</td></tr>
+<tr><td>How does temperature spread over a plate or surface?</td><td>2D heat equation</td><td>Dominant in-plane conduction; thickness effects simplified; source and boundary conditions specified.</td></tr>
+</tbody></table></div>
+<p class="small">The equations are powerful starting models, not universal descriptions. Engineering analysis may add damping, forcing, variable coefficients, sources, convection, radiation, nonlinear material laws, or more dimensions.</p>
+
+<h2>7. References and further reading</h2>
+<p>The following resources provide mathematical background on the wave and heat equations, PDE theory, and numerical methods used to approximate these models.</p>
+<ol class="references">
+<li>MIT OpenCourseWare. <em>Introduction to Partial Differential Equations</em> (18.152, Fall 2011): lecture notes on the heat equation, wave equation, and related theory. <a href="https://ocw.mit.edu/courses/18-152-introduction-to-partial-differential-equations-fall-2011/pages/lecture-notes/" target="_blank" rel="noopener noreferrer">Lecture notes</a>.</li>
+<li>Strang, G. <em>Introduction to Applied Mathematics</em>. Wellesley-Cambridge Press, 1986. A foundational applied-mathematics text. MIT’s engineering-mathematics course reading list includes sections on finite differences, the wave equation, and heat equation methods. <a href="https://ocw.mit.edu/courses/18-086-mathematical-methods-for-engineers-ii-spring-2006/pages/readings/" target="_blank" rel="noopener noreferrer">MIT OCW reading list</a>.</li>
+<li>Strang, G. <em>Computational Science and Engineering</em>. Wellesley-Cambridge Press, 2007. Relevant chapters include finite-difference methods, accuracy and stability, the wave equation, and the heat equation. <a href="https://ocw.mit.edu/courses/18-086-mathematical-methods-for-engineers-ii-spring-2006/pages/readings/" target="_blank" rel="noopener noreferrer">Course reading list</a>.</li>
+<li>MIT OpenCourseWare. <em>Numerical Methods for Partial Differential Equations</em> (18.336, Spring 2009): materials on finite-difference methods, stability, wave equations, heat equations, and computational techniques. <a href="https://ocw.mit.edu/courses/18-336-numerical-methods-for-partial-differential-equations-spring-2009/pages/lecture-notes/" target="_blank" rel="noopener noreferrer">Lecture notes</a>.</li>
+<li>MIT OpenCourseWare. <em>Linear Partial Differential Equations: Analysis and Numerics</em> (18.303, Fall 2014): analytical and computational tools for heat/diffusion, wave, and Poisson equations, including finite-difference and finite-element methods, stability, and time-stepping. <a href="https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-analysis-and-numerics-fall-2014/pages/syllabus/" target="_blank" rel="noopener noreferrer">Course syllabus</a>.</li>
+</ol>
+<p class="small">The demonstrations in this article are educational numerical illustrations. Their discretizations and stability limits are simplified examples; quantitative engineering use requires validation, appropriate physical parameters, and model-specific boundary and initial conditions.</p>
+
+</main>
+<script>
+(function(){
+function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+function clamp(x){return x<0?0:x>1?1:x}
+function heatRGB(t){t=clamp(t);var r=255*clamp(2.2*t),g=255*clamp(2*t-.8),b=t<.35?90+t/.35*130:220*(1-(t-.35)/.65);return[r,g,b]}
+var reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)'),frameControls=[];
+function frame(fn){var run=!reducedMotion.matches,frameId=0;var control={running:run,button:null,render:fn,set:function(v){run=v;control.running=v;if(run&&!frameId)loop();else if(!run&&frameId){cancelAnimationFrame(frameId);frameId=0}}};function loop(){if(!run)return;fn();frameId=requestAnimationFrame(loop)}if(run)loop();else fn();frameControls.push(control);return control}
+function toggle(id,control){var b=document.getElementById(id);control.button=b;b.textContent=control.running?'Pause':'Play';b.onclick=function(){control.set(!control.running);b.textContent=control.running?'Pause':'Play'}}
+
+/* 1D wave: leapfrog finite differences, fixed ends */
+var cw=document.getElementById('cw'),w=cw.getContext('2d'),N=240,A,B,C,wsp=3;
+function pluck(){A=new Float32Array(N);B=new Float32Array(N);C=new Float32Array(N);var p=Math.floor(N*.3);
+for(var i=0;i<N;i++){A[i]=i<=p?i/p:(N-1-i)/(N-1-p)}B.set(A)}
+pluck();
+var wRun=frame(function(){var s=Math.round(wsp*1.5),r2=.81;
+for(var k=0;k<s;k++){for(var i=1;i<N-1;i++)C[i]=2*B[i]-A[i]+r2*(B[i+1]-2*B[i]+B[i-1]);var t=A;A=B;B=C;C=t}
+w.clearRect(0,0,720,260);w.strokeStyle=css('--zero');w.setLineDash([5,5]);w.beginPath();w.moveTo(20,130);w.lineTo(700,130);w.stroke();w.setLineDash([]);
+w.strokeStyle=css('--curve');w.lineWidth=3;w.beginPath();
+for(var i=0;i<N;i++){var x=20+680*i/(N-1),y=130-B[i]*105;i?w.lineTo(x,y):w.moveTo(x,y)}w.stroke();
+w.fillStyle=css('--ink');w.fillRect(14,110,8,40);w.fillRect(698,110,8,40)});
+document.getElementById('wr').onclick=function(){pluck();if(!wRun.running)wRun.render()};document.getElementById('ws').oninput=function(e){wsp=+e.target.value};toggle('wp',wRun);
+
+/* 1D heat: explicit FTCS, ends at zero */
+var ch=document.getElementById('ch'),h=ch.getContext('2d'),M=120,U,hs=4;
+function reheat(){U=new Float32Array(M);for(var i=0;i<M;i++){var d=(i-M/2)/(M*.09);U[i]=Math.exp(-d*d)}}
+reheat();
+var hAcc=0,hIdle=0;var hRun=frame(function(){hAcc+=hs*.8;var n=Math.floor(hAcc);hAcc-=n;var r=.25,V=new Float32Array(M);var mx=0;for(var q=0;q<M;q++)mx=Math.max(mx,U[q]);if(mx<.06&&++hIdle>80){reheat();hIdle=0}
+for(var k=0;k<n;k++){for(var i=1;i<M-1;i++)V[i]=U[i]+r*(U[i+1]-2*U[i]+U[i-1]);var t=U;U=V;V=t;U[0]=0;U[M-1]=0}
+h.clearRect(0,0,720,260);var bw=680/M;
+for(var i=0;i<M;i++){var c=heatRGB(Math.sqrt(Math.max(U[i],0)));h.fillStyle='rgb('+c[0]+','+c[1]+','+c[2]+')';h.fillRect(20+i*bw,205,bw+1,40)}
+h.strokeStyle=css('--zero');h.lineWidth=1;h.strokeRect(20,205,680,40);
+h.strokeStyle=css('--heat');h.lineWidth=3;h.beginPath();
+for(var i=0;i<M;i++){var x=20+680*i/(M-1),y=190-U[i]*160;i?h.lineTo(x,y):h.moveTo(x,y)}h.stroke()});
+document.getElementById('hr').onclick=function(){reheat();if(!hRun.running)hRun.render()};new IntersectionObserver(function(e){if(e[0].isIntersecting){reheat();if(!hRun.running)hRun.render()}},{threshold:.6}).observe(ch);document.getElementById('hs').oninput=function(e){hs=+e.target.value};toggle('hp',hRun);
+
+/* 2D heat: explicit scheme on a 64x64 grid, edges at zero, drag to heat */
+var c2=document.getElementById('c2'),g=c2.getContext('2d'),G=64,P,s2=5,img=g.createImageData(G,G),off=document.createElement('canvas');off.width=off.height=G;
+function reset(){P=new Float32Array(G*G);spot(20,22,1);spot(44,40,1)}
+function spot(cx,cy,a){for(var y=0;y<G;y++)for(var x=0;x<G;x++){var d=((x-cx)*(x-cx)+(y-cy)*(y-cy))/18;if(d<9)P[y*G+x]=Math.min(1,P[y*G+x]+a*Math.exp(-d))}}
+reset();
+function at(e){var r=c2.getBoundingClientRect();spot((e.clientX-r.left)/r.width*G,(e.clientY-r.top)/r.height*G,.6)}
+var down=false;c2.onpointerdown=function(e){down=true;at(e);if(pRun&&!pRun.running)pRun.render()};c2.onpointermove=function(e){if(down){at(e);if(pRun&&!pRun.running)pRun.render()}};window.addEventListener('pointerup',function(){down=false});
+var pAcc=0,pIdle=0;var pRun=frame(function(){pAcc+=s2*.2;var n=Math.floor(pAcc);pAcc-=n;var r=.2,Q=new Float32Array(G*G);var mx=0;for(var q=0;q<G*G;q++)mx=Math.max(mx,P[q]);if(mx<.05&&++pIdle>80){reset();pIdle=0}
+for(var k=0;k<n;k++){for(var y=1;y<G-1;y++)for(var x=1;x<G-1;x++){var i=y*G+x;Q[i]=P[i]+r*(P[i-1]+P[i+1]+P[i-G]+P[i+G]-4*P[i])}var t=P;P=Q;Q=t}
+for(var i=0;i<G*G;i++){var c=heatRGB(Math.sqrt(Math.max(P[i],0)));img.data[4*i]=c[0];img.data[4*i+1]=c[1];img.data[4*i+2]=c[2];img.data[4*i+3]=255}
+off.getContext('2d').putImageData(img,0,0);g.imageSmoothingEnabled=true;g.drawImage(off,0,0,480,480)});
+document.getElementById('2r').onclick=function(){reset();if(!pRun.running)pRun.render()};new IntersectionObserver(function(e){if(e[0].isIntersecting){reset();if(!pRun.running)pRun.render()}},{threshold:.6}).observe(c2);document.getElementById('2s').oninput=function(e){s2=+e.target.value};toggle('2p',pRun);
+function updateMotionPreference(e){frameControls.forEach(function(control){control.set(!e.matches);if(control.button)control.button.textContent=control.running?'Pause':'Play'})}
+if(reducedMotion.addEventListener)reducedMotion.addEventListener('change',updateMotionPreference);else if(reducedMotion.addListener)reducedMotion.addListener(updateMotionPreference);
+})();
+</script>
+</body>
+</html>

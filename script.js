@@ -374,3 +374,51 @@ calculusDialogClose?.addEventListener('click', () => calculusImageDialog?.close(
 calculusImageDialog?.addEventListener('click', (event) => {
   if (event.target === calculusImageDialog) calculusImageDialog.close();
 });
+
+const heroVideo = document.querySelector('#hero-video');
+const heroVideoPlay = document.querySelector('#hero-video-play');
+const heroVideoSound = document.querySelector('#hero-video-sound');
+const heroVideoError = document.querySelector('#hero-video-error');
+const heroVideoMotionPreference = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+
+function updateHeroVideoControls() {
+  if (!heroVideo) return;
+  const isPlaying = !heroVideo.paused && !heroVideo.ended;
+  heroVideoPlay?.setAttribute('aria-label', isPlaying ? 'Pause homepage video' : 'Play homepage video');
+  if (heroVideoPlay) heroVideoPlay.textContent = isPlaying ? 'Pause' : 'Play';
+  heroVideoSound?.setAttribute('aria-label', heroVideo.muted ? 'Turn video sound on' : 'Mute video');
+  heroVideoSound?.setAttribute('aria-pressed', String(!heroVideo.muted));
+  if (heroVideoSound) heroVideoSound.textContent = heroVideo.muted ? 'Sound off' : 'Sound on';
+}
+
+if (heroVideo) {
+  ['play', 'pause', 'ended', 'volumechange'].forEach((eventName) => {
+    heroVideo.addEventListener(eventName, updateHeroVideoControls);
+  });
+  heroVideo.addEventListener('error', () => {
+    if (heroVideoError) heroVideoError.hidden = false;
+    if (heroVideoPlay) heroVideoPlay.disabled = true;
+    if (heroVideoSound) heroVideoSound.disabled = true;
+  });
+  heroVideoPlay?.addEventListener('click', () => {
+    if (heroVideo.paused || heroVideo.ended) {
+      const playback = heroVideo.play();
+      playback?.catch?.(() => updateHeroVideoControls());
+    } else {
+      heroVideo.pause();
+    }
+  });
+  heroVideoSound?.addEventListener('click', () => {
+    heroVideo.muted = !heroVideo.muted;
+    updateHeroVideoControls();
+  });
+  heroVideoMotionPreference?.addEventListener?.('change', (event) => {
+    if (event.matches) heroVideo.pause();
+  });
+
+  updateHeroVideoControls();
+  if (!heroVideoMotionPreference?.matches) {
+    const playback = heroVideo.play();
+    playback?.catch?.(() => updateHeroVideoControls());
+  }
+}
