@@ -524,3 +524,45 @@
 .hero-video-caption{margin:7px 0 0;color:#b9c7d5;font:8px/1.5 var(--mono);letter-spacing:.08em;text-align:center}
 @media(max-width:700px){.hero{row-gap:24px}.hero-visuals{flex-direction:column;gap:23px}.hero-video-panel{order:0;flex:0 0 auto;width:min(100%,230px)}.hero-visuals .hero-art{order:1;width:min(100%,420px);max-width:420px}.hero-visuals .figure-note{margin-top:3px;text-align:center}}
 .modelling-resource-collection{scroll-margin-top:96px}
+
+
+/* About page — extended academic profile, aligned with the GNANA-MATH design system. */
+.about-profile{padding-top:64px;padding-bottom:72px}
+.about-introduction{max-width:900px;margin:0 auto 66px;padding:0 0 42px;border-bottom:1px solid var(--line)}
+.about-introduction p,.about-content-section>p{font-size:14px;line-height:1.9;color:#526779;margin:0 0 17px}
+.about-introduction p:first-child{font-size:17px;line-height:1.85;color:#29445b}
+.about-content-section{padding:0 0 58px;margin:0 0 58px;border-bottom:1px solid var(--line)}
+.about-section-heading{max-width:790px;margin-bottom:23px}
+.about-section-heading .eyebrow{margin-bottom:12px}
+.about-section-heading h2{font:400 clamp(27px,3.4vw,38px)/1.22 var(--serif);letter-spacing:-.035em;color:var(--navy);margin:0}
+.about-table-wrap{overflow-x:auto;margin-top:23px}
+.about-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:13px;line-height:1.65}
+.about-table th,.about-table td{padding:15px 18px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.about-table tr:last-child th,.about-table tr:last-child td{border-bottom:0}
+.about-table th{width:31%;font-weight:650;color:var(--navy);background:#eef2f5}
+.about-table td{color:#526779}
+.about-research-table th{width:32%}
+.about-topic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;margin:21px 0 22px;padding:0;list-style:none}
+.about-topic-list li{position:relative;padding:0 0 0 18px;font-size:13px;line-height:1.7;color:#40596e}
+.about-topic-list li::before{content:"";position:absolute;left:0;top:.68em;width:6px;height:6px;border-radius:50%;background:#c39a55}
+.about-framework{margin-top:29px;padding:25px 28px;background:#edf1f4;border-left:3px solid #c49a54}
+.about-framework-label{font:9px var(--mono)!important;letter-spacing:.12em;color:#8a6a35!important;margin:0 0 10px!important}
+.about-framework h3{font:600 20px var(--sans);color:var(--navy);margin:0 0 10px}
+.about-framework>p:not(.about-framework-label){font-size:12px;line-height:1.8;color:#526779;margin:0 0 13px}
+.about-framework-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;margin:16px 0;padding-left:23px}
+.about-framework-steps li{font-size:12px;line-height:1.6;color:#344e63;padding-left:3px}
+.about-inline-link{display:inline-block;margin-top:6px;color:#234b6a;font-size:11px;font-weight:700;border-bottom:1px solid #aebdca;padding-bottom:5px}
+.about-principles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:25px}
+.about-principles article{background:#fff;border:1px solid var(--line);border-top:3px solid #c39a55;padding:20px 18px;min-height:165px}
+.about-principles article>span{font:10px var(--mono);color:#a17c43}
+.about-principles h3{font:600 16px var(--sans);color:var(--navy);margin:17px 0 8px}
+.about-principles p{font-size:11px;line-height:1.7;color:#586d7f;margin:0}
+.about-philosophy-closing{margin-top:22px!important;font-weight:600;color:var(--navy)!important}
+.about-connect-section{border:0;margin-bottom:0;padding-bottom:10px}
+.about-signature{margin-top:25px!important;color:var(--navy)!important;font-size:14px!important}
+.about-tagline{font:italic 17px var(--serif)!important;color:#8b6d3e!important;margin-top:7px!important}
+.about-band-copy{min-width:0}
+.about-band-copy .eyebrow{margin:0 0 13px}
+.about-band-copy h2{margin-bottom:12px}
+@media(max-width:900px){.about-principles{grid-template-columns:repeat(2,minmax(0,1fr))}.about-framework-steps{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.about-profile{padding-top:45px;padding-bottom:50px}.about-introduction{margin-bottom:44px;padding-bottom:30px}.about-introduction p{font-size:12px}.about-introduction p:first-child{font-size:14px}.about-content-section{padding-bottom:39px;margin-bottom:40px}.about-section-heading h2{font-size:29px}.about-content-section>p{font-size:12px}.about-table{font-size:11px}.about-table th,.about-table td{padding:11px 12px}.about-table th{width:39%}.about-topic-list{grid-template-columns:1fr;gap:7px;margin:17px 0}.about-topic-list li{font-size:12px}.about-framework{padding:19px 17px}.about-framework-steps{grid-template-columns:1fr;gap:6px}.about-principles{grid-template-columns:1fr 1fr;gap:9px}.about-principles article{padding:16px 13px;min-height:150px}.about-principles h3{font-size:14px;margin-top:13px}.about-principles p{font-size:10px}.about-band{grid-template-columns:50px minmax(0,1fr);align-items:start}.about-band-copy h2{font-size:23px}.about-link{grid-column:2;justify-self:start}.about-signature{font-size:12px!important}}
